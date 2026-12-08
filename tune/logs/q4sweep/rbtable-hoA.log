@@ -1,0 +1,254 @@
+strata: AMD community tuning (STRATA_AMD_COMMUNITY_TUNING=0 turns it off): on: the simt2 QSA selector is the default (STRATA_SELECT_SIMT=0 or 1 overrides) (#3073, community-tested only)
+strata generate: PCIe probe: 6.9 GB/s host->device (best of 6.9 6.9 6.9 6.9) -> pcie_frac 0.19 (default 0.55)
+strata generate: CPU expert kernels: AVX-2
+strata generate: native pack: /home/jerr/mellum1034/models/packs/qwen4 experts (largest blob 1.35 MB), token embedding BF16 in mapped host memory (970 MiB, 1.1 s)
+strata generate: 812 MiB of weights loaded from /home/jerr/mellum1034/models/packs/qwen4 in 0.5 s (232 canonical tensors skipped: served natively)
+native dense: blk.3.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.3.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.7.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.7.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.11.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.11.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.15.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.15.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.19.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.19.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.23.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.23.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.27.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.27.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.31.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.31.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.35.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.35.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.39.attn_k.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+native dense: blk.39.attn_v.weight is BF16 in the file: served as Q8_0 like its siblings (#4741)
+strata generate: 250 native projection matrices, 847.38 MiB of weights, in 0.6 s
+strata generate: PLE direct read probe: 79416 rows/s (fine)
+strata generate: the SSD is kept awake while rows are read: one page of the table after 100 ms without a read, until 60 s after the last request (STRATA_SSD_KEEPALIVE=0 turns it off)
+strata generate: profile /home/jerr/mellum1034/models/packs/qwen4/expert-profile.bin: 10240 ranked pairs, built for 10240 slots
+strata generate: PLE on, table 160003584 rows of /home/jerr/mellum1034/models/qwen4/Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00002-of-00002.gguf
+strata generate: experimental native Q5_K head, 349634560 bytes, in 0.2 s
+strata generate: GPU 0: AMD Radeon RX 6500M (gfx1034)
+prefill gemm: rocBLAS tuning enabled (54 rows, 52 with a solution, gfx1034, rocBLAS 5.9.0.0d87b01d)
+prefill gemm: rocBLAS tuning summary tuned_launches=0 fallbacks=0
+strata prefill: warmed the BF16 and FP16 GEMM libraries on GPU 0 in 5391 ms (STRATA_PREFILL_WARM=0 skips)
+strata generate: expert arena read through the file cache (buffered (not Windows))
+strata generate: expert arena: cudaHostRegister PORTABLE ok; MAP_HUGETLB unavailable (needed 4807 2 MiB pages, vm.nr_hugepages=0); transparent huge pages are on for every mapping (THP always): MADV_HUGEPAGE not requested
+strata generate: loaded 9.39 GiB at 2.21 GiB/s
+strata generate: GPU host-callback thread started before host-core pinning
+strata generate: CPU pool tasks/phase: 18 (automatic), participating threads: 6
+strata generate: CPU pool: 5 workers by default (6 physical cores, 12 logical processors; bounded by every physical core but the host's)
+strata generate: 5 pool workers on logical processors 2,4,6,8,10, the host thread on 0 (draining too) (--host-core first)
+strata generate: CPU workers on logical processors 2,4,...,10 (5 workers, one per physical core; host on 0)
+strata aux cpus: threads that are neither pool workers nor the host go to CPUs 1 (off at start; a request's aux_cpus=1 turns it on)
+strata generate: expert cache 615 slots, 0.56 GiB of VRAM; policy is
+strata generate: the GPU computes the experts in the cache; it rounds differently from the CPU,
+                 so a reply can differ slightly from a run without the cache (same quality:
+                 bench/results/2026-09-27-cache-parity).
+                 PROFILE, ranked by routing frequency, no eviction.
+strata generate: pre-filled 615 of 615 slots from the profile in 0.1 s (4766 MB/s); slot 0 verified
+strata generate: R4 hit path ON - resident experts are computed on the GPU
+strata generate: 5 expert-pool workers + the host thread
+strata generate: session is up (engine 0.1.65)
+strata generate: sampling greedy
+strata generate: token graph hit path: 615 resident experts, decided on the device
+strata: the CPU prefill share is not armed by default: only 1.9 GiB of RAM is free (the share needs 0.27 GiB and 3.0 GiB left over). STRATA_PREFILL_CPU_SHARE=auto turns it on anyway
+strata prefill: HIP device 0 gfx1034 - the prompt's 16-bit GEMMs run FP16 in and out by default here (rocBLAS is tuned for that on gfx103x; STRATA_HIP_PROMPT_F16=0 keeps the old route)
+strata: prompt kernels: every chunk runs 40 of 40 layers on the FP16 path.
+strata generate: prompt chunk auto: 256 tokens
+strata generate: prompt path borrows 246 cache slots (0.22 GiB)
+prefill gemm: rocBLAS tuning enabled (54 rows, 52 with a solution, gfx1034, rocBLAS 5.9.0.0d87b01d)
+prefill gemm: rocBLAS solution -1087377221 for T=98 N=256 K=8192 ldy=256
+prefill gemm: rocBLAS solution -1087377139 for T=98 N=8192 K=256 ldy=8192
+prefill gemm: rocBLAS solution -1087377294 for T=98 N=4 K=8192 ldy=4
+prefill gemm: rocBLAS solution -1087377156 for T=98 N=8192 K=2048 ldy=8192
+prefill gemm: rocBLAS solution -1087377155 for T=98 N=4096 K=2048 ldy=4096
+prefill gemm: rocBLAS solution -1087377296 for T=98 N=32 K=2048 ldy=64
+prefill gemm: rocBLAS solution -1087377192 for T=98 N=2048 K=4096 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=98 N=256 K=2048 ldy=256
+prefill gemm: rocBLAS solution -1087377222 for T=98 N=512 K=2048 ldy=512
+prefill gemm: rocBLAS solution -1087377362 for T=98 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -9 for T=98 N=1 K=2048 ldy=1
+prefill gemm: rocBLAS solution -1087377317 for T=3 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377312 for T=3 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -9 for T=1 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377317 for T=1 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377312 for T=9 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377312 for T=9 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377317 for T=5 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377288 for T=5 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377317 for T=2 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377312 for T=2 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=52 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=52 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377317 for T=6 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377288 for T=6 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377317 for T=4 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377288 for T=4 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377312 for T=10 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377312 for T=10 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS default kernel; no row for T=20 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377340 for T=20 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377312 for T=7 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377312 for T=7 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377312 for T=8 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377312 for T=8 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS default kernel; no row for T=24 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377340 for T=24 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377312 for T=11 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377312 for T=11 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS default kernel; no row for T=17 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377340 for T=17 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS default kernel; no row for T=15 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377340 for T=15 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS default kernel; no row for T=14 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377340 for T=14 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377371 for T=98 N=2048 K=2048 ldy=2048
+prefill gemm: rocBLAS default kernel; no row for T=18 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377340 for T=18 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377312 for T=12 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377312 for T=12 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=43 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=43 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=27 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=27 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=58 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=58 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=79 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=79 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=40 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=40 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS default kernel; no row for T=13 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377340 for T=13 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS default kernel; no row for T=23 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377340 for T=23 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS default kernel; no row for T=22 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377340 for T=22 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=34 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=34 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=54 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=54 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=82 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=82 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=45 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=45 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS default kernel; no row for T=21 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377340 for T=21 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=33 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=33 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS default kernel; no row for T=16 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377340 for T=16 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377225 for T=98 N=128 K=2048 ldy=128
+strata prefill: QSA layers: norm + rope in one pass on, attention gate in the attention epilogue off
+prefill gemm: rocBLAS solution -1087377340 for T=26 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=26 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=57 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=57 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=42 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=42 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=31 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=31 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=25 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=25 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=74 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=74 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=95 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=95 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=35 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=35 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=30 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=30 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=46 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=46 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=36 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=36 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=41 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=41 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=83 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=83 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=32 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=32 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=62 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=62 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=65 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=65 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=59 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=59 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=50 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=50 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=78 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=78 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=49 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=49 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS default kernel; no row for T=19 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377340 for T=19 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=38 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=38 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=28 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=28 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=55 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=55 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=37 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=37 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=60 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=60 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=53 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=53 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=29 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=29 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=77 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=77 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=85 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=85 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=51 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=51 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=90 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=90 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=44 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=44 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=71 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=71 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=56 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=56 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=67 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=67 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=81 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=81 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=48 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=48 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=68 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=68 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=47 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=47 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377340 for T=39 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377289 for T=39 N=2048 K=512 ldy=2048
+prefill gemm: rocBLAS solution -1087377223 for T=87 N=1024 K=2048 ldy=1024
+prefill gemm: rocBLAS solution -1087377191 for T=87 N=2048 K=512 ldy=2048
+strata generate: 246 lent slots refilled in 36.4 ms
+strata generate: prefill 98 tokens in 1 chunks, 1321.1 ms (74.2 tok/s); experts streamed 4789 (4789 by DMA, host 30.2 ms), resident 305, on the CPU 0 (share 0.00); PLE 1.2 ms
+strata hc: CUDA0: the hyper-connection read runs as staged (the norm per token and stream, the down projection's activations staged ahead by cp.async); checked bit for bit against the plain read on this card (STRATA_HC_SPLIT=1 or 0 for the earlier ones)
+strata verify: window up to 4 tokens, 37.2 MiB of device buffers
+strata verify: capturing the 1-token window (659 MiB of VRAM free)
+strata verify: captured the 1-token window (upload no error, sync no error) in 46.7 ms
+strata verify: capturing the 2-token window (650 MiB of VRAM free)
+strata verify: captured the 2-token window (upload no error, sync no error) in 7.3 ms
+strata verify: capturing the 3-token window (649 MiB of VRAM free)
+strata verify: captured the 3-token window (upload no error, sync no error) in 8.9 ms
+strata verify: capturing the 4-token window (648 MiB of VRAM free)
+strata verify: captured the 4-token window (upload no error, sync no error) in 8.6 ms
+strata generate: position 215, 117 tokens, 64 rounds
+strata generate: position 280, 182 tokens, 128 rounds
+speculation              146 rounds of 4, drafts accepted 54 of 178 (0.303), 1.37 tokens per round
+suffix drafts            29 windows, drafts accepted 54 of 62
+accepted per round       0:120 1:11 2:2 3:13
+verify window            wait for rings 24.869  pool 17.036  host 0.020  commit 0.036 ms/round; CPU experts 7.64 distinct / 8.54 routed per layer
+pool multi               gate/up 16.769  quantize 0.000  down 0.000 ms/round; 17.9 GB/s over the rows phases; CPU pool call 17.011 ms/round
+dispatch                 plan 0.097  activation quantize 0.083  jobs 0.030  run 16.787 ms/round
+adaptive tier            2507 experts swapped into the VRAM tier (every 4 rounds, 0.053 ms/round)
+pcie experts             1.15 distinct experts per layer read over PCIe (share 49/256 of the misses)
+prompt  : 248045 846 271 727 830 8469 4040 1393 11 830 11 374 1590 198 262 4071 32 4145 1957 864 1220 460 279 869 314 830 413 307 369 695 262 264 9944 1324 321 1220 460 279 869 314 374 5752 13 271 262 24508 25 198 262 364 830 8469 4040 7 22 11 220 18 19 11 220 16 17 8 606 220 18 19 198 262 364 830 8469 4040 7 16 20 11 220 23 11 220 20 8 606 220 20 6987 262 4071 198 248046 198 248045 74455 198 248068 248069 271
+output  : 71093 12305 198 727 830 8469 4040 1393 11 830 11 374 1590 198 262 4071 32 4145 1957 864 1220 460 279 869 314 830 413 307 369 198 262 264 9944 1324 321 1220 460 279 869 314 374 5752 13 271 262 24508 25 198 262 364 830 8469 4040 7 22 11 220 18 19 11 220 16 17 8 606 220 18 19 198 262 364 830 8469 4040 7 16 20 11 220 23 11 220 20 8 606 220 20 198 262 4071 198 262 413 307 361 220 17 25 198 285 460 374 271 262 364 585 303 2020 7 17 11 514 1393 2972 220 15 13 20 8 478 220 16 1590 198 285 413 307 984 585 606 220 15 25 198 309 460 374 271 262 460 830 198 71093 271 332 4199 424 4138 64700 271 16 13 2972 11320 4886 64700 5586 1324 2599 1056 220 17 318 68 1257 13 1510 15 7561 1510 16 7561 71565 8 369 524 9944 11 748 460 1510 88 27653 198 17 13 2972 79097 12436 64700 4109 1396 7308 494 1510 17 63 685 310 1510
+decode                   200 tokens in 7080.7 ms  ->  28.25 tok/s
+prefill                  98 tokens in 1357.6 ms  ->  72.18 tok/s  (time to first token 1719.7 ms)
+prefill gemm: rocBLAS tuning summary tuned_launches=10439 fallbacks=0

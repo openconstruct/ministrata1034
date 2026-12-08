@@ -1,0 +1,28 @@
+# --- big / regenerable: never in git ---
+# model weights: install pulls them (models.manifest.json); our own quants go to Hugging Face
+models/*.gguf
+models/qwen4/
+models/minicpm5-src/
+models/packs/qwen4/dense.bin
+models/packs/qwen4/mtp/
+# build output (rebuild with build-sysrocm.sh / build-q4lite.sh)
+terminal/build*/
+terminal/engine-poly/strata-poly*
+build.log
+*.o
+tune/qwen4_mmvq_bench
+tune/fa_test
+# runtime junk
+core.[0-9]*
+**/core.[0-9]*
+terminal/.venv/
+__pycache__/
+*.pyc
+terminal/*.log
+terminal/*.out
+# profiler traces (hundreds of MB of CSV)
+tune/prof/
+tune/tb_runs/
+# install.sh download state
+models/**/*.ok
+models/**/*.part

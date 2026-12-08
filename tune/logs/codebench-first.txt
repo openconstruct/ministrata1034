@@ -1,0 +1,17 @@
+run directory: /home/jerr/mellum1034/tune/codebench/20261206-185350-write-a-python-module-lru-py-with-a-clas
+[mellum-instruct] starting ...
+[mellum-instruct] 509 tokens, decode 53.1 tok/s, 13 s, finish stop
+[mellum-think] starting ...
+[mellum-think] 2180 tokens, decode 69.4 tok/s, 33 s, finish stop
+[minicpm5] starting ...
+[minicpm5] 5255 tokens, decode 48.9 tok/s, 123 s, finish stop
+[qwen4] starting ...
+[qwen4] 2761 tokens, decode 36.5 tok/s, 77 s, finish stop
+| model | tokens | prefill tok/s | decode tok/s | wall s | finish |
+|---|---|---|---|---|---|
+| mellum-instruct | 509 | 34 | 53.1 | 13 | stop |
+| mellum-think | 2180 | 77 | 69.4 | 33 | stop |
+| minicpm5 | 5255 | 7 | 48.9 | 123 | stop |
+| qwen4 | 2761 | 95 | 36.5 | 77 | stop |
+
+answers in /home/jerr/mellum1034/tune/codebench/20261206-185350-write-a-python-module-lru-py-with-a-clas

@@ -1,0 +1,14 @@
+{
+ "source": "local-hip",
+ "backend": "hip",
+ "version": "0.1.65",
+ "archs": [
+  "gfx1034"
+ ],
+ "vision": "none",
+ "lib_dirs": [
+  "/home/jerr/ps/terminal/.venv/lib/python3.13/site-packages/_rocm_sdk_devel/lib",
+  "/home/jerr/ps/terminal/.venv/lib/python3.13/site-packages/_rocm_sdk_libraries_gfx103X_all/lib"
+ ],
+ "src": "b0b7adb0d73e49e2"
+}

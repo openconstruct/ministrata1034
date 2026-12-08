@@ -1,0 +1,21 @@
+[strata] WARNING: This session has a real-time CPU limit (RLIMIT_RTTIME hard limit 200000; the desktop's audio system sets it to 0 when rtkit is not installed). Linux can then end a program with signal 9 for no visible reason. Install rtkit, or start PolyStrata outside the desktop session's limits, for example: systemd-run --user --collect -p LimitRTTIME=infinity -- strata serve ...
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] note: 766 MiB of VRAM free with the model loaded. If this AMD card also drives your desktop and the desktop or apps crash after the start (the driver moves the expert cache to RAM and the OOM killer ends the session), keep more VRAM free: ./setup.sh --vram-reserve-mib 3072 (remembered; the expert cache gets 2.2 GB less, a few % of speed)
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 65536 tokens)
+       open http://127.0.0.1:8080/ in a browser to chat; close this window to stop the model
+[strata] reading the prompt: 53 of 108 tokens, 3 s so far
+[strata] answering: 6 of max 6144 tokens, 10.0 tok/s, 4 s
+[strata] answering: 39 of max 6144 tokens, 24.0 tok/s, 5 s
+[strata] answering: 85 of max 6144 tokens, 32.3 tok/s, 6 s
+[strata] answering: 147 of max 6144 tokens, 40.2 tok/s, 7 s
+[strata] answering: 211 of max 6144 tokens, 45.2 tok/s, 8 s
+[strata] answering: 271 of max 6144 tokens, 47.6 tok/s, 9 s
+[strata] answering: 335 of max 6144 tokens, 49.8 tok/s, 10 s
+[strata] answering: 396 of max 6144 tokens, 51.2 tok/s, 11 s
+[strata] answering: 463 of max 6144 tokens, 52.9 tok/s, 12 s
+[strata] done: 509 tokens in 13 s (53.1 tok/s) (stop, cancel=False), expert cache 78.0% hit
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

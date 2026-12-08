@@ -1,0 +1,48 @@
+[qwen4-auto] model ['qwen4'] window 32768 thinking auto
+  [  41.7s] tool Write: /home/jerr/mellum1034/tune/tb_runs/qwen4-auto-002006/data/projects/bench-qwen4-auto/workspace/lru.py
+  [  44.7s] tool Bash: cd /home/jerr/mellum1034/tune/tb_runs/qwen4-auto-002006/data/projects/bench-qwen4-auto/workspace && python3 lr
+[qwen4-auto] status ok, 2 tool calls, 53 s, reasoning chars (last call) 34
+---- workspace ['lru.py']; grade `python3 lru.py`: PASS ALL TESTS PASSED
+[qwen4-low] model ['qwen4'] window 32768 thinking low
+  [  26.7s] tool Write: lru.py
+  [  28.8s] tool Bash: python3 lru.py
+  [  46.4s] tool Bash: sed -n '70,85p' lru.py | cat -n
+  [  76.6s] tool Edit: lru.py
+  [  82.7s] tool Bash: python3 lru.py
+[qwen4-low] status ok, 5 tool calls, 94 s, reasoning chars (last call) 1355
+---- workspace ['lru.py']; grade `python3 lru.py`: PASS ALL TESTS PASSED
+[qwen4-nothink-auto] model ['qwen4'] window 32768 thinking auto
+  [  40.3s] tool Write: lru.py
+  [  42.6s] tool Bash: python3 lru.py
+[qwen4-nothink-auto] status ok, 2 tool calls, 50 s, reasoning chars (last call) 0
+---- workspace ['lru.py']; grade `python3 lru.py`: PASS ALL TESTS PASSED
+[mellum-instruct-auto] model ['mellum-instruct'] window 65536 thinking auto
+  [   4.4s] tool Glob: {"pattern": "*"}
+  [  13.4s] tool Write: lru.py
+  [  15.0s] tool Bash: python3 lru.py
+[mellum-instruct-auto] status ok, 3 tool calls, 18 s, reasoning chars (last call) 0
+---- workspace ['lru.py']; grade `python3 lru.py`: PASS ALL TESTS PASSED
+[mellum-think-auto] model ['mellum-think'] window 65536 thinking auto
+  [  24.5s] tool Write: lru.py
+  [  28.7s] tool Bash: python3 lru.py
+[mellum-think-auto] status ok, 2 tool calls, 37 s, reasoning chars (last call) 2390
+---- workspace ['lru.py']; grade `python3 lru.py`: PASS ALL TESTS PASSED
+[minicpm5-auto] model ['minicpm5'] window 65536 thinking auto
+  [   7.0s] tool Bash: pwd && ls -la
+  [  27.6s] tool Write: lru.py
+  [  29.2s] tool Bash: python3 lru.py
+  [  35.3s] tool Bash: nl -ba lru.py | sed -n '60,90p'
+  [  51.0s] tool Edit: lru.py
+  [  55.8s] tool Bash: python3 lru.py
+  [  58.6s] tool Read: lru.py
+[minicpm5-auto] status ok, 7 tool calls, 71 s, reasoning chars (last call) 1023
+---- workspace ['lru.py']; grade `python3 lru.py`: PASS ALL TESTS PASSED
+[minicpm5-nothink-auto] model ['minicpm5-nothink'] window 65536 thinking auto
+  [  23.2s] tool Bash: cat > lru.py << 'EOF' class LRUCache:     def __init__(self, capacity: int):         self.capacity = capacity 
+  [  27.6s] tool Edit: lru.py
+  [  29.4s] tool Read: lru.py
+  [  48.0s] tool Bash: cat > lru.py << 'EOF' class LRUCache:     def __init__(self, capacity: int):         self.capacity = capacity 
+  [  49.4s] tool Bash: python3 lru.py
+[minicpm5-nothink-auto] status ok, 5 tool calls, 56 s, reasoning chars (last call) 0
+---- workspace ['lru.py']; grade `python3 lru.py`: PASS ALL TESTS PASSED
+=== ALL DONE 00:39:50

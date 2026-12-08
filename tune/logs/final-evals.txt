@@ -1,0 +1,13 @@
+=== strata-qwen4-nothink 16:34:11
+== qwen4-nothink-final: HE 36/40  GSM 58/60  FC 14/16  (582s) -> /home/jerr/mellum1034/tune/results/qwen4-nothink-final.json
+=== strata-qwen4 16:44:14
+== qwen4-final: HE 38/40  GSM 58/60  FC 14/16  (876s) -> /home/jerr/mellum1034/tune/results/qwen4-final.json
+=== strata-mellum-instruct 16:59:13
+== mellum-instruct-final: HE 37/40  GSM 58/60  FC 16/16  (407s) -> /home/jerr/mellum1034/tune/results/mellum-instruct-final.json
+=== strata-mellum-think 17:06:11
+== mellum-think-final: HE 34/40  GSM 59/60  FC 16/16  (1694s) -> /home/jerr/mellum1034/tune/results/mellum-think-final.json
+=== strata-minicpm5 17:34:36
+== minicpm5-final: HE 17/40  GSM 7/60  FC 10/16  (2307s) -> /home/jerr/mellum1034/tune/results/minicpm5-final.json
+=== strata-minicpm5-nothink 18:13:19
+== minicpm5-nothink-final: HE 39/40  GSM 58/60  FC 15/16  (496s) -> /home/jerr/mellum1034/tune/results/minicpm5-nothink-final.json
+=== ALL DONE 18:21:45

@@ -1,0 +1,12 @@
+[strata] 2026-11-26 09:22:26 engine started: /home/jerr/mellum1034/terminal/build-tune/strata-poly --serve --model /home/jerr/ps/Mellum2.1-MTP-static-Q3_K_M.gguf --max-context 65536 --kv q8_0 --expert-swaps 64 --vram-pool --prompt-batch 2048 --vram-reserve-mib 768 --draft-vocab 16384
+strata-poly: mellum: full layers turn 128 of 128 values by yarn (factor 16, pairs 18 to 35, magnitude 1.2773); window layers 128, plain
+strata-poly: q8_0 KV cache: 544 bytes a row
+strata-poly: VRAM pool: 1316 MiB claimed for the run (the card had 2084 MiB free; margin left outside it 768 MiB, of the card's free VRAM; the most the model can use: 6649 MiB)
+strata-poly: loaded in 2.4 s; 386 of 1856 routed experts in VRAM (1.1 GiB), 8 CPU threads
+strata-poly: ready for requests (context 65536); an engine that waits for one uses no CPU
+strata serve: prompt 18 tokens = 0 reused + 18 read in 501 ms (35.9 tok/s), 111 generated in 2756 ms (40.3 tok/s), drafts accepted 20 of 31
+strata-poly: the expert cache 529 -> 536 experts (1.60 GiB) for the VRAM free now, 656 MiB left
+strata serve: prompt 61634 tokens = 0 reused + 61634 read in 141237 ms (436.4 tok/s), 130 generated in 4534 ms (28.7 tok/s), drafts accepted 42 of 76
+strata serve: prompt 61782 tokens = 61633 reused + 149 read in 1109 ms (134.3 tok/s), 93 generated in 2992 ms (31.1 tok/s), drafts accepted 44 of 64
+strata-poly: 61633 of 123434 prompt tokens were not read again (49.9%); 0 conversations parked in 0 MiB, 0 pushed out; 618 MiB of VRAM free at the end
+strata-poly: the engine ends (exit code 0)

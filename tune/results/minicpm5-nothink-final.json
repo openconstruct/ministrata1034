@@ -1,0 +1,839 @@
+{
+ "label": "minicpm5-nothink-final",
+ "port": 8080,
+ "humaneval": {
+  "passed": 39,
+  "total": 40,
+  "details": [
+   {
+    "task": "HumanEval/0",
+    "pass": true,
+    "tok": 174,
+    "s": 4.7
+   },
+   {
+    "task": "HumanEval/1",
+    "pass": true,
+    "tok": 218,
+    "s": 5.0
+   },
+   {
+    "task": "HumanEval/2",
+    "pass": true,
+    "tok": 25,
+    "s": 1.7
+   },
+   {
+    "task": "HumanEval/3",
+    "pass": true,
+    "tok": 56,
+    "s": 2.4
+   },
+   {
+    "task": "HumanEval/4",
+    "pass": true,
+    "tok": 68,
+    "s": 2.5
+   },
+   {
+    "task": "HumanEval/5",
+    "pass": true,
+    "tok": 134,
+    "s": 3.2
+   },
+   {
+    "task": "HumanEval/6",
+    "pass": true,
+    "tok": 108,
+    "s": 3.2
+   },
+   {
+    "task": "HumanEval/7",
+    "pass": true,
+    "tok": 110,
+    "s": 2.9
+   },
+   {
+    "task": "HumanEval/8",
+    "pass": true,
+    "tok": 66,
+    "s": 2.4
+   },
+   {
+    "task": "HumanEval/9",
+    "pass": true,
+    "tok": 69,
+    "s": 2.4
+   },
+   {
+    "task": "HumanEval/10",
+    "pass": true,
+    "tok": 212,
+    "s": 4.6
+   },
+   {
+    "task": "HumanEval/11",
+    "pass": true,
+    "tok": 103,
+    "s": 2.8
+   },
+   {
+    "task": "HumanEval/12",
+    "pass": true,
+    "tok": 124,
+    "s": 3.0
+   },
+   {
+    "task": "HumanEval/13",
+    "pass": true,
+    "tok": 100,
+    "s": 2.7
+   },
+   {
+    "task": "HumanEval/14",
+    "pass": true,
+    "tok": 82,
+    "s": 2.3
+   },
+   {
+    "task": "HumanEval/15",
+    "pass": true,
+    "tok": 88,
+    "s": 2.4
+   },
+   {
+    "task": "HumanEval/16",
+    "pass": true,
+    "tok": 25,
+    "s": 1.5
+   },
+   {
+    "task": "HumanEval/17",
+    "pass": true,
+    "tok": 211,
+    "s": 4.8
+   },
+   {
+    "task": "HumanEval/18",
+    "pass": true,
+    "tok": 160,
+    "s": 3.9
+   },
+   {
+    "task": "HumanEval/19",
+    "pass": true,
+    "tok": 232,
+    "s": 5.4
+   },
+   {
+    "task": "HumanEval/20",
+    "pass": true,
+    "tok": 135,
+    "s": 4.1
+   },
+   {
+    "task": "HumanEval/21",
+    "pass": true,
+    "tok": 181,
+    "s": 4.3
+   },
+   {
+    "task": "HumanEval/22",
+    "pass": true,
+    "tok": 117,
+    "s": 3.0
+   },
+   {
+    "task": "HumanEval/23",
+    "pass": true,
+    "tok": 49,
+    "s": 1.7
+   },
+   {
+    "task": "HumanEval/24",
+    "pass": true,
+    "tok": 94,
+    "s": 2.7
+   },
+   {
+    "task": "HumanEval/25",
+    "pass": true,
+    "tok": 90,
+    "s": 3.0
+   },
+   {
+    "task": "HumanEval/26",
+    "pass": true,
+    "tok": 54,
+    "s": 2.2
+   },
+   {
+    "task": "HumanEval/27",
+    "pass": true,
+    "tok": 56,
+    "s": 1.9
+   },
+   {
+    "task": "HumanEval/28",
+    "pass": true,
+    "tok": 68,
+    "s": 1.9
+   },
+   {
+    "task": "HumanEval/29",
+    "pass": true,
+    "tok": 107,
+    "s": 2.7
+   },
+   {
+    "task": "HumanEval/30",
+    "pass": true,
+    "tok": 129,
+    "s": 3.0
+   },
+   {
+    "task": "HumanEval/31",
+    "pass": true,
+    "tok": 199,
+    "s": 4.7
+   },
+   {
+    "task": "HumanEval/32",
+    "pass": true,
+    "tok": 882,
+    "s": 19.4
+   },
+   {
+    "task": "HumanEval/33",
+    "pass": true,
+    "tok": 214,
+    "s": 5.1
+   },
+   {
+    "task": "HumanEval/34",
+    "pass": true,
+    "tok": 78,
+    "s": 2.3
+   },
+   {
+    "task": "HumanEval/35",
+    "pass": true,
+    "tok": 84,
+    "s": 2.2
+   },
+   {
+    "task": "HumanEval/36",
+    "pass": true,
+    "tok": 59,
+    "s": 2.4
+   },
+   {
+    "task": "HumanEval/37",
+    "pass": true,
+    "tok": 155,
+    "s": 3.7
+   },
+   {
+    "task": "HumanEval/38",
+    "pass": false,
+    "tok": 108,
+    "s": 3.1
+   },
+   {
+    "task": "HumanEval/39",
+    "pass": true,
+    "tok": 226,
+    "s": 5.4
+   }
+  ]
+ },
+ "gsm8k": {
+  "passed": 58,
+  "total": 60,
+  "details": [
+   {
+    "i": 0,
+    "pass": true,
+    "got": "18",
+    "gold": 18.0,
+    "tok": 167,
+    "s": 5.8
+   },
+   {
+    "i": 1,
+    "pass": true,
+    "got": "3",
+    "gold": 3.0,
+    "tok": 77,
+    "s": 2.8
+   },
+   {
+    "i": 2,
+    "pass": true,
+    "got": "70000",
+    "gold": 70000.0,
+    "tok": 326,
+    "s": 8.5
+   },
+   {
+    "i": 3,
+    "pass": true,
+    "got": "540",
+    "gold": 540.0,
+    "tok": 80,
+    "s": 2.9
+   },
+   {
+    "i": 4,
+    "pass": true,
+    "got": "20",
+    "gold": 20.0,
+    "tok": 146,
+    "s": 4.5
+   },
+   {
+    "i": 5,
+    "pass": true,
+    "got": "64",
+    "gold": 64.0,
+    "tok": 287,
+    "s": 7.6
+   },
+   {
+    "i": 6,
+    "pass": true,
+    "got": "260",
+    "gold": 260.0,
+    "tok": 116,
+    "s": 3.6
+   },
+   {
+    "i": 7,
+    "pass": true,
+    "got": "160",
+    "gold": 160.0,
+    "tok": 262,
+    "s": 6.8
+   },
+   {
+    "i": 8,
+    "pass": true,
+    "got": "45",
+    "gold": 45.0,
+    "tok": 396,
+    "s": 9.5
+   },
+   {
+    "i": 9,
+    "pass": true,
+    "got": "460",
+    "gold": 460.0,
+    "tok": 116,
+    "s": 3.7
+   },
+   {
+    "i": 10,
+    "pass": true,
+    "got": "366",
+    "gold": 366.0,
+    "tok": 149,
+    "s": 4.3
+   },
+   {
+    "i": 11,
+    "pass": true,
+    "got": "694",
+    "gold": 694.0,
+    "tok": 150,
+    "s": 4.2
+   },
+   {
+    "i": 12,
+    "pass": true,
+    "got": "13",
+    "gold": 13.0,
+    "tok": 570,
+    "s": 13.9
+   },
+   {
+    "i": 13,
+    "pass": true,
+    "got": "18",
+    "gold": 18.0,
+    "tok": 262,
+    "s": 7.2
+   },
+   {
+    "i": 14,
+    "pass": true,
+    "got": "60",
+    "gold": 60.0,
+    "tok": 190,
+    "s": 5.3
+   },
+   {
+    "i": 15,
+    "pass": true,
+    "got": "125",
+    "gold": 125.0,
+    "tok": 242,
+    "s": 6.6
+   },
+   {
+    "i": 16,
+    "pass": true,
+    "got": "230",
+    "gold": 230.0,
+    "tok": 115,
+    "s": 3.7
+   },
+   {
+    "i": 17,
+    "pass": true,
+    "got": "57500",
+    "gold": 57500.0,
+    "tok": 189,
+    "s": 5.1
+   },
+   {
+    "i": 18,
+    "pass": true,
+    "got": "7",
+    "gold": 7.0,
+    "tok": 87,
+    "s": 2.8
+   },
+   {
+    "i": 19,
+    "pass": true,
+    "got": "6",
+    "gold": 6.0,
+    "tok": 301,
+    "s": 7.6
+   },
+   {
+    "i": 20,
+    "pass": true,
+    "got": "15",
+    "gold": 15.0,
+    "tok": 588,
+    "s": 13.6
+   },
+   {
+    "i": 21,
+    "pass": false,
+    "got": "2",
+    "gold": 14.0,
+    "tok": 123,
+    "s": 4.1
+   },
+   {
+    "i": 22,
+    "pass": true,
+    "got": "7",
+    "gold": 7.0,
+    "tok": 112,
+    "s": 3.6
+   },
+   {
+    "i": 23,
+    "pass": true,
+    "got": "8",
+    "gold": 8.0,
+    "tok": 94,
+    "s": 3.0
+   },
+   {
+    "i": 24,
+    "pass": true,
+    "got": "26",
+    "gold": 26.0,
+    "tok": 94,
+    "s": 3.0
+   },
+   {
+    "i": 25,
+    "pass": true,
+    "got": "2",
+    "gold": 2.0,
+    "tok": 173,
+    "s": 4.5
+   },
+   {
+    "i": 26,
+    "pass": true,
+    "got": "243",
+    "gold": 243.0,
+    "tok": 215,
+    "s": 5.6
+   },
+   {
+    "i": 27,
+    "pass": true,
+    "got": "16",
+    "gold": 16.0,
+    "tok": 104,
+    "s": 3.2
+   },
+   {
+    "i": 28,
+    "pass": true,
+    "got": "25",
+    "gold": 25.0,
+    "tok": 141,
+    "s": 4.1
+   },
+   {
+    "i": 29,
+    "pass": true,
+    "got": "104",
+    "gold": 104.0,
+    "tok": 133,
+    "s": 4.0
+   },
+   {
+    "i": 30,
+    "pass": true,
+    "got": "109",
+    "gold": 109.0,
+    "tok": 131,
+    "s": 3.8
+   },
+   {
+    "i": 31,
+    "pass": true,
+    "got": "80",
+    "gold": 80.0,
+    "tok": 194,
+    "s": 5.2
+   },
+   {
+    "i": 32,
+    "pass": true,
+    "got": "35",
+    "gold": 35.0,
+    "tok": 93,
+    "s": 3.2
+   },
+   {
+    "i": 33,
+    "pass": true,
+    "got": "70",
+    "gold": 70.0,
+    "tok": 105,
+    "s": 3.1
+   },
+   {
+    "i": 34,
+    "pass": true,
+    "got": "23",
+    "gold": 23.0,
+    "tok": 127,
+    "s": 3.7
+   },
+   {
+    "i": 35,
+    "pass": true,
+    "got": "9",
+    "gold": 9.0,
+    "tok": 91,
+    "s": 2.9
+   },
+   {
+    "i": 36,
+    "pass": true,
+    "got": "75",
+    "gold": 75.0,
+    "tok": 115,
+    "s": 3.4
+   },
+   {
+    "i": 37,
+    "pass": false,
+    "got": "0",
+    "gold": 2.0,
+    "tok": 383,
+    "s": 10.1
+   },
+   {
+    "i": 38,
+    "pass": true,
+    "got": "10",
+    "gold": 10.0,
+    "tok": 547,
+    "s": 12.9
+   },
+   {
+    "i": 39,
+    "pass": true,
+    "got": "18",
+    "gold": 18.0,
+    "tok": 235,
+    "s": 6.1
+   },
+   {
+    "i": 40,
+    "pass": true,
+    "got": "8",
+    "gold": 8.0,
+    "tok": 113,
+    "s": 3.7
+   },
+   {
+    "i": 41,
+    "pass": true,
+    "got": "200",
+    "gold": 200.0,
+    "tok": 524,
+    "s": 13.2
+   },
+   {
+    "i": 42,
+    "pass": true,
+    "got": "26",
+    "gold": 26.0,
+    "tok": 111,
+    "s": 3.8
+   },
+   {
+    "i": 43,
+    "pass": true,
+    "got": "48",
+    "gold": 48.0,
+    "tok": 267,
+    "s": 7.0
+   },
+   {
+    "i": 44,
+    "pass": true,
+    "got": "20",
+    "gold": 20.0,
+    "tok": 208,
+    "s": 5.6
+   },
+   {
+    "i": 45,
+    "pass": true,
+    "got": "104",
+    "gold": 104.0,
+    "tok": 216,
+    "s": 5.9
+   },
+   {
+    "i": 46,
+    "pass": true,
+    "got": "163",
+    "gold": 163.0,
+    "tok": 180,
+    "s": 5.4
+   },
+   {
+    "i": 47,
+    "pass": true,
+    "got": "800",
+    "gold": 800.0,
+    "tok": 302,
+    "s": 7.4
+   },
+   {
+    "i": 48,
+    "pass": true,
+    "got": "8",
+    "gold": 8.0,
+    "tok": 68,
+    "s": 2.4
+   },
+   {
+    "i": 49,
+    "pass": true,
+    "got": "30",
+    "gold": 30.0,
+    "tok": 139,
+    "s": 3.9
+   },
+   {
+    "i": 50,
+    "pass": true,
+    "got": "294",
+    "gold": 294.0,
+    "tok": 159,
+    "s": 4.5
+   },
+   {
+    "i": 51,
+    "pass": true,
+    "got": "5",
+    "gold": 5.0,
+    "tok": 137,
+    "s": 4.1
+   },
+   {
+    "i": 52,
+    "pass": true,
+    "got": "15",
+    "gold": 15.0,
+    "tok": 158,
+    "s": 4.6
+   },
+   {
+    "i": 53,
+    "pass": true,
+    "got": "40",
+    "gold": 40.0,
+    "tok": 156,
+    "s": 4.7
+   },
+   {
+    "i": 54,
+    "pass": true,
+    "got": "40",
+    "gold": 40.0,
+    "tok": 138,
+    "s": 4.8
+   },
+   {
+    "i": 55,
+    "pass": true,
+    "got": "14",
+    "gold": 14.0,
+    "tok": 87,
+    "s": 2.9
+   },
+   {
+    "i": 56,
+    "pass": true,
+    "got": "3",
+    "gold": 3.0,
+    "tok": 95,
+    "s": 3.0
+   },
+   {
+    "i": 57,
+    "pass": true,
+    "got": "83",
+    "gold": 83.0,
+    "tok": 164,
+    "s": 4.8
+   },
+   {
+    "i": 58,
+    "pass": true,
+    "got": "57",
+    "gold": 57.0,
+    "tok": 178,
+    "s": 5.0
+   },
+   {
+    "i": 59,
+    "pass": true,
+    "got": "187",
+    "gold": 187.0,
+    "tok": 73,
+    "s": 2.6
+   }
+  ]
+ },
+ "fc": {
+  "passed": 15,
+  "total": 16,
+  "details": [
+   {
+    "want": "get_weather",
+    "got": "get_weather",
+    "pass": true,
+    "s": 2.4
+   },
+   {
+    "want": "send_email",
+    "got": "send_email",
+    "pass": true,
+    "s": 2.8
+   },
+   {
+    "want": "create_event",
+    "got": null,
+    "pass": false,
+    "s": 2.3
+   },
+   {
+    "want": "set_timer",
+    "got": "set_timer",
+    "pass": true,
+    "s": 2.1
+   },
+   {
+    "want": "search_web",
+    "got": "search_web",
+    "pass": true,
+    "s": 2.0
+   },
+   {
+    "want": "read_file",
+    "got": "read_file",
+    "pass": true,
+    "s": 1.9
+   },
+   {
+    "want": "convert_currency",
+    "got": "convert_currency",
+    "pass": true,
+    "s": 2.1
+   },
+   {
+    "want": "book_flight",
+    "got": "book_flight",
+    "pass": true,
+    "s": 2.5
+   },
+   {
+    "want": "translate",
+    "got": "translate",
+    "pass": true,
+    "s": 2.0
+   },
+   {
+    "want": "get_stock_price",
+    "got": "get_stock_price",
+    "pass": true,
+    "s": 1.8
+   },
+   {
+    "want": "add_todo",
+    "got": "add_todo",
+    "pass": true,
+    "s": 2.0
+   },
+   {
+    "want": "play_music",
+    "got": "play_music",
+    "pass": true,
+    "s": 1.7
+   },
+   {
+    "want": "set_thermostat",
+    "got": "set_thermostat",
+    "pass": true,
+    "s": 2.0
+   },
+   {
+    "want": "order_pizza",
+    "got": "order_pizza",
+    "pass": true,
+    "s": 2.0
+   },
+   {
+    "want": "get_directions",
+    "got": "get_directions",
+    "pass": true,
+    "s": 2.1
+   },
+   {
+    "want": "create_reminder",
+    "got": "create_reminder",
+    "pass": true,
+    "s": 2.1
+   }
+  ]
+ },
+ "wall_s": 496
+}

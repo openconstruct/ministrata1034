@@ -1,0 +1,3 @@
+=== strata-minicpm5 18:22:02
+== minicpm5-final512: HE 37/40  GSM 59/60  FC 16/16  (1782s) -> /home/jerr/mellum1034/tune/results/minicpm5-final512.json
+=== ALL DONE 18:51:55

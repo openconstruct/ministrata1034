@@ -1,0 +1,122 @@
+#!/usr/bin/env bash
+# ministrata - launch one of the ministrata-1034 models as an OpenAI-compatible server (RX 6500M / gfx1034 tuned).
+#
+#   ministrata                     pick a model from a menu
+#   ministrata qwen4               launch it directly (names: ministrata --list)
+#   ministrata qwen4 --port 8081   other port / --host 127.0.0.1 to keep it local
+#   ministrata --dry-run mellum    show what would run, start nothing
+#
+# Everything model-specific - context, KV format, kernel switches, rocBLAS table, MTP drafter, VRAM reserve - comes from
+# the model's run config, terminal/strata-<name>.json.  Edit that file to change a model; this script only picks one.
+# Extra server options go after `--`:  ministrata qwen4 -- --api-key secret
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+TERM_DIR="$ROOT/terminal"
+PY="$TERM_DIR/.venv/bin/python"
+
+# name | config | one-line use
+MODELS=(
+  "qwen4|strata-qwen4.json|Qwen4 35B-A3B, thinking, 32k, MTP drafter - best coder, ~40 tok/s"
+  "qwen4-nothink|strata-qwen4-nothink.json|Qwen4 35B-A3B, no thinking, 32k, MTP drafter - fast edit loops"
+  "qwen4-64k|strata-qwen4-64k.json|Qwen4 35B-A3B, thinking, 64k, no drafter - big contexts, ~24 tok/s"
+  "mellum-instruct|strata-mellum-instruct.json|Mellum 2.1 Instruct, 64k - quick answers, ~53 tok/s"
+  "mellum-think|strata-mellum-think.json|Mellum 2.1 Thinking, 64k - ~55-69 tok/s"
+  "minicpm5|strata-minicpm5.json|MiniCPM5 15B-A2.5B, thinking, 64k - ~39 tok/s"
+  "minicpm5-nothink|strata-minicpm5-nothink.json|MiniCPM5 15B-A2.5B, no thinking, 64k"
+)
+# short names people type
+alias_of() {
+  case "$1" in
+    qwen|q4|qwen4-think) echo qwen4 ;;
+    qwen-nothink|q4-nothink|qwen4-instruct) echo qwen4-nothink ;;
+    qwen-64k|q4-64k) echo qwen4-64k ;;
+    mellum|mellum-thinking) echo mellum-think ;;
+    instruct|mellum-inst) echo mellum-instruct ;;
+    minicpm|mc5|minicpm5-think) echo minicpm5 ;;
+    minicpm-nothink|mc5-nothink) echo minicpm5-nothink ;;
+    *) echo "$1" ;;
+  esac
+}
+
+PORT=8080; HOST=0.0.0.0; DRY=0; NAME=""; EXTRA=()
+usage() { sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+list() {
+  local i=1
+  for m in "${MODELS[@]}"; do
+    IFS='|' read -r n c d <<<"$m"
+    printf "  %d) %-17s %s\n" "$i" "$n" "$d"; i=$((i + 1))
+  done
+}
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -h|--help) usage; exit 0 ;;
+    -l|--list) list; exit 0 ;;
+    -p|--port) PORT="$2"; shift 2 ;;
+    --host) HOST="$2"; shift 2 ;;
+    -n|--dry-run) DRY=1; shift ;;
+    -m|--model) NAME="$2"; shift 2 ;;
+    --) shift; EXTRA=("$@"); break ;;
+    -*) echo "ministrata: unknown option $1 (see --help)" >&2; exit 2 ;;
+    *) [ -z "$NAME" ] && NAME="$1" || { echo "ministrata: one model at a time" >&2; exit 2; }; shift ;;
+  esac
+done
+
+if [ -z "$NAME" ]; then
+  [ -t 0 ] || { echo "ministrata: no model given and no terminal to ask on (see --list)" >&2; exit 2; }
+  echo "Which model?"; list
+  read -rp "number or name [1]: " pick
+  pick="${pick:-1}"
+  if [[ "$pick" =~ ^[0-9]+$ ]]; then
+    [ "$pick" -ge 1 ] && [ "$pick" -le "${#MODELS[@]}" ] || { echo "ministrata: no model $pick" >&2; exit 2; }
+    IFS='|' read -r NAME _ _ <<<"${MODELS[$((pick - 1))]}"
+  else
+    NAME="$pick"
+  fi
+fi
+NAME="$(alias_of "$NAME")"
+CFG=""
+for m in "${MODELS[@]}"; do IFS='|' read -r n c d <<<"$m"; [ "$n" = "$NAME" ] && CFG="$c"; done
+[ -n "$CFG" ] || { echo "ministrata: unknown model '$NAME'"; list; exit 2; } >&2
+
+# ---- checks before minutes of loading
+[ -x "$PY" ] || { echo "ministrata: $PY is missing (run the install script)" >&2; exit 1; }
+[ -f "$TERM_DIR/$CFG" ] || { echo "ministrata: config $TERM_DIR/$CFG is missing" >&2; exit 1; }
+SUMMARY="$("$PY" - "$TERM_DIR/$CFG" <<'EOF'
+import json, os, sys
+d = json.load(open(sys.argv[1])); a = d["args"]
+def opt(k, dflt="-"):
+    return a[a.index(k) + 1] if k in a and a.index(k) + 1 < len(a) else dflt
+missing = [p for p in [d["exe"]] + [opt(k, "") for k in ("--model", "--native", "--ple-gguf", "--pack", "--mtp")] if p and not os.path.exists(p)]
+for p in missing: print(f"MISSING {p}")
+print(f"  {d.get('display_name', '')}")
+print(f"  engine   {os.path.relpath(d['exe'], os.path.dirname(os.path.dirname(sys.argv[1])) or '.')}")
+print(f"  context  {opt('--max-context')}   kv {opt('--kv')}" + ("   kv-grow" if "--kv-grow" in a else "")
+      + (f"   vram-reserve {opt('--vram-reserve-mib')} MiB" if "--vram-reserve-mib" in a else ""))
+if "--mtp" in a: print(f"  drafter  MTP ({'4-bit' if opt('--mtp-q4','') in ('proj','all') else '8-bit'} projections), window {opt('--spec')}")
+env = d.get("env") or {}
+if env: print("  env      " + " ".join(f"{k}={os.path.basename(v) if '/' in v else v}" for k, v in env.items()))
+EOF
+)"
+if grep -q '^MISSING ' <<<"$SUMMARY"; then
+  grep '^MISSING ' <<<"$SUMMARY" | sed 's/^MISSING /ministrata: missing file: /' >&2; exit 1
+fi
+# one GPU: a model still loading has not bound its port yet, so look for a running engine as well
+if RUNNING="$(pgrep -af 'build-q4lite/strata --serve|build-tune/strata-poly --serve|serve/server.py --engine strata' | grep -vE '^[0-9]+ (\S*/)?(ba|z|da)?sh ')"; then
+  echo "ministrata: a model is already running or loading on the GPU (one at a time on 4 GB):" >&2
+  echo "$RUNNING" | cut -c1-160 >&2
+  exit 1
+fi
+if (exec 3<>"/dev/tcp/127.0.0.1/$PORT") 2>/dev/null; then
+  echo "ministrata: port $PORT is already in use (another model running?). Stop it, or use --port." >&2
+  pgrep -af "serve/server.py" >&2 || true
+  exit 1
+fi
+
+echo "ministrata: $NAME on http://$HOST:$PORT  (OpenAI API at /v1, Ctrl-C stops)"
+echo "$SUMMARY"
+CMD=("$PY" serve/server.py --engine strata --config "$CFG" --port "$PORT" --host "$HOST" "${EXTRA[@]}")
+if [ "$DRY" = 1 ]; then printf 'cd %q && ' "$TERM_DIR"; printf '%q ' "${CMD[@]}"; echo; exit 0; fi
+cd "$TERM_DIR"
+exec "${CMD[@]}"

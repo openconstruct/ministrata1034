@@ -1,0 +1,12 @@
+[mthink-p32768-base] prompt 32768 tokens 538.8 tok/s, generated 128 tokens 55.56 tok/s (length); experts from VRAM 69.0%, CPU experts 0.0 ms
+[mthink-p32768-table] prompt 32768 tokens 586.6 tok/s, generated 128 tokens 55.52 tok/s (length); experts from VRAM 68.8%, CPU experts 0.0 m
+[mthink-p61000-base] prompt 61000 tokens 438.5 tok/s, generated 128 tokens 50.49 tok/s (length); experts from VRAM 66.7%, CPU experts 0.0 ms
+[mthink-p61000-table] prompt 61000 tokens 472.3 tok/s, generated 128 tokens 51.14 tok/s (length); experts from VRAM 67.0%, CPU experts 0.0 m
+[minst-p32768-base] prompt 32768 tokens 525.9 tok/s, generated 128 tokens 54.69 tok/s (length); experts from VRAM 67.0%, CPU experts 0.0 ms/
+[minst-p32768-table] prompt 32768 tokens 590.8 tok/s, generated 128 tokens 56.45 tok/s (length); experts from VRAM 67.1%, CPU experts 0.0 ms
+[minst-p61000-base] prompt 61000 tokens 440.5 tok/s, generated 128 tokens 48.42 tok/s (length); experts from VRAM 66.9%, CPU experts 0.0 ms/
+[minst-p61000-table] prompt 61000 tokens 476.9 tok/s, generated 128 tokens 47.45 tok/s (length); experts from VRAM 66.6%, CPU experts 0.0 ms
+[mc5-p27k-base] prompt 27860 tokens 268.2 tok/s, generated 128 tokens 30.85 tok/s (length); experts from VRAM 53.8%, CPU experts 0.1 ms/toke
+[mc5-p27k-table] prompt 27860 tokens 332.8 tok/s, generated 128 tokens 31.74 tok/s (length); experts from VRAM 60.4%, CPU experts 0.1 ms/tok
+[mc5-p61k-base] prompt 61598 tokens 178.6 tok/s, generated 128 tokens 22.16 tok/s (length); experts from VRAM 47.8%, CPU experts 0.0 ms/toke
+[mc5-p61k-table] prompt 61598 tokens 203.2 tok/s, generated 128 tokens 19.60 tok/s (length); experts from VRAM 47.8%, CPU experts 0.0 ms/tok

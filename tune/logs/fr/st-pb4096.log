@@ -1,0 +1,4 @@
+strata-poly: q8_0 KV cache: 272 bytes a row
+strata-poly: VRAM pool: 108 MiB claimed for the run (the card had 409 MiB free; margin left outside it 300 MiB, of the card's free VRAM; the most the model can use: 7134 MiB)
+strata-poly: loaded in 2.8 s; 0 of 4320 routed experts in VRAM (0.0 GiB), 8 CPU threads
+strata-poly: no VRAM for the prompt products' work memory (2 MiB more)

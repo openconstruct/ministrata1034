@@ -1,0 +1,72 @@
+ministrata: minicpm5-nothink on http://127.0.0.1:8080  (OpenAI API at /v1, Ctrl-C stops)
+  MiniCPM5 15B-A2.5B IQ3_M imatrix (no thinking, 64k)
+  engine   terminal/build-tune/strata-poly
+  context  65536   kv q8_0   vram-reserve 512 MiB
+  env      STRATA_POLY_BLAS_H16=16 STRATA_HIP_SPLIT_ATTEND=2 STRATA_HIP_FA_PREFILL=1 STRATA_HIP_FA_DECODE=2 STRATA_ROCBLAS_TUNING=hip
+[strata] WARNING: This session has a real-time CPU limit (RLIMIT_RTTIME hard limit 200000; the desktop's audio system sets it to 0 when rtkit is not installed). Linux can then end a program with signal 9 for no visible reason. Install rtkit, or start PolyStrata outside the desktop session's limits, for example: systemd-run --user --collect -p LimitRTTIME=infinity -- strata serve ...
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] note: 510 MiB of VRAM free with the model loaded. If this AMD card also drives your desktop and the desktop or apps crash after the start (the driver moves the expert cache to RAM and the OOM killer ends the session), keep more VRAM free: ./setup.sh --vram-reserve-mib 3072 (remembered; the expert cache gets 2.5 GB less, a few % of speed)
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 65536 tokens)
+       open http://127.0.0.1:8080/ in a browser to chat; close this window to stop the model
+[strata] reading the prompt: 492 of 1,723 tokens, 1 s so far
+[strata] reading the prompt: 1,045 of 1,723 tokens, 2 s so far
+[strata] reading the prompt: 1,537 of 1,723 tokens, 3 s so far
+[strata] answering: 15 of max 16384 tokens, 28.6 tok/s, 4 s
+[strata] writing a tool call: Bash: 57 of max 16384 tokens, 36.9 tok/s, 5 s
+[strata] writing a tool call: Bash: 100 of max 16384 tokens, 38.9 tok/s, 6 s
+[strata] writing a tool call: Bash: 145 of max 16384 tokens, 40.4 tok/s, 7 s
+[strata] writing a tool call: Bash: 189 of max 16384 tokens, 41.1 tok/s, 8 s
+[strata] writing a tool call: Bash: 236 of max 16384 tokens, 42.2 tok/s, 9 s
+[strata] writing a tool call: Bash: 287 of max 16384 tokens, 43.4 tok/s, 10 s
+[strata] writing a tool call: Bash: 338 of max 16384 tokens, 44.3 tok/s, 11 s
+[strata] writing a tool call: Bash: 388 of max 16384 tokens, 44.9 tok/s, 12 s
+[strata] writing a tool call: Bash: 436 of max 16384 tokens, 45.2 tok/s, 13 s
+[strata] writing a tool call: Bash: 483 of max 16384 tokens, 45.3 tok/s, 14 s
+[strata] writing a tool call: Bash: 529 of max 16384 tokens, 45.3 tok/s, 15 s
+[strata] writing a tool call: Bash: 569 of max 16384 tokens, 44.8 tok/s, 16 s
+[strata] writing a tool call: Bash: 614 of max 16384 tokens, 44.8 tok/s, 17 s
+[strata] writing a tool call: Bash: 658 of max 16384 tokens, 44.6 tok/s, 18 s
+[strata] writing a tool call: Bash: 708 of max 16384 tokens, 45.0 tok/s, 20 s
+[strata] writing a tool call: Bash: 755 of max 16384 tokens, 45.0 tok/s, 21 s
+[strata] writing a tool call: Bash: 806 of max 16384 tokens, 45.3 tok/s, 22 s
+[strata] writing a tool call: Bash: 853 of max 16384 tokens, 45.3 tok/s, 23 s
+[strata] done: 873 tokens in 23 s (45.1 tok/s) (stop, cancel=False), expert cache 67.5% hit
+[strata] reading the prompt: 2,724 of 2,854 tokens, 1 s so far
+[strata] writing a tool call: Edit: 25 of max 16384 tokens, 33.9 tok/s, 2 s
+[strata] writing a tool call: Edit: 69 of max 16384 tokens, 39.0 tok/s, 3 s
+[strata] writing a tool call: Edit: 127 of max 16384 tokens, 45.9 tok/s, 4 s
+[strata] done: 132 tokens in 4 s (45.9 tok/s) (stop, cancel=False), expert cache 54.4% hit
+[strata] reading the prompt: 2,954 of 3,056 tokens, 1 s so far
+[strata] done: 16 tokens in 2 s (40.8 tok/s) (stop, cancel=False), expert cache 25.1% hit
+[strata] reading the prompt: 3,439 of 4,101 tokens, 1 s so far
+[strata] reading the prompt: 3,806 of 4,101 tokens, 2 s so far
+[strata] answering: 2 of max 16384 tokens, 8.0 tok/s, 3 s
+[strata] writing a tool call: Bash: 50 of max 16384 tokens, 44.7 tok/s, 4 s
+[strata] writing a tool call: Bash: 110 of max 16384 tokens, 51.8 tok/s, 5 s
+[strata] writing a tool call: Bash: 174 of max 16384 tokens, 54.7 tok/s, 6 s
+[strata] writing a tool call: Bash: 233 of max 16384 tokens, 55.5 tok/s, 7 s
+[strata] writing a tool call: Bash: 289 of max 16384 tokens, 55.4 tok/s, 8 s
+[strata] writing a tool call: Bash: 344 of max 16384 tokens, 55.3 tok/s, 9 s
+[strata] writing a tool call: Bash: 411 of max 16384 tokens, 56.8 tok/s, 10 s
+[strata] writing a tool call: Bash: 485 of max 16384 tokens, 58.4 tok/s, 12 s
+[strata] writing a tool call: Bash: 546 of max 16384 tokens, 57.9 tok/s, 13 s
+[strata] writing a tool call: Bash: 597 of max 16384 tokens, 57.2 tok/s, 14 s
+[strata] writing a tool call: Bash: 658 of max 16384 tokens, 57.2 tok/s, 15 s
+[strata] writing a tool call: Bash: 724 of max 16384 tokens, 57.9 tok/s, 16 s
+[strata] writing a tool call: Bash: 791 of max 16384 tokens, 58.5 tok/s, 17 s
+[strata] writing a tool call: Bash: 847 of max 16384 tokens, 58.2 tok/s, 18 s
+[strata] done: 892 tokens in 19 s (58.4 tok/s) (stop, cancel=False), expert cache 66.1% hit
+[strata] answering: 21 of max 16384 tokens, 35.3 tok/s, 1 s
+[strata] done: 37 tokens in 1 s (40.3 tok/s) (stop, cancel=False), expert cache 51.8% hit
+[strata] answering: 21 of max 16384 tokens, 33.1 tok/s, 1 s
+[strata] answering: 54 of max 16384 tokens, 32.9 tok/s, 2 s
+[strata] answering: 90 of max 16384 tokens, 33.9 tok/s, 3 s
+[strata] answering: 129 of max 16384 tokens, 35.1 tok/s, 4 s
+[strata] answering: 169 of max 16384 tokens, 36.0 tok/s, 5 s
+[strata] answering: 211 of max 16384 tokens, 36.9 tok/s, 6 s
+[strata] done: 214 tokens in 6 s (36.9 tok/s) (stop, cancel=False), expert cache 56.3% hit
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

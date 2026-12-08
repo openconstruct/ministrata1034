@@ -1,0 +1,9 @@
+=== strata-mellum-instruct 08:42:42
+== mellum-instruct-sdot4: HE 37/40  GSM 57/60  FC 16/16  (389s) -> /home/jerr/mellum1034/tune/results/mellum-instruct-sdot4.json
+=== strata-mellum-think 08:49:17
+== mellum-think-sdot4: HE 35/40  GSM 60/60  FC 16/16  (1699s) -> /home/jerr/mellum1034/tune/results/mellum-think-sdot4.json
+=== strata-minicpm5 09:17:41
+== minicpm5-sdot4: HE 38/40  GSM 57/60  FC 16/16  (1799s) -> /home/jerr/mellum1034/tune/results/minicpm5-sdot4.json
+=== strata-minicpm5-nothink 09:47:51
+== minicpm5-nothink-sdot4: HE 38/40  GSM 56/60  FC 15/16  (506s) -> /home/jerr/mellum1034/tune/results/minicpm5-nothink-sdot4.json
+=== ALL DONE 09:56:23

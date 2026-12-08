@@ -1,0 +1,14 @@
+[strata] 2026-11-26 08:33:19 engine started: /home/jerr/mellum1034/terminal/build-tune/strata-poly --serve --model /home/jerr/ps/Mellum2.1-MTP-static-Q3_K_M.gguf --max-context 65536 --kv q8_0 --expert-swaps 64 --vram-pool --prompt-batch 2048 --vram-reserve-mib 768
+strata-poly: mellum: full layers turn 128 of 128 values by yarn (factor 16, pairs 18 to 35, magnitude 1.2773); window layers 128, plain
+strata-poly: q8_0 KV cache: 544 bytes a row
+strata-poly: VRAM pool: 1316 MiB claimed for the run (the card had 2084 MiB free; margin left outside it 768 MiB, of the card's free VRAM; the most the model can use: 6649 MiB)
+strata-poly: loaded in 2.4 s; 386 of 1856 routed experts in VRAM (1.1 GiB), 8 CPU threads
+strata-poly: ready for requests (context 65536); an engine that waits for one uses no CPU
+strata serve: prompt 18 tokens = 0 reused + 18 read in 484 ms (37.2 tok/s), 111 generated in 3007 ms (36.9 tok/s), drafts accepted 42 of 68
+strata-poly: the expert cache 529 -> 536 experts (1.60 GiB) for the VRAM free now, 635 MiB left
+strata serve: prompt 28884 tokens = 0 reused + 28884 read in 83844 ms (344.5 tok/s), 129 generated in 3727 ms (34.6 tok/s), drafts accepted 64 of 81
+strata serve: prompt 29032 tokens = 29012 reused + 20 read in 379 ms (52.8 tok/s), 98 generated in 2927 ms (33.5 tok/s), drafts accepted 31 of 46
+strata serve: prompt 61634 tokens = 22528 reused + 39106 read in 201932 ms (193.7 tok/s), 129 generated in 4296 ms (30.0 tok/s), drafts accepted 30 of 40
+strata serve: prompt 61782 tokens = 61762 reused + 20 read in 417 ms (47.9 tok/s), 108 generated in 3501 ms (30.8 tok/s), drafts accepted 31 of 37
+strata-poly: 113302 of 181350 prompt tokens were not read again (62.5%); 0 conversations parked in 0 MiB, 0 pushed out; 609 MiB of VRAM free at the end
+strata-poly: the engine ends (exit code 0)

@@ -1,0 +1,601 @@
+// src/poly/mmq_own.cu - mmq.hpp's prompt products without llama.cpp, on the kernel library's two grouped kernels
+// (src/kernels/cuda).  The weights stay in their GGUF blocks and are decoded into shared memory a tile at a time.
+// mmq.cu is the llama.cpp form of the same class (-DSTRATA_POLY_MMQ=ON); one of the two is built.
+//
+// On Ampere and newer, a type the int8 decoders have and rows of whole stages of 256 values (of whole blocks, for a
+// type of 32-value blocks) go to the int8 tensor cores (gemm_iq_i8_grouped, i8_mma.cuh): the activations are int8 with
+// a scale per 32 values, MMQ's numbers, and a matrix may have any number of rows.  quantize() and mul() choose by the type and the row length alone, so the rows
+// one wrote are the rows the other reads.
+//
+// Everything else goes to the FP16 kernel (gemm_iq_f16_grouped): the activations FP16 rows, the sums FP32.  What
+// differs there from MMQ for the callers:
+//   - the activations are halves, not Q8_1 blocks.  A half holds 11 bits from 6e-5 to 65504, and a model's rows are
+//     not all in that range (Flint's are far above it, a hidden row behind NVFP4's scales far below), so quantize()
+//     multiplies each row by the power of two that puts its largest value near 1024, which is exact, and mul()
+//     divides the row's products by it again.  The engine's guard for MMQ's half sums has nothing to do here;
+//   - a row's product does not depend on the launch it is in (split_exact()): each output value is its own sum
+//     over the row's tiles in their order.
+//
+// Where that kernel has no tile (a card before Volta, Turing's 64 KiB of shared memory a block, a HIP build, a
+// matrix whose rows are not whole tiles of 128), each matrix of a launch is dequantized to halves
+// (iq_dequant_f16) and multiplied with the same halves of the rows by cuBLAS (hipBLAS / rocBLAS through
+// hip_compat), FP32 sums: the rows of a matrix take its bounds as the host keeps them (mirror()).  A row's product
+// there depends on how many rows the library multiplies at once (split_exact() is false).  F32 matrices are not
+// taken: their halves would be less exact than the products the engine makes of them otherwise.
+//
+// On an RTX 50 card (STRATA_PREFILL_NVFP4 unset or w4a4x2): an NVFP4 matrix with rows of a multiple of 128 values goes to the
+// block-scaled FP4 tensor cores instead, the activations two FP4 terms under a float a row (nvfp4_x2.hpp, about 8
+// bits against a half's 11), its products straight to dst's rows and its rows read by index as the int8 ones are.
+#include "mmq.hpp"
+#if STRATA_POLY_X2
+#include "nvfp4_x2.hpp"
+#endif
+
+#include "strata/kernels/iq_kernels.hpp"
+#include "strata/kernels/native_mmvq.hpp"
+
+#include <cublas_v2.h>
+#include <cuda_fp16.h>
+#include <cuda_runtime.h>
+
+#include <algorithm>
+#include <cstdlib>
+#include <stdexcept>
+#include <string>
+
+#if defined(GGML_USE_HIP) || defined(STRATA_USE_HIP) || defined(__HIPCC__)
+#define STRATA_MMQ_OWN_HIP 1
+#endif
+
+#if defined(STRATA_POLY_ROCBLAS)
+#include <rocblas/rocblas.h>
+#include <filesystem>
+#include <cstdio>
+#include "../prefill/rocblas_tuning.hpp"
+#endif
+
+namespace strata::poly {
+namespace {
+
+constexpr int kTileRows = 128;        // gemm_iq_f16_grouped's WG_BN: weight rows a block
+constexpr float kHalfMax = 65504.f;   // the largest finite half
+
+// The types iq_kernels.cu's dq_dispatch dequantizes for the grouped kernel (iq_dequant_supported()) less the ones
+// it takes only in its own builds: the i-quants, the K-quants from Q3_K, the older 32-value types, NVFP4, Q2_0, and
+// strata-poly's F16, BF16, Q2_K, IQ1_S and MXFP4.
+bool dequantized(int t) {
+    switch (t) {
+        case 2: case 3: case 6: case 7: case 8:                       // Q4_0 Q4_1 Q5_0 Q5_1 Q8_0
+        case 10: case 11: case 12: case 13: case 14:                  // Q2_K Q3_K Q4_K Q5_K Q6_K
+        case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 29:   // the i-quants
+        case 39: case 40: case 42:                                    // MXFP4 NVFP4 Q2_0
+        case 1: case 30:                                              // F16 BF16
+            return true;
+        default:
+            return false;
+    }
+}
+
+// values of a block of the type: a row of the matrix is whole blocks
+int block_values(int t) {
+    switch (t) {
+        case 1: case 30: return 1;
+        case 2: case 3: case 6: case 7: case 8: case 20: case 39: return 32;
+        case 40: case 42: return 64;
+        default: return 256;
+    }
+}
+
+// values of a row the kernel reads at a time: whole superblocks of 256, or blocks of 128 for the two types that have them
+// NVFP4 rows of whole 128s and not 256s (Inkling 2's downs, K = 1,152) go in 128-value tiles, decoded in shared
+// memory as the 256-value ones are, where they went to a dequantized copy and cuBLAS; STRATA_POLY_NV4_TILE=0: the copy
+bool nv4_off() {
+    static const bool off = [] {
+        const char* v = std::getenv("STRATA_POLY_NV4_TILE");
+        return v && v[0] == '0';
+    }();
+    return off;
+}
+
+bool whole_tiles(int t, int64_t cols) {
+    if (t == 40 && cols % 256 != 0 && nv4_off()) return false;
+    if (t == 42 || ((t == 20 || t == 40) && cols % 256 != 0)) return cols % 128 == 0;
+    return cols % 256 == 0;
+}
+
+// shared memory of a block (the kernel's own sum: BN weight rows of WK + 8 halves, BM = 64 rows of XK + 8 = 136)
+size_t tile_bytes(int t, int64_t cols) {
+    const int wk = (t == 42 || ((t == 20 || t == 40) && cols % 256 != 0)) ? 128 : 256;
+    return (size_t) kTileRows * (wk + 8) * 2 + (size_t) 64 * (128 + 8) * 2;
+}
+
+struct Card {
+    int major = 0;
+    size_t shared = 0;
+};
+
+// the current card's (a layer split asks for each of its cards): read once a card
+Card card() {
+    static Card known[64];
+    static bool read[64];
+    int dev = 0, v = 0;
+    if (cudaGetDevice(&dev) != cudaSuccess || dev < 0 || dev >= 64) return Card{};
+    if (!read[dev]) {
+        Card c;
+#ifndef STRATA_MMQ_OWN_HIP
+        if (cudaDeviceGetAttribute(&v, cudaDevAttrComputeCapabilityMajor, dev) == cudaSuccess) c.major = v;
+        if (cudaDeviceGetAttribute(&v, cudaDevAttrMaxSharedMemoryPerBlockOptin, dev) == cudaSuccess) c.shared = (size_t) v;
+#endif
+        (void) v;
+        known[dev] = c;
+        read[dev] = true;
+    }
+    return known[dev];
+}
+
+// STRATA_POLY_PROMPT_BLAS=1: every product by the BLAS path, as on Turing and in a HIP build: how that path is
+// checked on a card that has the tiles
+bool blas_only() {
+    static const bool on = [] {
+        const char* v = std::getenv("STRATA_POLY_PROMPT_BLAS");
+        return v && v[0] == '1';
+    }();
+    return on;
+}
+
+// STRATA_POLY_BLAS_H16=S (local gfx1034 experiment; 0 or unset = off): the BLAS path's products come back as halves
+// (FP32 sums, a half stored), which rocBLAS has tuned gfx103x kernels for, where halves in and floats out runs a
+// generic fallback.  The sums are multiplied by 2^-S before they are stored (BLAS alpha, on the FP32 accumulator) and
+// by 2^S again in finish_rows: an expert's raw dequantized weights may be ~1e4 times its real ones (Inkling 2's
+// per-expert .scale is applied after the product), so its unscaled sums do not fit a half.
+int blas_h16() {
+    static const int shift = [] {
+        const char* v = std::getenv("STRATA_POLY_BLAS_H16");
+        return v ? std::atoi(v) : 0;
+    }();
+    return shift;
+}
+
+// gemm_iq_f16_grouped has a tile for the matrix on this card
+bool grouped(int t, int64_t rows, int64_t cols) {
+#ifdef STRATA_MMQ_OWN_HIP
+    (void) t, (void) rows, (void) cols;
+    return false;
+#else
+    const Card c = card();
+    return !blas_only() && c.major >= 7 && dequantized(t) && rows % kTileRows == 0 && whole_tiles(t, cols) &&
+           tile_bytes(t, cols) <= c.shared;
+#endif
+}
+
+// a matrix of the type is dequantized whole to halves and multiplied by the BLAS library (the dequantizer reads
+// the matrix as one run of values, 256 at a time)
+bool by_blas(int t, int64_t rows, int64_t cols) {
+    return dequantized(t) && cols % block_values(t) == 0 && (rows * cols) % 256 == 0;
+}
+
+// The two-term FP4 products for an NVFP4 matrix of rows this long, on a card that has them: the default, and what
+// STRATA_PREFILL_NVFP4=w4a4x2 names; any other value (fp16, w4a8, w4a4, off) keeps the halves.  Inkling 2 Mini
+// UD-Q4_K_XL on the RTX 5090, following the halves' greedy answers (8 prompts of 19 to 10,124 tokens, 256 tokens each):
+// the same most likely token at 98.5% of the steps (95.3% to 100% a prompt), against 100% for the halves run again.
+bool x2_rows(int t, int64_t cols) {
+#if STRATA_POLY_X2
+    static const bool asked = [] {
+        const char* v = std::getenv("STRATA_PREFILL_NVFP4");
+        return !v || !*v || std::string(v) == "w4a4x2";
+    }();
+    return t == 40 && cols % x2::kK == 0 && asked && nvfp4_x2_built();
+#else
+    (void) t, (void) cols;
+    return false;
+#endif
+}
+
+// a block a row; the rows go over the grid's two sides, which hold 65,535 each
+dim3 rows_grid(int64_t rows) {
+    const unsigned gx = (unsigned) (rows < 32768 ? rows : 32768);
+    return dim3(gx, (unsigned) ((rows + gx - 1) / gx));
+}
+
+void ck(cudaError_t e, const char* what) {
+    if (e != cudaSuccess) throw std::runtime_error(std::string("strata-poly prompt product: ") + what + ": " + cudaGetErrorString(e));
+}
+
+// Row i of xq = row ids[i] of x (row i without ids) as halves, times a power of two f that puts the row's largest
+// value in [1024, 2048): the multiplication is exact, so what is lost is a half's own rounding and nothing to the
+// row's size.  back[i] = 1 / f, which mul() multiplies the row's products by.  A row of zeros, or one with a value
+// that is not finite, is left as it is (and a value beyond a half's range saturated).
+__global__ void to_halves(const float* __restrict__ x, const int32_t* __restrict__ ids, __half* __restrict__ xq, int cols,
+                          int64_t ld, int64_t rows, float* __restrict__ back, int top) {
+    const int64_t row = (int64_t) blockIdx.y * gridDim.x + blockIdx.x;
+    if (row >= rows) return;
+    const float* src = x + (ids ? (int64_t) ids[row] : row) * ld;
+    __shared__ float most[256];
+    float m = 0.f;
+    for (int c = threadIdx.x; c < cols; c += blockDim.x) m = fmaxf(m, fabsf(src[c]));   // (a NaN is passed over by fmaxf)
+    most[threadIdx.x] = m;
+    __syncthreads();
+    for (int step = blockDim.x / 2; step > 0; step >>= 1) {
+        if (threadIdx.x < step) most[threadIdx.x] = fmaxf(most[threadIdx.x], most[threadIdx.x + step]);
+        __syncthreads();
+    }
+    int e = top;
+    if (most[0] > 0.f && most[0] <= 3.0e38f) {
+        frexpf(most[0], &e);                      // most = m * 2^e, m in [0.5, 1)
+        e = max(-100, min(127, e));
+    }
+    const float f = ldexpf(1.f, top - e);
+    __half* dst = xq + row * cols;
+    for (int c = threadIdx.x; c < cols; c += blockDim.x)
+        dst[c] = __float2half(fminf(fmaxf(src[c] * f, -kHalfMax), kHalfMax));
+    if (threadIdx.x == 0) back[row] = ldexpf(1.f, e - top);
+}
+
+// Row ids[i] of dst (row i without ids) = row i of y times back[i], for the rows of this launch's matrices only:
+// [bounds[0], bounds[n]).  The other rows of y are an earlier launch's (another run of experts, or a mixed layer's
+// other half), and dst's are not this launch's to write.  y may be dst itself where no row moves.
+template <typename Y>
+__global__ void finish_rows(const Y* __restrict__ y, int64_t ldy, const int32_t* __restrict__ ids,
+                            const float* __restrict__ back, float* dst, int64_t ld_dst, int cols, int64_t rows,
+                            const int32_t* __restrict__ bounds, int n, float post) {
+    const int64_t row = (int64_t) blockIdx.y * gridDim.x + blockIdx.x;
+    if (row >= rows || row < bounds[0] || row >= bounds[n]) return;
+    const Y* src = y + row * ldy;
+    float* out = dst + (ids ? (int64_t) ids[row] : row) * ld_dst;
+    const float b = back[row] * post;
+    for (int c = threadIdx.x; c < cols; c += blockDim.x) out[c] = (float) src[c] * b;
+}
+
+// the int8 kernel takes a matrix of this type with rows this long, whatever their number
+bool int8_rows(int t, int64_t cols) {
+    return !blas_only() && cols <= 0x7fffffff && kernels::gemm_iq_i8_takes(t, (int) cols);
+}
+
+// the rows' halves, then a float a row (back)
+size_t halves_bytes(int64_t rows, int64_t cols) { return ((size_t) rows * (size_t) cols * 2 + 3) / 4 * 4; }
+
+// One prompt path's buffers on the card: where a single matrix's two bounds lie, the products of a launch whose
+// rows go elsewhere, and the BLAS path's handle and a matrix's halves.  The last three are the caller's when it
+// gave them (give()), and this path's own when it had to make them.
+struct Ctx {
+    int32_t* bounds = nullptr;
+    int32_t bounds_host[2] = {0, 0};
+    float* y = nullptr;
+    size_t y_floats = 0;
+    cublasHandle_t blas = nullptr;
+    __half* dq = nullptr;
+    size_t dq_halves = 0;
+    bool own_y = true, own_dq = true, own_blas = true;
+};
+
+// a buffer of the card grown to `bytes`; the launches before may still read the old one
+template<class T>
+void grow(T*& p, size_t& have, bool& own, size_t need, cudaStream_t s, const char* what) {
+    if (need <= have) return;
+    ck(cudaStreamSynchronize(s), "waiting for the launches before");
+    if (own) cudaFree(p);
+    p = nullptr;
+    have = 0;
+    own = true;
+    ck(cudaMalloc(&p, need * sizeof(T)), what);
+    have = need;
+}
+
+#if defined(STRATA_POLY_ROCBLAS)
+// gfx1034 local (2026-12-06): the BLAS path's per-expert products through a tuned rocBLAS solution.  rocBLAS's own pick
+// for these shapes (W^T x X, 1 to a few dozen rows, FP16 in and out) is up to several times slower than the best kernel it
+// holds; tools/hip/tune_rocblas --plain measures them and writes `f16n` rows to the same table the Strata engine reads
+// (STRATA_ROCBLAS_TUNING: a file, or a directory with <arch>-rocblas-<version>.txt).  Unset, or a shape with no tuned row:
+// the hipBLAS call as before.  A solution that refuses a call falls back to rocBLAS's default for that call.
+struct PolyRocblas {
+    rocblas_handle h = nullptr;
+    strata::prefill::rocblas_tuning::Table table;
+    bool on = false;
+    unsigned long long tuned = 0, fallbacks = 0;
+    ~PolyRocblas() {
+        if (on && std::getenv("STRATA_ROCBLAS_VERBOSE"))
+            std::fprintf(stderr, "strata-poly: rocBLAS tuned products %llu, fallbacks %llu\n", tuned, fallbacks);
+    }
+};
+PolyRocblas& poly_rocblas() {
+    static PolyRocblas r;
+    static bool tried = false;
+    if (tried) return r;
+    tried = true;
+    const char* path = std::getenv("STRATA_ROCBLAS_TUNING");
+    if (!path || !*path) return r;
+    char version[128] = {0};
+    if (rocblas_get_version_string(version, sizeof version) != rocblas_status_success) return r;
+    int dev = 0;
+    hipDeviceProp_t prop{};
+    if (hipGetDevice(&dev) != hipSuccess || hipGetDeviceProperties(&prop, dev) != hipSuccess) return r;
+    std::string arch(prop.gcnArchName);
+    if (const auto c = arch.find(':'); c != std::string::npos) arch.resize(c);
+    std::filesystem::path file(path);
+    std::error_code ec;
+    if (std::filesystem::is_directory(file, ec)) {
+        std::string tag(version);
+        while (!tag.empty() && tag.back() == '.') tag.pop_back();
+        file /= arch + "-rocblas-" + tag + ".txt";
+    }
+    std::string err;
+    if (!r.table.load(file.string(), arch, version, err)) {
+        std::fprintf(stderr, "strata-poly: rocBLAS tuning not used: %s (%s)\n", err.c_str(), file.string().c_str());
+        return r;
+    }
+    size_t plain = 0;
+    for (const auto& row : r.table.rows()) plain += row.plain && row.tuned;
+    if (plain == 0) return r;   // a table of the Strata engine's shapes only
+    if (rocblas_create_handle(&r.h) != rocblas_status_success) return r;
+    r.on = true;
+    std::fprintf(stderr, "strata-poly: rocBLAS tuning on (%zu tuned per-expert shapes, %s)\n", plain, file.string().c_str());
+    return r;
+}
+// C (rows x r, ldc ldy, FP16) = W^T X through the table's solution; false: no tuned row (the caller runs hipBLAS)
+bool poly_rocblas_gemm(cudaStream_t s, int rows, int r, int cols, const float* alpha, const void* w, const void* x,
+                       const float* beta, void* y, int ldy) {
+    PolyRocblas& rb = poly_rocblas();
+    if (!rb.on) return false;
+    const auto* row = rb.table.closest(rows, cols, ldy, r, true);
+    if (!row || !row->tuned) return false;
+    rocblas_set_stream(rb.h, (hipStream_t) s);
+    auto call = [&](rocblas_gemm_algo algo, int sol) {
+        return rocblas_gemm_ex(rb.h, rocblas_operation_transpose, rocblas_operation_none, rows, r, cols, alpha, w,
+                               rocblas_datatype_f16_r, cols, x, rocblas_datatype_f16_r, cols, beta, y, rocblas_datatype_f16_r,
+                               ldy, y, rocblas_datatype_f16_r, ldy, rocblas_datatype_f32_r, algo, sol, 0);
+    };
+    if (call(rocblas_gemm_algo_solution_index, row->solution) == rocblas_status_success) { ++rb.tuned; return true; }
+    ++rb.fallbacks;   // (rocBLAS refuses a solution index before its first product loads the kernel library)
+    return call(rocblas_gemm_algo_standard, 0) == rocblas_status_success;
+}
+#endif
+
+#if defined(STRATA_MMQ_OWN_HIP)
+// gfx1034 local (2026-12-06): FEW-ROW EXPERTS on the quantized mat-vec kernels.  The BLAS path writes an expert's whole matrix
+// out as halves and multiplies it by its rows; for an expert with only a few rows (most of a prompt chunk's: top-k of many
+// experts) that copy costs far more than the product.  STRATA_POLY_FEWROWS=R (0 = off): an expert with at most R rows runs
+// the decode kernels instead (iq_mmvq, native_mmvq for Q3_K / Q6_K), on q8_1 images of the call's rows, up to 8 rows a
+// launch, its sums written as halves at the BLAS path's scale.  Not bitwise the BLAS path: the activations are q8_1 (as in
+// decode).
+int fewrows_limit() {
+    static const int v = [] { const char* e = std::getenv("STRATA_POLY_FEWROWS"); return e && *e ? std::atoi(e) : 0; }();
+    return v;
+}
+int fewrows_kernel(int t) {   // 1: iq_mmvq, 2: native_mmvq, 0: neither
+    switch (t) {
+        case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 29: case 42: case 12: case 13: case 7:
+        case 6: case 2: case 3: case 8: return 1;
+        case 11: case 14: return 2;
+        default: return 0;
+    }
+}
+struct FrQ81 { __half2 ds; int8_t qs[32]; };   // block_q8_1 (36 bytes)
+static_assert(sizeof(FrQ81) == 36, "block_q8_1 layout");
+// rows of halves -> q8_1 blocks, one 32-lane group a block (llama.cpp's quantize_q8_1: d = amax / 127, ds = (d, sum))
+__global__ void fr_halves_to_q8_1(const __half* __restrict__ x, FrQ81* __restrict__ y, long long n_blocks) {
+    const long long b = (long long) blockIdx.x * (blockDim.x / 32) + threadIdx.x / 32;
+    const int lane = threadIdx.x % 32;
+    if (b >= n_blocks) return;
+    const float xi = __half2float(x[b * 32 + lane]);
+    float amax = fabsf(xi), sum = xi;
+    for (int o = 16; o > 0; o >>= 1) {
+        amax = fmaxf(amax, __shfl_xor(amax, o, 32));
+        sum += __shfl_xor(sum, o, 32);
+    }
+    const float d = amax / 127.0f;
+    y[b].qs[lane] = amax == 0.0f ? 0 : (int8_t) roundf(xi / d);
+    if (lane == 0) y[b].ds = __floats2half2_rn(d, sum);
+}
+__global__ void fr_cols_to_halves(const float* __restrict__ t, __half* __restrict__ y, int n_out, int cols, int64_t ldy, float scale) {
+    const long long i = (long long) blockIdx.x * blockDim.x + threadIdx.x;
+    if (i >= (long long) n_out * cols) return;
+    const int col = (int) (i / n_out), row = (int) (i % n_out);
+    y[(int64_t) col * ldy + row] = __float2half(t[i] * scale);
+}
+#endif
+
+}  // namespace
+
+Mmq::Mmq() {
+    Ctx* c = new Ctx;
+    if (cudaMalloc(&c->bounds, 2 * sizeof(int32_t)) != cudaSuccess) {
+        delete c;
+        throw std::runtime_error("strata-poly prompt product: no memory on the card for two numbers");
+    }
+    ctx_ = c;
+}
+
+Mmq::~Mmq() {
+    Ctx* c = (Ctx*) ctx_;
+    cudaFree(c->bounds);
+    if (c->own_y) cudaFree(c->y);
+    if (c->own_dq) cudaFree(c->dq);
+    if (c->blas && c->own_blas) cublasDestroy(c->blas);
+    delete c;
+}
+
+Mmq::Work Mmq::work(int ggml_type, int64_t w_rows, int64_t w_cols, int64_t rows, bool by_ids, int64_t ld_dst) {
+    Work w;
+    // int8 and FP4: straight to dst's rows
+    if (!fits(ggml_type, w_rows, w_cols) || int8_rows(ggml_type, w_cols) || x2_rows(ggml_type, w_cols)) return w;
+    if (by_ids || ld_dst % 4 != 0) w.floats = (size_t) rows * (size_t) ((w_rows + 3) / 4 * 4);
+    if (!grouped(ggml_type, w_rows, w_cols)) w.halves = (size_t) w_rows * (size_t) w_cols;
+    return w;
+}
+
+void Mmq::give(float* y, size_t floats, void* dq, size_t halves, void* blas) {
+    Ctx& c = *(Ctx*) ctx_;
+    if (c.own_y) cudaFree(c.y);
+    if (c.own_dq) cudaFree(c.dq);
+    if (c.blas && c.own_blas) cublasDestroy(c.blas);
+    c.y = y;
+    c.y_floats = y ? floats : 0;
+    c.dq = (__half*) dq;
+    c.dq_halves = dq ? halves : 0;
+    c.blas = (cublasHandle_t) blas;
+    c.own_y = c.own_dq = c.own_blas = false;
+}
+
+bool Mmq::fits(int ggml_type, int64_t w_rows, int64_t w_cols) {
+    return x2_rows(ggml_type, w_cols) || int8_rows(ggml_type, w_cols) || grouped(ggml_type, w_rows, w_cols) ||
+           by_blas(ggml_type, w_rows, w_cols);
+}
+
+size_t Mmq::q8_bytes(int64_t rows, int64_t cols) {
+    return (halves_bytes(rows, cols) + (size_t) rows * sizeof(float) + 255) / 256 * 256;
+}
+
+bool Mmq::half_sums(int) { return false; }
+
+bool Mmq::split_exact(int ggml_type, int64_t w_rows) {
+    (void) w_rows;
+    // (by the type: a call's rows are long)
+    return x2_rows(ggml_type, 256) || int8_rows(ggml_type, 256) || grouped(ggml_type, w_rows, 256);
+}
+
+bool Mmq::reads_by_index(int ggml_type, int64_t w_cols) {
+    return int8_rows(ggml_type, w_cols) || x2_rows(ggml_type, w_cols);
+}
+
+bool Mmq::int8(int ggml_type, int64_t w_cols) { return int8_rows(ggml_type, w_cols); }
+
+void Mmq::quantize(const float* x, const int32_t* ids, void* xq, int ggml_type, int64_t cols, int64_t ld, int64_t rows,
+                   void* stream) {
+    if (rows <= 0) return;
+    if (int8_rows(ggml_type, cols)) return kernels::gemm_iq_i8_quantize(x, ids, ld, rows, (int) cols, xq, stream);
+#if STRATA_POLY_X2
+    if (x2_rows(ggml_type, cols)) return nvfp4_x2_quantize(x, ids, xq, cols, ld, rows, stream);   // (fewer bytes)
+#endif
+    float* back = (float*) ((char*) xq + halves_bytes(rows, cols));
+    to_halves<<<rows_grid(rows), 256, 0, (cudaStream_t) stream>>>(x, ids, (__half*) xq, (int) cols, ld, rows, back, 11);
+    ck(cudaGetLastError(), "the rows as halves");
+}
+
+void Mmq::mul(const void* w, int ggml_type, int64_t w_rows, int64_t w_cols, size_t stride, int n, const void* xq,
+              const int32_t* bounds, const int32_t* ids, int64_t total_rows, int64_t max_rows, float* dst,
+              int64_t ld_dst, void* stream, const int32_t* from) {
+    if (n <= 0 || total_rows <= 0) return;
+#if STRATA_POLY_X2
+    if (x2_rows(ggml_type, w_cols))
+        return nvfp4_x2_mul(w, w_rows, w_cols, stride, n, xq, bounds, ids, total_rows, max_rows, dst, ld_dst, stream,
+                            from);
+#endif
+    Ctx& c = *(Ctx*) ctx_;
+    const cudaStream_t s = (cudaStream_t) stream;
+    const int32_t* host_bounds = c.bounds_host;   // the BLAS path's, on the host
+    if (!bounds) {   // one matrix takes every row
+        if (n != 1) throw std::runtime_error("strata-poly prompt product: several matrices need their bounds");
+        c.bounds_host[0] = 0;
+        c.bounds_host[1] = (int32_t) total_rows;
+        ck(cudaMemcpyAsync(c.bounds, c.bounds_host, sizeof c.bounds_host, cudaMemcpyHostToDevice, s), "a matrix's bounds");
+        bounds = c.bounds;
+    } else {
+        const char* d = (const char*) bounds;
+        const char* lo = (const char*) mirror_dev_;
+        if (lo && d >= lo && d + (size_t) (n + 1) * sizeof(int32_t) <= lo + mirror_bytes_)
+            host_bounds = (const int32_t*) ((const char*) mirror_host_ + (d - lo));
+        else
+            host_bounds = nullptr;
+    }
+    if (int8_rows(ggml_type, w_cols)) {   // straight to dst's rows
+        if (!kernels::gemm_iq_i8_grouped(ggml_type, w, stride, (int) w_rows, (int) w_cols, xq, total_rows, bounds, n,
+                                         (int) max_rows, ids, dst, ld_dst, stream, from))
+            throw std::runtime_error("strata-poly prompt product: the int8 kernel did not start for tensor type " +
+                                     std::to_string(ggml_type) + " with [" + std::to_string(w_rows) + ", " +
+                                     std::to_string(w_cols) + "]");
+        return;
+    }
+    if (from) throw std::logic_error("strata-poly prompt product: rows by index need the int8 kernel");
+    // straight into dst where row i is row i (finish_rows then works in place); else by way of a buffer of this path's own
+    float* y = dst;
+    int64_t ldy = ld_dst;
+    // the halves path writes halves: never in place over dst's floats (rows would overlap), always the buffer
+    const int h16 = grouped(ggml_type, w_rows, w_cols) ? 0 : blas_h16();
+    if (ids || ld_dst % 4 != 0 || h16) {
+        ldy = (w_rows + 3) / 4 * 4;
+        grow(c.y, c.y_floats, c.own_y, (size_t) total_rows * (size_t) ldy, s, "memory for a launch's products");
+        y = c.y;
+    }
+    if (grouped(ggml_type, w_rows, w_cols)) {
+        if (!kernels::gemm_iq_f16_grouped(ggml_type, w, stride, (int) w_rows, (int) w_cols, xq, (int) w_cols, bounds, n,
+                                          (int) max_rows, y, (int) ldy, stream))
+            throw std::runtime_error("strata-poly prompt product: no kernel for tensor type " + std::to_string(ggml_type) +
+                                     " with [" + std::to_string(w_rows) + ", " + std::to_string(w_cols) + "]");
+    } else {
+        // The BLAS path: each matrix with rows, dequantized and multiplied on its own: Y[r0, r1) = X[r0, r1) W^T,
+        // as column-major C (w_rows x r) = W^T (row-major W read transposed) times X^T.
+        if (!by_blas(ggml_type, w_rows, w_cols))
+            throw std::runtime_error("strata-poly prompt product: no product for tensor type " + std::to_string(ggml_type) +
+                                     " with [" + std::to_string(w_rows) + ", " + std::to_string(w_cols) + "]");
+        if (!host_bounds)
+            throw std::logic_error("strata-poly prompt product: the matrices' bounds are not where mirror() says");
+        if (!c.blas) {
+            if (cublasCreate(&c.blas) != CUBLAS_STATUS_SUCCESS)
+                throw std::runtime_error("strata-poly prompt product: the BLAS library did not start");
+            c.own_blas = true;
+        }
+        if (cublasSetStream(c.blas, s) != CUBLAS_STATUS_SUCCESS)
+            throw std::runtime_error("strata-poly prompt product: the BLAS library took no stream");
+        const int64_t values = w_rows * w_cols;
+        grow(c.dq, c.dq_halves, c.own_dq, (size_t) values, s, "memory for a matrix's halves");
+        const __half* x = (const __half*) xq;
+        const float one = h16 ? ldexpf(1.f, -h16) : 1.f, zero = 0.f;
+#if defined(STRATA_MMQ_OWN_HIP)
+        const int fr = fewrows_limit(), frk = fewrows_kernel(ggml_type);
+        const size_t fr_q8_row = (size_t) (w_cols / 32) * 36;   // block_q8_1: half2 ds + 32 int8
+        bool fr_on = fr > 0 && h16 && frk != 0 && w_cols % 32 == 0 && (frk != 2 || w_cols % 256 == 0) &&
+                     (frk != 1 || w_cols % 256 == 0 || ggml_type == 6 || ggml_type == 7 || ggml_type == 2 || ggml_type == 3 ||
+                      ggml_type == 8 || ggml_type == 20);
+        if (fr_on) {
+            bool any = false;
+            for (int e = 0; e < n && !any; ++e) any = host_bounds[e + 1] - host_bounds[e] > 0 && host_bounds[e + 1] - host_bounds[e] <= fr;
+            fr_on = any;
+        }
+        // scratch: the dequantize buffer the skipped experts do not use (values halves): 8 rows of q8_1, then 8 columns of sums
+        FrQ81* fr_xq = (FrQ81*) c.dq;
+        float* fr_yt = (float*) ((char*) c.dq + ((8 * fr_q8_row + 255) / 256) * 256);
+        if (fr_on && ((8 * fr_q8_row + 255) / 256) * 256 + (size_t) w_rows * 8 * sizeof(float) > (size_t) values * 2) fr_on = false;
+#endif
+        for (int e = 0; e < n; ++e) {
+            const int64_t r0 = host_bounds[e], r = host_bounds[e + 1] - r0;
+            if (r <= 0) continue;
+#if defined(STRATA_MMQ_OWN_HIP)
+            if (fr_on && r <= fr) {
+                const void* we = (const char*) w + (size_t) e * stride;
+                __half* yo16 = (__half*) y + r0 * ldy;
+                for (int64_t c0 = 0; c0 < r; c0 += 8) {
+                    const int nc = (int) std::min<int64_t>(8, r - c0);
+                    const long long nb = (long long) nc * (w_cols / 32);
+                    fr_halves_to_q8_1<<<(unsigned) ((nb + 7) / 8), 256, 0, s>>>(x + (r0 + c0) * w_cols, fr_xq, nb);
+                    if (frk == 1) kernels::iq_mmvq(ggml_type, we, fr_xq, fr_yt, (int) w_cols, (int) w_rows, nc, stream);
+                    else kernels::native_mmvq(ggml_type, we, fr_xq, fr_yt, (int) w_cols, (int) w_rows, nc, stream);
+                    const long long nn = (long long) w_rows * nc;
+                    fr_cols_to_halves<<<(unsigned) ((nn + 255) / 256), 256, 0, s>>>(fr_yt, yo16 + c0 * ldy, (int) w_rows, nc, ldy, one);
+                }
+                continue;
+            }
+#endif
+            kernels::iq_dequant_f16(ggml_type, (const char*) w + (size_t) e * stride, values, (uint16_t*) c.dq, stream);
+            void* yo = h16 ? (void*) ((__half*) y + r0 * ldy) : (void*) (y + r0 * ldy);
+#if defined(STRATA_POLY_ROCBLAS)
+            if (h16 && poly_rocblas_gemm(s, (int) w_rows, (int) r, (int) w_cols, &one, c.dq, x + r0 * w_cols, &zero, yo, (int) ldy))
+                continue;
+#endif
+            if (cublasGemmEx(c.blas, CUBLAS_OP_T, CUBLAS_OP_N, (int) w_rows, (int) r, (int) w_cols, &one, c.dq, CUDA_R_16F,
+                             (int) w_cols, x + r0 * w_cols, CUDA_R_16F, (int) w_cols, &zero, yo, h16 ? CUDA_R_16F : CUDA_R_32F,
+                             (int) ldy, CUBLAS_COMPUTE_32F, CUBLAS_GEMM_DEFAULT) != CUBLAS_STATUS_SUCCESS)
+                throw std::runtime_error("strata-poly prompt product: the BLAS product failed for tensor type " +
+                                         std::to_string(ggml_type));
+        }
+    }
+    const float* back = (const float*) ((const char*) xq + halves_bytes(total_rows, w_cols));
+    if (h16)
+        finish_rows<__half><<<rows_grid(total_rows), 256, 0, s>>>((const __half*) y, ldy, ids, back, dst, ld_dst, (int) w_rows,
+                                                                  total_rows, bounds, n, ldexpf(1.f, h16));
+    else
+        finish_rows<float><<<rows_grid(total_rows), 256, 0, s>>>(y, ldy, ids, back, dst, ld_dst, (int) w_rows, total_rows,
+                                                                 bounds, n, 1.f);
+    ck(cudaGetLastError(), "the products to their rows");
+}
+
+}  // namespace strata::poly

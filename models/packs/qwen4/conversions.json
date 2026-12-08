@@ -1,0 +1,3227 @@
+{
+ "schema": 1,
+ "tool": "tools/iq_pack.py",
+ "compat_bf16": true,
+ "source_shards": [
+  {
+   "name": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "size": 13386391840
+  },
+  {
+   "name": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00002-of-00002.gguf",
+   "size": 21760487616
+  }
+ ],
+ "tensors": [
+  {
+   "name": "blk.0.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "9a514886bc9011dc84d00c5378012b072e056c570e68480de21e915f8ded1200"
+  },
+  {
+   "name": "blk.0.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "615b205db77dc3044e3c3bd5df0f7b136bfb977118ddddaa2e91bd817583220d"
+  },
+  {
+   "name": "blk.0.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "d3dcf74086373fed1babfb2eb57f754fb9ead85a2886f424db666e77c1a5fa7a"
+  },
+  {
+   "name": "blk.0.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01422119140625,
+   "source_sha256": "80a49ad1a49e985b0c1d20534d668419d94930c67561cdf230b7c96e669b5f9d"
+  },
+  {
+   "name": "blk.1.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "48a0737f36716cb016c6edd155254307cf21c4be5d8c97f93a05cafdeb3a4274"
+  },
+  {
+   "name": "blk.1.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "675a250510ef30672795a0f6d9dc3f9fd19e86619ee7b8de4432d49daeeb60d0"
+  },
+  {
+   "name": "blk.1.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0065460205078125,
+   "source_sha256": "43346f867eb33d885b624004a50d652684c4bc6c3e47a33d71be87dfaa5d390b"
+  },
+  {
+   "name": "blk.1.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.009033203125,
+   "source_sha256": "629fc777f9e9e4f4d183928e8f2c3ea19cc2a01e91ae31d203e7632d2bf82d01"
+  },
+  {
+   "name": "blk.1.ple_conv1d.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "BF16",
+   "dst_type": "F16",
+   "exact": false,
+   "max_abs_err": 2.9802322387695312e-08,
+   "method": "bf16->f16 round-to-nearest-even (--compat-bf16)",
+   "source_sha256": "340bc9713a0a7b8e2f59faffe7ef807b99eb292f1b1f87278bf0fe36c41a6d4c"
+  },
+  {
+   "name": "blk.2.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "d10ed112cfdade07ba2357341c63de1e17109e92646f1613cd18cc13c0f1d8e1"
+  },
+  {
+   "name": "blk.2.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "5e8f7e7bf133bdf160274abf8533e31d4ebbb98c8f9863aae5d45cb91b67b870"
+  },
+  {
+   "name": "blk.2.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0035400390625,
+   "source_sha256": "796df52e9524317ef6f8be3496e757cf2ec8aad2737239a61ed3324bf564f648"
+  },
+  {
+   "name": "blk.2.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01129150390625,
+   "source_sha256": "419bba41aac25edf11dc4cdb65310395201cd5356c4e4a1d259af6f29618d577"
+  },
+  {
+   "name": "blk.3.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "ce0a6a499c039a53768fa86bd93a7652249f500f19eccf986fc34a6c91923cc6"
+  },
+  {
+   "name": "blk.3.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "f0e824d5c0a4ce04cce4a621fed8a4e00e5b8d6304ecd47c5d289f271e6e3ccc"
+  },
+  {
+   "name": "blk.3.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "5e96fa296dccfaf452f9730a216eaa13e4accd330dce69ad3114e935684f84d7"
+  },
+  {
+   "name": "blk.3.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "93c0fc034d96b6c3fb424a6343938cf442e7eeb58aa77318a3f8515b7a3eee2e"
+  },
+  {
+   "name": "blk.4.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "6b222c3e5860da3432a5e6801453bd6bf3c156f4b5037d50fb6e721592032b9c"
+  },
+  {
+   "name": "blk.4.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "824196f22626b3d9b299137312a6ef0a390d4860c58b767443ec6a9d4b808259"
+  },
+  {
+   "name": "blk.4.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0077056884765625,
+   "source_sha256": "ddb0244bc1c812164fe0d20a0846f3130fcb55442132b6c1c50ccb6162e75ff3"
+  },
+  {
+   "name": "blk.4.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "f21164b161f62ff8abef8be5fec6376d9b0eb47f3e7523907b42e335ce91b670"
+  },
+  {
+   "name": "blk.5.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "bcc274363b874fef9e1e5dea9d4b89e70ed307864636eebc0bd839d7cb2a8cc9"
+  },
+  {
+   "name": "blk.5.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "72423d8df95f081636372559e852ea309519a56d152166b4ef9e828b5f50d17a"
+  },
+  {
+   "name": "blk.5.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00732421875,
+   "source_sha256": "82a3a5fc24565528c00f902fd67b9f3f43524a18ca4350453bc280115735d847"
+  },
+  {
+   "name": "blk.5.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "acd40fd0f0a5b3136b267ab670bede51bbe9c0782c90a025d8f6e5809d0ebf6d"
+  },
+  {
+   "name": "blk.6.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "85b57c0b857aaf9c5bc8f31ab85e51dce31a6802fc3d4569e814c50d48b1d6f3"
+  },
+  {
+   "name": "blk.6.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "69f14cb0cfc46bf593b6b1df1094e11724e4252f4abf8dc3a0917e9f6571d136"
+  },
+  {
+   "name": "blk.6.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.013580322265625,
+   "source_sha256": "50cafaf28618dc77de3fcca6f0f6dfa57c5d138f133a36c3feda853476943977"
+  },
+  {
+   "name": "blk.6.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "7b0d25012194eec0662d516862f916f3d9c2211566918187a261f700028438f1"
+  },
+  {
+   "name": "blk.7.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "a2eaef48e5b2203fea0f58fa5bac1edb9728cd592644af1c73bd580b68054777"
+  },
+  {
+   "name": "blk.7.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "7f79f15000b30830ce51d67e154d16d23fd630a52f1f586ea258925d1bb0c961"
+  },
+  {
+   "name": "blk.7.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "591688efc7a6b4181476b2455a988e537a1a33f487a230d6b68899c7f13ded77"
+  },
+  {
+   "name": "blk.7.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01483154296875,
+   "source_sha256": "7858db54ba3609f4f308dde378fdbcd735a460240ad4ef1af699de03d7a71c58"
+  },
+  {
+   "name": "blk.8.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "c0071df2fa4244f846fb7ff485671534168e815444c87a4f0832a3e52cd25948"
+  },
+  {
+   "name": "blk.8.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "b8cb54a07924d02d2b02bcfdc635440249833e6841fca7377c912ba88d7d7bc9"
+  },
+  {
+   "name": "blk.8.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "b48f29676a098715ead3bf07ca2f3f8f2782ca7147efe27d6d175bce0633fd63"
+  },
+  {
+   "name": "blk.8.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.007568359375,
+   "source_sha256": "b76bf3f244fa9583080f4d52d03f4ce581314279b31f88a1c96353a7aa19e400"
+  },
+  {
+   "name": "blk.9.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "ff9971459b08e34127f8eb9a0020623bc75c158e6196b84938787464c6e79e6b"
+  },
+  {
+   "name": "blk.9.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "f7889cdf0df8b31249e9645011ff712476f7a7ee9eb28d2e0bf5e4fc8845f1b0"
+  },
+  {
+   "name": "blk.9.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0074615478515625,
+   "source_sha256": "464b9cefb1b373a967dbf58bdd728633b931859235c85fec8c0629dac107e100"
+  },
+  {
+   "name": "blk.9.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "3cfa5faf8d4d8a641588f45466747256863d2639a4eb4fed11a386a66485b3dc"
+  },
+  {
+   "name": "blk.10.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "82b9f4d09fb05fddfd3c17fb86e27b9b5a3186cfd6be43965cd82550bbb92910"
+  },
+  {
+   "name": "blk.10.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "4bdb266df28a7f7257c7611b34c61ed5e04bc66ea8b1ba3cea770e111ecde525"
+  },
+  {
+   "name": "blk.10.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.009765625,
+   "source_sha256": "c452298c12357a65c39a10e2895015d4777cef8b137f56f2595ce6a896890baa"
+  },
+  {
+   "name": "blk.10.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "6fef33fc071902747c3314c8ca907b960065e346ba4a3dce2a2f6c84fd73bb61"
+  },
+  {
+   "name": "blk.11.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "9f0ddbc6012ccdbc38aa3f0965ee749cc4f1fd6a84f2f142b29ba91fcb500902"
+  },
+  {
+   "name": "blk.11.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "2c9eb165962b87550096afa713679d26f89727b1734be0e69e9b1d1a0d28efc8"
+  },
+  {
+   "name": "blk.11.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "b3ffdaf5565f5ebab66d2c318df533ad6a9c7de1d85cd397ee3b032f2d5e957c"
+  },
+  {
+   "name": "blk.11.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "94f971433c607461ba3be128428ea5ebbf896b1e18805193967a52d459a6ed78"
+  },
+  {
+   "name": "blk.12.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "333f30773b4b018d4dc5e8b27bcfef24222644a72b5fe696d8052f32ff5a44be"
+  },
+  {
+   "name": "blk.12.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "b5ecfcfd7828270fd4b4985a9770c6cc57b965e78bf06cabfc3ab52e590ea451"
+  },
+  {
+   "name": "blk.12.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "af9e0a2aaf9469aa7d62aeb93f516e24e9670f2664100b619fe67063c4361206"
+  },
+  {
+   "name": "blk.12.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "5c55e41912566dea612308f32d3b7a76e3284e7ea15694840b01411f7b33952e"
+  },
+  {
+   "name": "blk.13.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "cc46cb67ce63f04439600ca767c3e7914eef0b300ee32859c0bba76f1d29617c"
+  },
+  {
+   "name": "blk.13.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "51ac4f578ed609ee33330e0b76051a9c9286a47a65db745d7c31e2ddbabf355b"
+  },
+  {
+   "name": "blk.13.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "b14033d0aa3c3e63f4ecec65a6b3b6f45b10b1489686aad792991040d31a9402"
+  },
+  {
+   "name": "blk.13.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "443ce793e34268087729c736b3a66701fb44f80fbd67d3d00543bfadbd9bda13"
+  },
+  {
+   "name": "blk.14.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "2cb83dba7c9f196c8258264be679e77aa50713e87c888b1ff1ca403768e6f246"
+  },
+  {
+   "name": "blk.14.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "1271a44475d78ca5ef7db7d751080a580f25a3e505f46b340cfaa5c4e282b8f1"
+  },
+  {
+   "name": "blk.14.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "25f6d747568e84bcd48aa8c55370bc0fb7ade41b476eed9f5f3d4adb979f20df"
+  },
+  {
+   "name": "blk.14.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "4156273253c1720de30ba55534338aae9f13caeff9ee3e5cc86e431b19d551b0"
+  },
+  {
+   "name": "blk.15.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "bfab39efbfd69356cf426528831fc39b07d81a59499f4f05d176279e355b1488"
+  },
+  {
+   "name": "blk.15.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "78ddb5ad4c196c3de0236d4aed25c7e2f579173e49aed057170e32bb98eeb8b3"
+  },
+  {
+   "name": "blk.15.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.013671875,
+   "source_sha256": "9060be0f7680c9b5e9008ffd0b4f681b0bfd0c91bc7a0d55db6ae7fec17c06b4"
+  },
+  {
+   "name": "blk.15.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "f03554372bcf093b76b3e757ecd17d4cb4021b08390a9361be46393c389f600c"
+  },
+  {
+   "name": "blk.16.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "fd608f91f74246ee6f698014fac8c39f52ed3e8491a9d0bb8d047f3dc4d15974"
+  },
+  {
+   "name": "blk.16.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "a09011cab849db542867d0d8aa7cb32d3bdcad25ec11b4bb272262d747658d36"
+  },
+  {
+   "name": "blk.16.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0074462890625,
+   "source_sha256": "79382ff450e3dbbd805103f172fb95754c96995b8ebfe0636242675ce9a13296"
+  },
+  {
+   "name": "blk.16.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "bc28f95bcf9ac3850bff26475687425d50abee07f0583786ab418b06781f8113"
+  },
+  {
+   "name": "blk.17.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "5e869b7adf67dc9fd5689f0c316fffdb01a0c54ea6ee9926124b579e1f8908d5"
+  },
+  {
+   "name": "blk.17.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "3c5709e8f96e268b18475ca3843c0a677d5d0826012ab01f7aa08797a70dbf81"
+  },
+  {
+   "name": "blk.17.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015533447265625,
+   "source_sha256": "54eba3b3f395ac2b6cba13507323565f781e30ff8f066fb6d3bfc8a06140f4cb"
+  },
+  {
+   "name": "blk.17.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "0d283d2c219af17a54535557ca6b9bdad53fd56d85663385220ebda171338cf3"
+  },
+  {
+   "name": "blk.18.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "e6115d1382e1608627b196a3ad1e2d3a146f41d343e132e1141e28bb3ee37abb"
+  },
+  {
+   "name": "blk.18.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "a8558b1b4362236bfaf3c9eb3c2ffe5aad8dd9d82c8cfa0b6ba9f1c2b87a446f"
+  },
+  {
+   "name": "blk.18.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "2f4e4df4fbc6f297a54fb5c557d2fbccd4e6e26aa5ae36628cf0c6f67fda7a43"
+  },
+  {
+   "name": "blk.18.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.006103515625,
+   "source_sha256": "711ba04fedb5367e842efbe00db915d3340979b3c9a3f7f2e3b7c538eb16a5b3"
+  },
+  {
+   "name": "blk.19.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "61b563e792fa3739a9bbc6f5c7a2aa2e637e582d134d8d0c0f8cd1104da002bb"
+  },
+  {
+   "name": "blk.19.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "340a6e73ec16bb9837ad4f9d3101b78f19793cd6dfb289502fc0889c38565ade"
+  },
+  {
+   "name": "blk.19.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "e4f8577e9418cccdfe1a2694193048b07ad7b2a2990cdccaf66c00eb9141a5e7"
+  },
+  {
+   "name": "blk.19.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.01171875,
+   "source_sha256": "e35d276c425547b3cbcc77909b7214205b1638afb4f73a9c30bf5164396152f6"
+  },
+  {
+   "name": "blk.20.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "e222a862067cf19dd95de239a6ba9a453957f89f765ff12485e4a11477c02641"
+  },
+  {
+   "name": "blk.20.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "10257e08997e1eef5acb7b42a08fb7295b1bf61e4e52454e39ef8f1bccfd51c9"
+  },
+  {
+   "name": "blk.20.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00579833984375,
+   "source_sha256": "61fb924d70719b3f7e0046846ea7e32cd7318cabe3353710bf1fde45d07e600c"
+  },
+  {
+   "name": "blk.20.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "1c3274df0c44f3ecfe787b1b962149129a8ed371ba56bc382a407d508979a5e4"
+  },
+  {
+   "name": "blk.21.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "40ef7303c7dfc52b8ada223172e0981fd0ac8283d1827baa0e695451a550b7e3"
+  },
+  {
+   "name": "blk.21.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "7525370407266f99fa94973a62fc7592884e563cf2901428c633f0388a991c8e"
+  },
+  {
+   "name": "blk.21.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0077362060546875,
+   "source_sha256": "476325abc14531d1d230bfcba3d09f1d2b1d28f94361fdb25201b6ded87de74c"
+  },
+  {
+   "name": "blk.21.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "178434f3dd22ab369e05c4be84f970e6a26f56bdcffecabcee87cbb353453d0c"
+  },
+  {
+   "name": "blk.22.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "13d79e82ef885b726e1993bedbb5ef7e10e344521eee391eddbad6a1daa60276"
+  },
+  {
+   "name": "blk.22.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "0c2b5ca164de27ec364460e1d4f73ae75b63a9df88dca5e2590b6f19ebcef5a4"
+  },
+  {
+   "name": "blk.22.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00457763671875,
+   "source_sha256": "5a6b984d1a2c6d0afdb7dd250b378025f743ee5a08bb8cd42703d7b939739926"
+  },
+  {
+   "name": "blk.22.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "90d4b6f7131480ca0a4c172a127c40c16f05ddddb89462e300f188c2d8e32f34"
+  },
+  {
+   "name": "blk.23.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "efc9011becc7533ec1f79992f1962860f4fc2bd8c53615700d45d17500b5cb61"
+  },
+  {
+   "name": "blk.23.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "c59624b8aeefb50a82980c7f3ce6cc5cfc0445d970f78cd184c3733ba254d6af"
+  },
+  {
+   "name": "blk.23.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00933837890625,
+   "source_sha256": "1370e72da3aa9a1ddf9662680fd376cd4c83381914a1dd95d442e0a231c32711"
+  },
+  {
+   "name": "blk.23.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "ceec7a2db868bd73adccdb8f531b87d51c42534ed94c42dcd519891378f102a8"
+  },
+  {
+   "name": "blk.24.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "9cb6ada6d3c1b8dc4700c3e2feb2c30cc91922fcf02aad873baf7005ae96ee84"
+  },
+  {
+   "name": "blk.24.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "6dd25ac79ce9415dd27a93d674a3c8feb36832d6b4a772231e6882d2e3370277"
+  },
+  {
+   "name": "blk.24.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "ae6fda8a0282b0bc5913d86364376d05b053d09f9aeaa1e12c0cf4e9bc31e112"
+  },
+  {
+   "name": "blk.24.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "296a2655a1b3ba2fab347e6abc7c7790663018306c9b5ca5a76f283c01444dc7"
+  },
+  {
+   "name": "blk.25.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "7dc8481e81da6a7d57791fb3d649eea82bec23157988a92602a28dc3b82a4f3a"
+  },
+  {
+   "name": "blk.25.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "085db5bcfa42567dac5bbf97d8f5767371857846026c06e98f745c292d8bb800"
+  },
+  {
+   "name": "blk.25.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.005859375,
+   "source_sha256": "cd6be0f3809df294abd09be680913d6777b50a918948022404b35205e00985b7"
+  },
+  {
+   "name": "blk.25.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "4360f88bc86dc870e28cad1e5c6c7309bd121c2ef875a61553885c10757aa55e"
+  },
+  {
+   "name": "blk.26.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "1cbf973c24efa2ff5277e650cb022e679ef935c1b7a71b0ed0ea74d08dc21fd5"
+  },
+  {
+   "name": "blk.26.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "efd4fc9fe606403dae04177b6d3191e149819d3213fc5ae53423d151c0c84155"
+  },
+  {
+   "name": "blk.26.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0042266845703125,
+   "source_sha256": "ba0e622643c1a472def7968fd30e35355194ed0a2c705e859793221db0ca4ed4"
+  },
+  {
+   "name": "blk.26.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00909423828125,
+   "source_sha256": "820b138b71101def190c2ba9113d2503ee599a7e1934e52b3fe80d3313582831"
+  },
+  {
+   "name": "blk.27.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "093adb1d1ced0f28966e56c0aaccc64433a757cd8913d7da3b819ba436fbfeb9"
+  },
+  {
+   "name": "blk.27.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "2fdbbd434f2f52f05c945c042e90b26a3e36c21b5d47c58fc141838b81852c3f"
+  },
+  {
+   "name": "blk.27.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.009490966796875,
+   "source_sha256": "6e05f4fafa0c42817c55ec4f5a8be14068ba145373f159802bfcedf805a32ae9"
+  },
+  {
+   "name": "blk.27.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "9754c814c030e601d4d6a52f7edf7b4ffe2489f33cb91ae42abda1c6051bcbd5"
+  },
+  {
+   "name": "blk.28.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "ecd9c99725d85c8e10af25d42845d8a458a0cbadc1155e348eba2513b6a0f0a7"
+  },
+  {
+   "name": "blk.28.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "2070bb30044852d8538d97d80ced80f5c7118cacbf187b92f616cd64ca7d2ab0"
+  },
+  {
+   "name": "blk.28.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "d4c26fdf691ff1012576698917bbf7d70eb70621520bcc15962e3b8190aad955"
+  },
+  {
+   "name": "blk.28.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "4cbd135ca260ea8e6c6a7b795049e5725207fbe606fb62a854a48df9d2d55da0"
+  },
+  {
+   "name": "blk.29.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "21f713e8e6b24b0b86854f55054ff1afac6a9f051d8413dc1a95c83df922afad"
+  },
+  {
+   "name": "blk.29.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "fea3c0bd68e8014fafbcbe13576d115956c4f151c2f3c79a8d09c500b30e15ae"
+  },
+  {
+   "name": "blk.29.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "1ecc92136682d8bd270fa75134dbfaa8fe2f1ca55dada30f9e41e55777f52fd3"
+  },
+  {
+   "name": "blk.29.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "4c0c9881d798eca1ea030b6453bc4e6a68f26c0a0bc398afb84f90484f81a782"
+  },
+  {
+   "name": "blk.30.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "b93eb6e2d83f2c1a0926eb8cbb15b3183e0973337a5e524fbf66b20f3107b6d1"
+  },
+  {
+   "name": "blk.30.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "29b13f71f254581c20db428b40b811ae71f7b9f12e959668b62edb219a0c7909"
+  },
+  {
+   "name": "blk.30.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.005859375,
+   "source_sha256": "87fed82a1f0cc04c73d3dfe6226049f2bf728e858e07a913c7981c6d184af077"
+  },
+  {
+   "name": "blk.30.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "39b32139cb13aa57f407a1f40341a9b4d0708ff916b34cb3c1072d6206a7eb35"
+  },
+  {
+   "name": "blk.31.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "893175e908661a7613ba7a5d7ec706e7af75ab32ae3b2c6e0e8c2781e0bc4df9"
+  },
+  {
+   "name": "blk.31.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "70636f672280dcc09ded6f4cc74d69e5b503b84c72df26a94b0853915d8814aa"
+  },
+  {
+   "name": "blk.31.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00921630859375,
+   "source_sha256": "f4307ac2e4f7493ff23688b364213d4f5f6c3c45a0bdd9273456790dca411420"
+  },
+  {
+   "name": "blk.31.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0060577392578125,
+   "source_sha256": "4b4b6201127dbd7ff347b8019363283f5f5bf257dc17c86944e8eb8d250ad02e"
+  },
+  {
+   "name": "blk.32.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "8de9b7b465a43cc013b0d65622c77744d2e2bc22f9476d3a844d4a9c421cb484"
+  },
+  {
+   "name": "blk.32.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "7702a887880fad1035df576b86d916a3ee05f5bc112a1e1ea48ff33861236830"
+  },
+  {
+   "name": "blk.32.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "8ad5012bd8b08d78d75f9c083bacb5528b3acf26dc5e457733729056e2b97ac3"
+  },
+  {
+   "name": "blk.32.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.006561279296875,
+   "source_sha256": "171dae03830869ba1db38f69d42a167cb093939b7a164b1bd455b0e95b2be3f1"
+  },
+  {
+   "name": "blk.33.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "98099e052e706c3d4085e1f57b90759f542d196458af019e21654da2c68fbfd1"
+  },
+  {
+   "name": "blk.33.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "b3edf7a134c15a1470def2a985947d23554d2154c36d694ec4caefa6f9de5e16"
+  },
+  {
+   "name": "blk.33.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "343540ea0746a52bc86f54414cbbd95d08acb6c81746fda2e1e86b1d8a7a6c1f"
+  },
+  {
+   "name": "blk.33.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0067138671875,
+   "source_sha256": "bf17aea3bd4d331b04d85cfc81663017ec23ecef49abeea7821baeebff3bfbe4"
+  },
+  {
+   "name": "blk.34.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "8fb5084a2aeb74672281d0af84915fa9220b2e5e11e621a9ee5c950718ed43d2"
+  },
+  {
+   "name": "blk.34.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "3ea0645c53de31b50929a9cf2a3450d179f655de6301d42736e28c55cf3be483"
+  },
+  {
+   "name": "blk.34.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "441e8fdb877550311a06accd5859bf1e2c73628a13bd5ab7960303cc16cbb71b"
+  },
+  {
+   "name": "blk.34.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.013397216796875,
+   "source_sha256": "cb847aaa986bf08ecea4fe65c42dafe5d8d7bb5182d3474987e7bd6fb29d4e00"
+  },
+  {
+   "name": "blk.35.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "57aee3e0a567162ff844b833edbbc6dd1ef7fcfbabbac0d720802759a38e41aa"
+  },
+  {
+   "name": "blk.35.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "25efdc02628c0ad6da5494c3f5ab0ba71c93f2e659ddd4d71df9b9332a65730b"
+  },
+  {
+   "name": "blk.35.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "6307e9da43025e30f898ba5ee4226738d57ce388af70f92013d2074999bf3a4b"
+  },
+  {
+   "name": "blk.35.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "40ba30e06b57da5c262276a85004228e5f2c8844e5b5acb6e9e1a6b4719dd068"
+  },
+  {
+   "name": "blk.36.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "03fcf8485fea638648305110d5f35e3df99955d734d5ee5e6a3bb0a094eadbde"
+  },
+  {
+   "name": "blk.36.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "76ed7747fdcfd70b51ffca07ca667f11459d1636225868866b369e2a31e96d0e"
+  },
+  {
+   "name": "blk.36.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00811767578125,
+   "source_sha256": "52ca15483b23a96ebada440891567df6d29b5b2304c32bc1b2abcf235b8ff7ec"
+  },
+  {
+   "name": "blk.36.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "da9b3c40cf1063a8b86429671680fc66fac483174afc83e7ebd39a1d20a9564f"
+  },
+  {
+   "name": "blk.37.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "c1fb8022c28bc8bcc360b5da86bad2b6cb457adc5e5234827e689a4ca80c899c"
+  },
+  {
+   "name": "blk.37.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "a3c5105f3e0a7cdf066ab1e08b200511ccddeafb4a8c52f4902be102f99a99ab"
+  },
+  {
+   "name": "blk.37.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.005859375,
+   "source_sha256": "2ba0eed8b9139571ae9cd9d843ccb80039dfe06cef0a3170ee861d21a58c9ddc"
+  },
+  {
+   "name": "blk.37.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "e48f770b4f1c467c24c01562bb8ffda5784de551943a6e046da1129545363f4b"
+  },
+  {
+   "name": "blk.38.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "31addc9fda4b9443050a603d91b6206935032ff4d907f751240fe1df024d3f4d"
+  },
+  {
+   "name": "blk.38.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "f0441e8bc03aae501998dc6adaa9154b9ee3ed38ef7c8679cc7a96770671f64f"
+  },
+  {
+   "name": "blk.38.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0078125,
+   "source_sha256": "7bcfb5c0374eba9c622de3dd1f6a5838e816f88eb843cdfc12d4da83f2051ba8"
+  },
+  {
+   "name": "blk.38.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "cdc2b720f6798d96f24192ea5c9aaa17af0f5a654d52b61a7b145af98332b725"
+  },
+  {
+   "name": "blk.39.ffn_gate_inp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "c33aaaa70a5d24e6d7a6618a852d113e4a727ab7a6e196c359867308d73e5aad"
+  },
+  {
+   "name": "blk.39.ffn_gate_inp_shexp.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "F32",
+   "dst_type": "BF16",
+   "method": "f32->bf16: the values are BF16's (low 16 bits zero)",
+   "exact": true,
+   "max_abs_err": 0.0,
+   "source_sha256": "4f08fc1383faa86b741262bf3a178ad2714e169307cb26b65ce2969c0668455c"
+  },
+  {
+   "name": "blk.39.hc_attn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "e78e0aea06b9a7a828dd40fbbc1e20314857c3037a9dfeda790304a90c138f51"
+  },
+  {
+   "name": "blk.39.hc_ffn_up.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.015625,
+   "source_sha256": "c497d11d18021203faf62595bcae95d5ea98c634d522a0d86f9cf72f8ef5d13b"
+  },
+  {
+   "name": "blk.0.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00182342529296875,
+   "source_sha256": "0a45b431e711ae8bfdfd2758bffb6a49fca0d32b94a9b8946c72ef25b45efde8"
+  },
+  {
+   "name": "blk.0.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000972747802734375,
+   "source_sha256": "04a796c8fec204e781ef9c31ff3a6d7e18aecad2c6a40d65ad2ce0a9cee27fa6"
+  },
+  {
+   "name": "blk.0.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00382232666015625,
+   "source_sha256": "bfd57bb9eb3bd1c0c49cae63a462886a2453deace205e0f4cc0da4b0fb6cd69d"
+  },
+  {
+   "name": "blk.0.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000415802001953125,
+   "source_sha256": "5076473fe67887d7ecbc8edea9a076875c4bb8f87b80f6b3822185126b713a7a"
+  },
+  {
+   "name": "blk.1.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "5c370dcda7fe80899a9a0c3ac6fc40f4f154511050a62454a016fc647a7e7c78"
+  },
+  {
+   "name": "blk.1.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00091552734375,
+   "source_sha256": "f02af7a8f90009579ff369a00183d3cbafb0830a5100ae51064f2b6421f8af52"
+  },
+  {
+   "name": "blk.1.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.003875732421875,
+   "source_sha256": "c45826e205cae2a0fc292c9835dd2269d16a2be4529e59954de67918716107aa"
+  },
+  {
+   "name": "blk.1.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000797271728515625,
+   "source_sha256": "58873e490dfb6e6bd6dafa643611b4221d6f3f1ac92869e53d9aacfef1ddaaaa"
+  },
+  {
+   "name": "blk.2.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.002044677734375,
+   "source_sha256": "05f01ef99af252be1da68a20b32de2afa1a45cfc20a4372231cc4551ca78a47a"
+  },
+  {
+   "name": "blk.2.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009517669677734375,
+   "source_sha256": "14c0cbbec8574df0308d3013156cb65814589b866c1f9478edc009157a62da56"
+  },
+  {
+   "name": "blk.2.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0029296875,
+   "source_sha256": "47ad7159833d7f1bd839ff1ed1a70124b108f45ebc683fb07138736b0bc2fead"
+  },
+  {
+   "name": "blk.2.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00049591064453125,
+   "source_sha256": "dac7eca1ef86fe7f46c1f16ce3ecf505b0c3ee0ba11274c22a8fa4109869021d"
+  },
+  {
+   "name": "blk.3.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00299072265625,
+   "source_sha256": "821e2c0a5e16705b7623eead04e3855eadad5b0766197c0f81a4b69fcb4cb8dc"
+  },
+  {
+   "name": "blk.3.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00087738037109375,
+   "source_sha256": "5347c8e335dac8661f71f7dcca837c11f8c29960c51ed808c8bdee0f81974f29"
+  },
+  {
+   "name": "blk.3.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "a515a840051608431a8987a2c5401703c1b66900f79bb01bf99700bead269f23"
+  },
+  {
+   "name": "blk.3.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0008792877197265625,
+   "source_sha256": "a9048837f4f8767955af23436a13c9551c571ec2551a2c3428547717b478bbf5"
+  },
+  {
+   "name": "blk.4.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0037841796875,
+   "source_sha256": "639dec3c2aabbd9c2b6f770df8a487b7afc512bd0f44db57575ddf2cc6ce9f07"
+  },
+  {
+   "name": "blk.4.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0008373260498046875,
+   "source_sha256": "ba4086c4f365e9fde56d48c233c6f29f5403760b38dd461648f7c4eec0375174"
+  },
+  {
+   "name": "blk.4.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0038299560546875,
+   "source_sha256": "51d8e954f91669cf7e5eeb8449f2ecadbd4dada5552d4918564978df3255f9bd"
+  },
+  {
+   "name": "blk.4.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00081634521484375,
+   "source_sha256": "9a3950db19cb2e418ef80a18f6508566a9b46fcdebc497f9359f5e07f2f87268"
+  },
+  {
+   "name": "blk.5.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00377655029296875,
+   "source_sha256": "a8a663fc8bbd337c1b8da863fec235f14263ad83c3e8ba78f07b712c0f89b1ba"
+  },
+  {
+   "name": "blk.5.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0008087158203125,
+   "source_sha256": "c3c05aa603f9ce0e078e7cfd8c89a7a755f05ec8fa7767ac6849b37951ad162f"
+  },
+  {
+   "name": "blk.5.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "2cc615aa2ae8527c9f0fe3449b9e576762cc2c78ca9f551013ea31d37506c681"
+  },
+  {
+   "name": "blk.5.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0008945465087890625,
+   "source_sha256": "e8a58eb53e1ca6946998c36df91529d4530eeea62426ec9e63ed25693f22d092"
+  },
+  {
+   "name": "blk.6.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.003814697265625,
+   "source_sha256": "47d103cff18f66073830a9f859927ddb56d8f53121d73130025e28523ec38988"
+  },
+  {
+   "name": "blk.6.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000865936279296875,
+   "source_sha256": "d75594b3637db5f3def8f3f6313e912cf6bce3e4fab910e3e9516a64530897ee"
+  },
+  {
+   "name": "blk.6.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00351715087890625,
+   "source_sha256": "7ac3363bdb8bf108187004b56cf57fb8c13d2d7aabc2243ec59447abb171babc"
+  },
+  {
+   "name": "blk.6.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048828125,
+   "source_sha256": "7d5658633c91410e1152b9ffd7b32ddae77095b2725153ea633590df93fae5ec"
+  },
+  {
+   "name": "blk.7.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00384521484375,
+   "source_sha256": "8fe9c5a7ebb43f451b4ac770a21596de770a7074c67fa242b4d0f4c45b5f4274"
+  },
+  {
+   "name": "blk.7.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00093841552734375,
+   "source_sha256": "4baec5bbf6010d80a95bd3929a77d2b316074f8ee155b842b2f5bd275eb998b8"
+  },
+  {
+   "name": "blk.7.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "3240ca9819ff9f8f0a78c92b43837977383d417e8baaf09379fdb95348e41c10"
+  },
+  {
+   "name": "blk.7.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00096893310546875,
+   "source_sha256": "163ebbf2c23f62375fe442da1a8780609b01e9213af57df902ded21136e9f3ac"
+  },
+  {
+   "name": "blk.8.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.003387451171875,
+   "source_sha256": "a7c0e019b582a8d90363c596998b34af236a70bfaa425e29f30c795b10111753"
+  },
+  {
+   "name": "blk.8.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00079345703125,
+   "source_sha256": "25fc400934fd776dddf226aad6002bb80eda131609f187a77cf83035c4057db3"
+  },
+  {
+   "name": "blk.8.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "c77ef1b995cc667c7c99d0910f6f383ac6198a54099186e37b69b19e63188c69"
+  },
+  {
+   "name": "blk.8.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00091552734375,
+   "source_sha256": "7d86479dda18b2ce66871bff2747d1e7dbd487b4b47a852698552f0d04f31e35"
+  },
+  {
+   "name": "blk.9.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.003265380859375,
+   "source_sha256": "8b8258d8a9ba55aab59c006c5b84096a6006fbd06cb2f629327f2d4561ff5e9d"
+  },
+  {
+   "name": "blk.9.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009365081787109375,
+   "source_sha256": "732b85e0a429b778b3a15e84d9bf0aa354d8e76c68fbe78cd9006b8b6b53c8a5"
+  },
+  {
+   "name": "blk.9.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00182342529296875,
+   "source_sha256": "adf4259247e5bc4d6ee6d970d670c1ba4df72b2ab02e4c431f55602d7c67d197"
+  },
+  {
+   "name": "blk.9.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009765625,
+   "source_sha256": "1ce04f2423de3d693368c2073beb4decc9134d82c6b1ddce6cb5f28254366695"
+  },
+  {
+   "name": "blk.10.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00211334228515625,
+   "source_sha256": "d13e6150ed5be68a74cc65f866e8a9348a0d5fa420160ed24f89d39cd8168fcc"
+  },
+  {
+   "name": "blk.10.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00086212158203125,
+   "source_sha256": "171dfed2857947c4e6a2666f225377b26e34628c2beb1b17261aaa12ddfaddf5"
+  },
+  {
+   "name": "blk.10.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "b41769312b07b46c1360a45644467ae6537d49814d645da02baa43cbfdec6e41"
+  },
+  {
+   "name": "blk.10.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009918212890625,
+   "source_sha256": "f651479ec264eb89e411d98847636fa6a9a49b2bcc5d045f9058730b5673ebed"
+  },
+  {
+   "name": "blk.11.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "0ac4be3d1e46ed3c9e9c8377575b11f27770e173e379cecaa7cc440a6ea0759b"
+  },
+  {
+   "name": "blk.11.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000835418701171875,
+   "source_sha256": "5b1cc5587e8b8d5424d494aa4191ad2563274e6b22b9b93995ce027387ee6a9b"
+  },
+  {
+   "name": "blk.11.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.003387451171875,
+   "source_sha256": "946b08499c321a76186529d6907b8baa643183faa1ab9f536cf01bbc24547223"
+  },
+  {
+   "name": "blk.11.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009765625,
+   "source_sha256": "0a789dbcae446dc7d99214defc17737853873535c58ce31144adc14b1c88edc2"
+  },
+  {
+   "name": "blk.12.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "9d26d99228c7969ccc757427e2a87638fe1da484e21ce1f6e7e25b0d1bf683df"
+  },
+  {
+   "name": "blk.12.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009670257568359375,
+   "source_sha256": "6d3dd12cbcbfd18f8b55ad86f92c8d853e5a4ab3636b4120613dd42928c02402"
+  },
+  {
+   "name": "blk.12.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "eee2f310ea779b25e3b3de67785bd7b3ec538cb2c6c4a28dadde25ba39c4df2e"
+  },
+  {
+   "name": "blk.12.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009593963623046875,
+   "source_sha256": "5cbe89dcaacb00dc76ddd7a0074ade826a91b75c6ec9e60c46c11011be9bfe2a"
+  },
+  {
+   "name": "blk.13.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00377655029296875,
+   "source_sha256": "50a3f739c5abdb09b2a8f6457c316c37593c2252163cfc432bdbdeaabef44d8d"
+  },
+  {
+   "name": "blk.13.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0008754730224609375,
+   "source_sha256": "73a9262ca1d071714c811cda584f79cf4b69b6dbe06673b1189b877e8fb92cc3"
+  },
+  {
+   "name": "blk.13.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "993976facb8b48d6ee04d849fa4570f22be0e100a27f98a56f7f48782a237884"
+  },
+  {
+   "name": "blk.13.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0007476806640625,
+   "source_sha256": "c735af6bb044b550d87e615180092e5d0ca56058e50eca121869a81998215d80"
+  },
+  {
+   "name": "blk.14.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0037841796875,
+   "source_sha256": "8b6cb0461a18fbadeeb42763ffdb6714ac29818e48b81d91fb2ef04140cf727e"
+  },
+  {
+   "name": "blk.14.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00067138671875,
+   "source_sha256": "2630f2ef19173baece30340c9cc4536dddd6a8947d8c7921bb6ae29280f417ef"
+  },
+  {
+   "name": "blk.14.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00225830078125,
+   "source_sha256": "9143f8e285e3793f22586a5fc40768bb5fa9752f734bf72b26451eb739167bb3"
+  },
+  {
+   "name": "blk.14.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048828125,
+   "source_sha256": "9a0715ca6fee65e4b4917fcba73ba8b9301b2459e606f4b50025c6b299a7f410"
+  },
+  {
+   "name": "blk.15.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.003509521484375,
+   "source_sha256": "324d2286c83a05fafcb5da349e0cf3526d432136a63569c0fc4f2f88f689c25f"
+  },
+  {
+   "name": "blk.15.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00095367431640625,
+   "source_sha256": "599b8457c3eb395ee5ea450ed5c85d40f9a25dcfa08b2f55cecfd525607c0644"
+  },
+  {
+   "name": "blk.15.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "a7c3f998500ae696a700c989f6acbcdcccd3803f2b445707c589c5794025ac33"
+  },
+  {
+   "name": "blk.15.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001667022705078125,
+   "source_sha256": "6fe8999d4ca4e19d16ac9bb76b03023f24efa72f07904e8e556b490b4ab8e0e6"
+  },
+  {
+   "name": "blk.16.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00370025634765625,
+   "source_sha256": "904f6282455bb4fa078f64d1219eea49df4ef24f8bea2254e3946033274e0eeb"
+  },
+  {
+   "name": "blk.16.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0007915496826171875,
+   "source_sha256": "a6ce4207b94772af3cd51fc2cb6d0955e5f77ff5bac9292cddd530dd06dc3769"
+  },
+  {
+   "name": "blk.16.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "6ad0f43e19355368561f819dff4a1548c5dbceea639678ad3eb7e6aa53a8517d"
+  },
+  {
+   "name": "blk.16.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009479522705078125,
+   "source_sha256": "275b8349da1abd8fea9c91a0764464ee56f4c33a0eaaf94fba7e9b7bff69ba74"
+  },
+  {
+   "name": "blk.17.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0029144287109375,
+   "source_sha256": "7b056e02b6e1ee71843dc0597a65af3a41091efa4352d629135dfe23a58bc759"
+  },
+  {
+   "name": "blk.17.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00130462646484375,
+   "source_sha256": "c93e470e6b98d49041791d1aacf6c7ac30e9148be2dd38ea0754227855c764eb"
+  },
+  {
+   "name": "blk.17.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001922607421875,
+   "source_sha256": "d396e8c6b5a164bd65e9011f9160133380d8c9af6c8ee87a6fd6f82fbf53c93a"
+  },
+  {
+   "name": "blk.17.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009765625,
+   "source_sha256": "71421290a76ba83fa0fe38de9802d667bae5c8b6c8b996cff27ecf70fd30b0b8"
+  },
+  {
+   "name": "blk.18.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0036468505859375,
+   "source_sha256": "3b9a49ecc3e852234f6dd5ad6000aee2a68a066a54e02b7ac69599fa134bb4e6"
+  },
+  {
+   "name": "blk.18.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048065185546875,
+   "source_sha256": "5f1833a74994a89d65b97eb50fcea0f4704f3e773f9b73fc3c90929a86beba01"
+  },
+  {
+   "name": "blk.18.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "dc243a0366a69ea3275acbf4915d361dc085ac6b30564359f76bd02678b6be6e"
+  },
+  {
+   "name": "blk.18.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00092315673828125,
+   "source_sha256": "f37e4838904bbecc367a4c4b918bb7b70df87c1cdba27e137eae3932a8b9f430"
+  },
+  {
+   "name": "blk.19.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00286102294921875,
+   "source_sha256": "692330e5ea807c9330446630aa89c47f282ef3c7ab01c82de0bcf4157d2e1fa9"
+  },
+  {
+   "name": "blk.19.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00150299072265625,
+   "source_sha256": "d10849296751c2aa67fa9ad2cb7f5435e43182250f6f1d22834be1ca57f0eac0"
+  },
+  {
+   "name": "blk.19.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0025787353515625,
+   "source_sha256": "e3186dc58398443396e1aa0938ffd7d76598b1c687e925a291acae813b763024"
+  },
+  {
+   "name": "blk.19.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009765625,
+   "source_sha256": "626576329b0c0cb745dafe16c8d8ddc113ad28058c023033c1bc64e30ceb5291"
+  },
+  {
+   "name": "blk.20.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00257110595703125,
+   "source_sha256": "e756e85f315fc21e76b54d90c6f84634aa95f27c2b801bac00418b9d48977065"
+  },
+  {
+   "name": "blk.20.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000804901123046875,
+   "source_sha256": "5cf34c8e54486ad80927b630069e2c1ff0600e0b11d01a0c7939de3df6201835"
+  },
+  {
+   "name": "blk.20.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001922607421875,
+   "source_sha256": "d63658de4d9032a28b8aa697ad6a904d568b2e40276ce733aafd2d4b6b3accae"
+  },
+  {
+   "name": "blk.20.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000934600830078125,
+   "source_sha256": "d338dc2462669c3fee4f23450488dc879bf054e842cb1e461a2011547d3033e7"
+  },
+  {
+   "name": "blk.21.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "4eb02466e60b13e7c4bcbd4dd8fa2224d51f3fa243142f72d4224e91eec4eba5"
+  },
+  {
+   "name": "blk.21.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009250640869140625,
+   "source_sha256": "ae65df56b638105e189451373001aa95eb89d35b1d295875f450fd0ac668fe63"
+  },
+  {
+   "name": "blk.21.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0027923583984375,
+   "source_sha256": "b091437bc2c2368db660657bb5d381af3636992a1b9629d0b0d04978f06b788a"
+  },
+  {
+   "name": "blk.21.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009307861328125,
+   "source_sha256": "89887b3e152a21e70b206dc74ff2232225df7a127fc9518d8a3012dbdabf9c94"
+  },
+  {
+   "name": "blk.22.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "75555c5e6f6669fca379d08f6289afe9bbc98ab50e89ba410c95330669c13f49"
+  },
+  {
+   "name": "blk.22.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048828125,
+   "source_sha256": "de0a49fb42e6cd7941d98e3a70284f7188cbe50a290501244fc8cd6708b165e5"
+  },
+  {
+   "name": "blk.22.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00377655029296875,
+   "source_sha256": "ae43412582f9ca0db0e640939a93b7ad9fa3d58e50113c40f67cede2261b98c8"
+  },
+  {
+   "name": "blk.22.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009765625,
+   "source_sha256": "d4768423ec7e89fdca7def2f9fe004fdcdffd355160da351aa5b4060acce849c"
+  },
+  {
+   "name": "blk.23.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00362396240234375,
+   "source_sha256": "109cabd847d492ea138160c6103a98ef6ef4850dcb17b9359a8a28fdc921ae70"
+  },
+  {
+   "name": "blk.23.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000823974609375,
+   "source_sha256": "c1937922c24447569e34cca43bd81d2aa9385bd8ac0c2c2de8355babeef72bd3"
+  },
+  {
+   "name": "blk.23.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.002197265625,
+   "source_sha256": "5e37ae4fd44c381454cf3fb5173a029c82bb7c623036fed34f2b82b06507f30d"
+  },
+  {
+   "name": "blk.23.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009517669677734375,
+   "source_sha256": "b054877b1e7992ad323deded19b0cd804521f10d73d9e967d7dcfd17c70ab087"
+  },
+  {
+   "name": "blk.24.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "21afd3076ed8cf5a061aad7b03ca3401404a00d7844056d4ec8aa9e5da6da79f"
+  },
+  {
+   "name": "blk.24.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009632110595703125,
+   "source_sha256": "90f31cb28f926306df6d33d6f02e3ce8bb70f29df081f595111637971c2f29f6"
+  },
+  {
+   "name": "blk.24.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00255584716796875,
+   "source_sha256": "21b8f6fae35bb32a4d9c3d4ceb94d56c72295e9ac67cffbad07e04358db5e60f"
+  },
+  {
+   "name": "blk.24.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000850677490234375,
+   "source_sha256": "5ee6e0c994d25834758daaa563c2e069a6bd6cbcf807c1ee2b7489fd62b7cdd6"
+  },
+  {
+   "name": "blk.25.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0029296875,
+   "source_sha256": "26314f1a427f5f5d418cf19188bd627cf145b69692990b2245a8772ec676083e"
+  },
+  {
+   "name": "blk.25.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00052642822265625,
+   "source_sha256": "d5c0d283b3e98500b3030a51445abaf140463e3c9deac170cf9a7eaa0ffeff21"
+  },
+  {
+   "name": "blk.25.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001922607421875,
+   "source_sha256": "bddc76d24de2a737653a95141376866beabc0bd37af560bb5be916954e6fa4b7"
+  },
+  {
+   "name": "blk.25.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00091552734375,
+   "source_sha256": "d676490f97d17cc62632863903376eb42a01b4da75139f66fb96a6fc9e0d73a5"
+  },
+  {
+   "name": "blk.26.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.002532958984375,
+   "source_sha256": "2ee6a0dd6b6969b8cdbf6bcad604f3e4fc2ef20dd75a3459a12b89ddcf82062d"
+  },
+  {
+   "name": "blk.26.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000537872314453125,
+   "source_sha256": "c6cc87e46a433e748d3589c693b3fbd1d1f4ee6f3c869f918bcbc9f6d26b1411"
+  },
+  {
+   "name": "blk.26.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0029296875,
+   "source_sha256": "7701954e3415d52db768488f49a1296868e346d7703062352f18457ed07efc0f"
+  },
+  {
+   "name": "blk.26.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000946044921875,
+   "source_sha256": "9f1f639149f8cf313e3ee40b67c774de74270689b33a8c25dfa440edd4f79f4c"
+  },
+  {
+   "name": "blk.27.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00357818603515625,
+   "source_sha256": "cb621f969bf9b799d63fc048294bed059a26d77d3ea535e83dc7eae6b6894f9b"
+  },
+  {
+   "name": "blk.27.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009708404541015625,
+   "source_sha256": "63c337b84d16c6193d6f48cd53bfe11e562d681c0d4dfb7bf1da683870c28a64"
+  },
+  {
+   "name": "blk.27.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0030364990234375,
+   "source_sha256": "a62ea85a69b626ee6bb02f832a28eb7676dc9a735d2e8605850a12fe10bebf0c"
+  },
+  {
+   "name": "blk.27.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0008697509765625,
+   "source_sha256": "a1ddda8b87623622cf9456d6382a13b776bbab30e6ed8da1f7ac064fdbfcc9a1"
+  },
+  {
+   "name": "blk.28.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0029296875,
+   "source_sha256": "536d9778d232d5de9bc05b48fcc067c423afd74fb9af37709f5460e18437aef2"
+  },
+  {
+   "name": "blk.28.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009765625,
+   "source_sha256": "36b2afc400deb02c26ad238712ccedb13ef0947f2e1e81230bcce73df76168c6"
+  },
+  {
+   "name": "blk.28.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0029296875,
+   "source_sha256": "2eca2c19222b7ce8b74377b06aa5729298c62b313c125e3de054c124e5f1ea16"
+  },
+  {
+   "name": "blk.28.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000896453857421875,
+   "source_sha256": "6dc4653d300d3e87c52ad58da70183e4527f4102771fa716b1b709d62e5b2e4e"
+  },
+  {
+   "name": "blk.29.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0042572021484375,
+   "source_sha256": "1de1ecc42943612a276535b96bbf976dc698b7cb3555567381a7b2ad2c700854"
+  },
+  {
+   "name": "blk.29.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000705718994140625,
+   "source_sha256": "9f0c8200f45bcaa6fb5ceb300850dbb9fc904d17afe1de1ddc7ce4d229c40de1"
+  },
+  {
+   "name": "blk.29.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "efb3e3b07281145aa0ae5dac411d750acd73393174e26f94dfeabc10d9b9e1c1"
+  },
+  {
+   "name": "blk.29.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009098052978515625,
+   "source_sha256": "8a3636a6419bdd10c067a5151df9d3e1fcd50ed727b8ac1b9197a690facfbaf5"
+  },
+  {
+   "name": "blk.30.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00328826904296875,
+   "source_sha256": "b86c2632c5b351a69fca85abf1ac259d64af45168af317a66e6c30a1f0b89110"
+  },
+  {
+   "name": "blk.30.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00048828125,
+   "source_sha256": "efae264a14c19b4fc8b087057ddc6211ebad339f149b901b5e37240720eefbf1"
+  },
+  {
+   "name": "blk.30.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "680bb59c7d463a5d77c558f25e9bf8e44175030f077aff52b31e92e5600b430d"
+  },
+  {
+   "name": "blk.30.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009765625,
+   "source_sha256": "27d5baf359300a12f796269e95630a8fe6da34abd55db3b1885c4800f0820125"
+  },
+  {
+   "name": "blk.31.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00370025634765625,
+   "source_sha256": "0422564e8005d03cf099887403377b22b8e9a944962f6c02356b9cc512e57aca"
+  },
+  {
+   "name": "blk.31.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009212493896484375,
+   "source_sha256": "f1b3b8690df3b6921c574cf9ec37f8c71b59b206a7b8fa6bbb99efe191dd6938"
+  },
+  {
+   "name": "blk.31.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00384521484375,
+   "source_sha256": "0dba797ffabbce2e5f32b689368530525898aca4b56fad6e0fd4b9a75ff641e4"
+  },
+  {
+   "name": "blk.31.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009765625,
+   "source_sha256": "a2452e5c9e0198696e43fcbf19cf1881e52e9dc6c2e097dfaed365f0632f569c"
+  },
+  {
+   "name": "blk.32.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0031585693359375,
+   "source_sha256": "7a36791a4f046510a96eb08e7c6e3cef25653648e85272c3213fe85fa0904195"
+  },
+  {
+   "name": "blk.32.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0008754730224609375,
+   "source_sha256": "497aaa765041f75876d11abeb37118854963bb36ee954e87d8128739b173ee54"
+  },
+  {
+   "name": "blk.32.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0022735595703125,
+   "source_sha256": "dcdec47252dc0b7196192890d947543879b82a69e4614cf406f9cd55a7a8f370"
+  },
+  {
+   "name": "blk.32.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009613037109375,
+   "source_sha256": "21d87a4078c37dbf498ce97b25c85843dd89c0fcb9dd37a5782f1f253f3603c3"
+  },
+  {
+   "name": "blk.33.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00362396240234375,
+   "source_sha256": "12327605f7007da712ab940e621e494c8c84290755d565dd291de0bb21d3d6cf"
+  },
+  {
+   "name": "blk.33.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00080108642578125,
+   "source_sha256": "beeef512742f77a217a00537e63add87608c7b35056b9268e7199805ccc0583f"
+  },
+  {
+   "name": "blk.33.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0029296875,
+   "source_sha256": "9b81a5421dc7aa5ac9e5c8dbde43b772937cd341375004cb5771cee1c2efb082"
+  },
+  {
+   "name": "blk.33.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009708404541015625,
+   "source_sha256": "77d28446df41e631e9c3165bdd818c84d4abdb7882b0d2e4d9dcc4b9cffec4cc"
+  },
+  {
+   "name": "blk.34.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00310516357421875,
+   "source_sha256": "1f36f694b721a80448fad5acd79f8e8bc7d5a5ee6f7b8e2cef97dee159ba6029"
+  },
+  {
+   "name": "blk.34.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0007839202880859375,
+   "source_sha256": "064b9ed50fe28ed8f5465fed8e819f6d9e54005a5cc67a999466d1ff7e7abadb"
+  },
+  {
+   "name": "blk.34.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001953125,
+   "source_sha256": "6bfce815c350f7161c40ee0ec0db9b94fc15eb68483e9a9cfa05b7b607910de7"
+  },
+  {
+   "name": "blk.34.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009670257568359375,
+   "source_sha256": "0698978917e319e7ba2a3c62fb91139c1e7c2c98f787da20d0a1b3b452933da1"
+  },
+  {
+   "name": "blk.35.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0029296875,
+   "source_sha256": "dfd8e4240ab2faa19445ae6f18a7a7f07005c4e4cb1ece4a3ed3b0bed931ab18"
+  },
+  {
+   "name": "blk.35.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001148223876953125,
+   "source_sha256": "20a6127220fb5a99ffb09f4bcedd1582d523276ca2ca013a0baedcb303496f7e"
+  },
+  {
+   "name": "blk.35.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0029296875,
+   "source_sha256": "14b79f6ca8eb704ad4b493ea71d72dfe97af8b144ed91018227f48e5eee10a6f"
+  },
+  {
+   "name": "blk.35.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.000911712646484375,
+   "source_sha256": "339ef0079a3b2ba95366858ab1bfc7f912b4def864fb091cd5b098eff4e9982e"
+  },
+  {
+   "name": "blk.36.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00390625,
+   "source_sha256": "4c4884b4f6cffef5aa48a67cc55daf817fecaa0e5634ba1344eaece1bfddde2f"
+  },
+  {
+   "name": "blk.36.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0008335113525390625,
+   "source_sha256": "9e8c8a74a9e2dcecf5c5b06e7b8e1381c339ac446f43a02c9ba079193dc2a260"
+  },
+  {
+   "name": "blk.36.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.003753662109375,
+   "source_sha256": "4f6f21068e6f47282eec2116fac6fb502df5ea4fca8b8a72199b011a83001bdf"
+  },
+  {
+   "name": "blk.36.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009765625,
+   "source_sha256": "f4ba32fe432db798d4ebe0ee992a9175b21a52515b07a8273f816910a94ec3be"
+  },
+  {
+   "name": "blk.37.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.003387451171875,
+   "source_sha256": "f79a9bc84e2daa673f9b51604d5d3c373181784535f8b94fc792ab61ecf1fc82"
+  },
+  {
+   "name": "blk.37.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009670257568359375,
+   "source_sha256": "381de285b00ba1da8798d746b911cddbef88353ccb39d9dd41e92723a831f6f7"
+  },
+  {
+   "name": "blk.37.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00272369384765625,
+   "source_sha256": "bd87719c024565a0f2b8d4aec77f8643b0538068aee4a30751c7b3f27af7d505"
+  },
+  {
+   "name": "blk.37.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00089263916015625,
+   "source_sha256": "521e22ef2039408fc1b6a3df9c83f742b6f360c60f97496d44eeb36015d69a58"
+  },
+  {
+   "name": "blk.38.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0029296875,
+   "source_sha256": "ec4d4e34725f81dd834257eeaf7e7f4f95a825db8d693725c23c10722a942116"
+  },
+  {
+   "name": "blk.38.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0009326934814453125,
+   "source_sha256": "df9fb7cbb063af3854462425e96deec4bf4b56053bb73a275079281477003766"
+  },
+  {
+   "name": "blk.38.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001911163330078125,
+   "source_sha256": "91fdc901c71df01c48875d9c23168c3067d085c305a0c94e2fcb4eab0ca931c8"
+  },
+  {
+   "name": "blk.38.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00095367431640625,
+   "source_sha256": "9db49f1cd180110afe811c1af8ef1494b6edd264d773f25ca0de7c9267acaa3a"
+  },
+  {
+   "name": "blk.39.hc_attn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.00244140625,
+   "source_sha256": "f90af4c12eaf81c876370eaf89f52d0de7ba1763c32ca0054ea51b88b9efd57a"
+  },
+  {
+   "name": "blk.39.hc_attn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0007781982421875,
+   "source_sha256": "53d890be4cfb19ac78b7fbfdd97b2f42499e38ceb26a49fec18f0033e61893c2"
+  },
+  {
+   "name": "blk.39.hc_ffn_down.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.0019073486328125,
+   "source_sha256": "135f323410a84de5d4f75a5c869f6c7927b2efc3f046caa68c6097a3553244f7"
+  },
+  {
+   "name": "blk.39.hc_ffn_inject.weight",
+   "shard": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+   "src_type": "Q8_0",
+   "dst_type": "BF16",
+   "method": "dequantize->bf16 round-to-nearest-even (--compat-bf16)",
+   "exact": false,
+   "max_abs_err": 0.001766204833984375,
+   "source_sha256": "6d5ccd80ab08773f0401ceeb478fe9bc35597b58ac2ed92480746ab11d727e84"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+0.00.569.044 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.00.570.535 W model has unused tensor blk.28.attn_norm.weight (size = 9216 bytes) -- ignoring
+0.00.570.551 W model has unused tensor blk.28.attn_q.weight (size = 10027008 bytes) -- ignoring
+0.00.570.559 W model has unused tensor blk.28.attn_k.weight (size = 1253376 bytes) -- ignoring
+0.00.570.564 W model has unused tensor blk.28.attn_v.weight (size = 1253376 bytes) -- ignoring
+0.00.570.580 W model has unused tensor blk.28.attn_output.weight (size = 10027008 bytes) -- ignoring
+0.00.570.586 W model has unused tensor blk.28.attn_k_norm.weight (size = 512 bytes) -- ignoring
+0.00.570.592 W model has unused tensor blk.28.attn_q_norm.weight (size = 512 bytes) -- ignoring
+0.00.570.597 W model has unused tensor blk.28.ffn_norm.weight (size = 9216 bytes) -- ignoring
+0.00.570.603 W model has unused tensor blk.28.ffn_gate_inp.weight (size = 589824 bytes) -- ignoring
+0.00.570.608 W model has unused tensor blk.28.ffn_gate_exps.weight (size = 140378112 bytes) -- ignoring
+0.00.570.615 W model has unused tensor blk.28.ffn_down_exps.weight (size = 140378112 bytes) -- ignoring
+0.00.570.621 W model has unused tensor blk.28.ffn_up_exps.weight (size = 140378112 bytes) -- ignoring
+0.00.570.628 W model has unused tensor blk.28.nextn.eh_proj.weight (size = 11280384 bytes) -- ignoring
+0.00.570.634 W model has unused tensor blk.28.nextn.enorm.weight (size = 9216 bytes) -- ignoring
+0.00.570.640 W model has unused tensor blk.28.nextn.hnorm.weight (size = 9216 bytes) -- ignoring
+0.00.570.645 W model has unused tensor blk.28.nextn.shared_head_norm.weight (size = 9216 bytes) -- ignoring
+0.07.656.568 I cmn          init: llama threadpool init, n_threads = 6
+0.07.656.870 I 
+0.07.658.406 I system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.07.658.415 I compute_imatrix: tokenizing the input ..
+0.08.307.469 I compute_imatrix: tokenization took 649.039 ms
+0.08.308.994 I compute_imatrix: computing over 400 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.43.290.425 I compute_imatrix: 34.98 seconds per pass - ETA 58.30 minutes
+[1]4.4057,[2]4.4812,[3]3.8827,[4]3.6570,[5]4.6764,[6]5.8359,[7]6.5624,[8]7.5041,1.11.611.730 I 
+1.11.611.735 W save_imatrix: entry '             blk.27.ffn_down_exps.weight' has partial data (98.44%)
+1.11.611.737 W save_imatrix: entry '               blk.27.ffn_up_exps.weight' has partial data (98.44%)
+1.11.611.738 W save_imatrix: entry '             blk.27.ffn_gate_exps.weight' has partial data (98.44%)
+1.11.611.742 W save_imatrix: entry '             blk.25.ffn_down_exps.weight' has partial data (98.44%)
+1.11.611.742 W save_imatrix: entry '               blk.25.ffn_up_exps.weight' has partial data (98.44%)
+1.11.611.744 W save_imatrix: entry '             blk.25.ffn_gate_exps.weight' has partial data (98.44%)
+1.11.611.752 W save_imatrix: entry '             blk.21.ffn_gate_exps.weight' has partial data (96.88%)
+1.11.611.754 W save_imatrix: entry '             blk.19.ffn_down_exps.weight' has partial data (96.88%)
+1.11.611.756 W save_imatrix: entry '             blk.19.ffn_gate_exps.weight' has partial data (96.88%)
+1.11.611.757 W save_imatrix: entry '               blk.21.ffn_up_exps.weight' has partial data (96.88%)
+1.11.611.758 W save_imatrix: entry '             blk.18.ffn_down_exps.weight' has partial data (98.44%)
+1.11.611.759 W save_imatrix: entry '             blk.17.ffn_down_exps.weight' has partial data (98.44%)
+1.11.611.760 W save_imatrix: entry '               blk.17.ffn_up_exps.weight' has partial data (98.44%)
+1.11.611.762 W save_imatrix: entry '             blk.17.ffn_gate_exps.weight' has partial data (98.44%)
+1.11.611.764 W save_imatrix: entry '             blk.18.ffn_gate_exps.weight' has partial data (98.44%)
+1.11.611.765 W save_imatrix: entry '             blk.16.ffn_down_exps.weight' has partial data (96.88%)
+1.11.611.766 W save_imatrix: entry '             blk.14.ffn_down_exps.weight' has partial data (96.88%)
+1.11.611.778 W save_imatrix: entry '             blk.10.ffn_gate_exps.weight' has partial data (95.31%)
+1.11.611.782 W save_imatrix: entry '               blk.18.ffn_up_exps.weight' has partial data (98.44%)
+1.11.611.785 W save_imatrix: entry '               blk.14.ffn_up_exps.weight' has partial data (96.88%)
+1.11.611.787 W save_imatrix: entry '             blk.21.ffn_down_exps.weight' has partial data (96.88%)
+1.11.611.787 W save_imatrix: entry '              blk.9.ffn_gate_exps.weight' has partial data (98.44%)
+1.11.611.789 W save_imatrix: entry '              blk.9.ffn_down_exps.weight' has partial data (98.44%)
+1.11.611.865 W save_imatrix: entry '               blk.15.ffn_up_exps.weight' has partial data (93.75%)
+1.11.611.870 W save_imatrix: entry '               blk.19.ffn_up_exps.weight' has partial data (96.88%)
+1.11.611.873 W save_imatrix: entry '               blk.11.ffn_up_exps.weight' has partial data (96.88%)
+1.11.611.873 W save_imatrix: entry '                blk.9.ffn_up_exps.weight' has partial data (98.44%)
+1.11.611.875 W save_imatrix: entry '             blk.12.ffn_gate_exps.weight' has partial data (93.75%)
+1.11.611.876 W save_imatrix: entry '               blk.12.ffn_up_exps.weight' has partial data (93.75%)
+1.11.611.877 W save_imatrix: entry '              blk.8.ffn_gate_exps.weight' has partial data (98.44%)
+1.11.611.878 W save_imatrix: entry '                blk.8.ffn_up_exps.weight' has partial data (98.44%)
+1.11.611.878 W save_imatrix: entry '             blk.10.ffn_down_exps.weight' has partial data (95.31%)
+1.11.611.881 W save_imatrix: entry '             blk.16.ffn_gate_exps.weight' has partial data (96.88%)
+1.11.611.881 W save_imatrix: entry '             blk.13.ffn_down_exps.weight' has partial data (98.44%)
+1.11.611.883 W save_imatrix: entry '               blk.10.ffn_up_exps.weight' has partial data (95.31%)
+1.11.611.884 W save_imatrix: entry '             blk.15.ffn_down_exps.weight' has partial data (93.75%)
+1.11.611.885 W save_imatrix: entry '             blk.11.ffn_gate_exps.weight' has partial data (96.88%)
+1.11.611.886 W save_imatrix: entry '             blk.12.ffn_down_exps.weight' has partial data (93.75%)
+1.11.611.887 W save_imatrix: entry '             blk.13.ffn_gate_exps.weight' has partial data (98.44%)
+1.11.611.887 W save_imatrix: entry '               blk.16.ffn_up_exps.weight' has partial data (96.88%)
+1.11.611.888 W save_imatrix: entry '             blk.11.ffn_down_exps.weight' has partial data (96.88%)
+1.11.611.889 W save_imatrix: entry '               blk.13.ffn_up_exps.weight' has partial data (98.44%)
+1.11.611.891 W save_imatrix: entry '             blk.15.ffn_gate_exps.weight' has partial data (93.75%)
+1.11.611.891 W save_imatrix: entry '             blk.14.ffn_gate_exps.weight' has partial data (96.88%)
+1.11.611.892 W save_imatrix: entry '              blk.8.ffn_down_exps.weight' has partial data (98.44%)
+
+[9]7.8546,[10]7.3027,[11]7.5945,[12]6.9842,[13]7.6382,[14]7.9342,[15]8.0128,[16]7.3630,2.03.332.249 I 
+2.03.332.262 W save_imatrix: entry '             blk.16.ffn_down_exps.weight' has partial data (96.88%)
+2.03.332.301 W save_imatrix: entry '               blk.15.ffn_up_exps.weight' has partial data (98.44%)
+2.03.332.322 W save_imatrix: entry '             blk.16.ffn_gate_exps.weight' has partial data (96.88%)
+2.03.332.328 W save_imatrix: entry '             blk.15.ffn_down_exps.weight' has partial data (98.44%)
+2.03.332.334 W save_imatrix: entry '               blk.16.ffn_up_exps.weight' has partial data (96.88%)
+2.03.332.338 W save_imatrix: entry '             blk.15.ffn_gate_exps.weight' has partial data (98.44%)
+
+[17]7.4473,[18]6.9561,[19]6.7658,[20]6.4056,[21]6.0955,[22]5.8528,[23]6.1949,[24]6.6298,[25]6.8474,[26]6.4710,[27]6.4026,[28]6.2493,3.05.051.035 I 
+3.05.051.041 W save_imatrix: entry '             blk.16.ffn_down_exps.weight' has partial data (98.44%)
+3.05.051.179 W save_imatrix: entry '             blk.16.ffn_gate_exps.weight' has partial data (98.44%)
+3.05.051.186 W save_imatrix: entry '               blk.16.ffn_up_exps.weight' has partial data (98.44%)
+
+[29]6.1369,[30]6.2984,[31]6.0161,[32]5.8622,[33]5.9510,[34]6.0604,[35]6.1892,[36]6.2276,
+[37]5.9810,[38]5.8942,[39]5.8044,[40]6.1289,[41]5.9892,[42]6.1637,[43]6.2669,[44]6.4471,[45]6.6891,[46]6.7359,[47]6.9260,[48]6.9606,
+[49]6.9327,[50]6.8434,[51]6.7854,[52]6.6874,[53]6.6321,[54]6.5498,[55]6.5785,[56]6.7453,
+[57]6.9603,[58]6.7887,[59]6.7521,[60]6.7551,[61]6.7006,[62]6.8728,[63]6.7738,[64]6.7070,[65]6.6293,[66]6.6342,[67]6.5116,[68]6.4593,
+[69]6.3892,[70]6.2984,[71]6.3974,[72]6.6262,[73]6.5626,[74]6.6241,[75]6.6478,[76]6.8115,
+[77]6.9668,[78]7.0660,[79]7.0750,[80]7.0230,[81]7.0348,[82]6.9189,[83]6.8935,[84]6.8854,[85]6.8828,[86]6.8779,[87]6.9544,[88]7.0419,
+[89]7.0142,[90]7.1428,[91]7.1365,[92]7.2439,[93]7.3580,[94]7.3629,[95]7.3862,[96]7.4843,
+[97]7.4635,[98]7.3893,[99]7.4106,[100]7.3477,[101]7.3677,[102]7.2861,[103]7.2845,[104]7.2518,[105]7.1867,[106]7.1070,[107]7.0635,[108]7.0324,
+[109]6.9979,[110]7.0310,[111]7.0469,[112]7.1129,[113]7.1756,[114]7.2001,[115]7.2035,[116]7.3574,
+[117]7.3539,[118]7.3687,[119]7.3172,[120]7.3211,[121]7.2880,[122]7.2850,[123]7.2470,[124]7.2682,[125]7.2340,[126]7.2447,[127]7.1749,[128]7.1438,
+[129]7.1580,[130]7.2166,[131]7.2276,[132]7.3109,[133]7.3494,[134]7.2473,[135]7.2452,[136]7.2090,
+[137]7.2184,[138]7.2338,[139]7.1921,[140]7.1791,[141]7.1655,[142]7.1301,[143]7.0816,[144]7.0557,[145]6.9992,[146]7.0188,[147]6.9475,[148]6.9609,
+[149]7.0249,[150]7.0244,[151]6.9921,[152]6.9224,[153]6.8746,[154]6.8540,[155]6.8474,[156]6.9162,
+[157]6.9358,[158]6.9433,[159]6.8982,[160]6.8745,[161]6.8616,[162]6.8113,[163]6.7461,[164]6.6987,[165]6.6584,[166]6.6642,[167]6.6129,[168]6.5968,
+[169]6.5489,[170]6.5404,[171]6.5015,[172]6.4903,[173]6.4352,[174]6.4076,[175]6.3866,[176]6.4154,
+[177]6.4169,[178]6.4007,[179]6.3606,[180]6.3319,[181]6.3354,[182]6.3265,[183]6.3310,[184]6.3157,[185]6.3005,[186]6.2979,[187]6.3006,[188]6.3222,
+[189]6.3358,[190]6.3541,[191]6.3889,[192]6.3956,[193]6.3872,[194]6.4270,[195]6.4232,[196]6.4431,
+[197]6.4566,[198]6.4269,[199]6.4340,[200]6.4959,[201]6.4398,[202]6.4224,[203]6.3774,[204]6.3881,[205]6.3715,[206]6.3813,[207]6.3750,[208]6.3491,
+[209]6.3208,[210]6.3215,[211]6.2906,[212]6.2496,[213]6.2075,[214]6.1791,[215]6.1692,[216]6.1791,
+[217]6.1566,[218]6.1709,[219]6.1768,[220]6.1408,[221]6.1338,[222]6.0910,[223]6.0910,[224]6.0837,[225]6.0590,[226]6.0943,[227]6.0835,[228]6.0925,
+[229]6.0824,[230]6.1096,[231]6.0774,[232]6.0939,[233]6.1031,[234]6.0709,[235]6.0498,[236]6.0948,
+[237]6.0956,[238]6.1519,[239]6.1269,[240]6.0910,[241]6.0866,[242]6.0706,[243]6.0358,[244]5.9941,[245]5.9675,[246]5.9756,[247]5.9494,[248]5.9423,
+[249]5.9199,[250]5.8924,[251]5.8619,[252]5.9020,[253]5.9709,[254]5.9846,[255]5.9869,[256]5.9938,
+[257]6.0218,[258]6.0647,[259]6.1050,[260]6.1055,[261]6.1250,[262]6.1224,[263]6.0872,[264]6.0960,[265]6.0792,[266]6.0643,[267]6.0456,[268]6.0491,
+[269]6.0643,[270]6.0495,[271]6.0755,[272]6.0866,[273]6.1304,[274]6.1542,[275]6.1284,[276]6.1126,
+[277]6.1178,[278]6.1565,[279]6.1346,[280]6.1512,[281]6.1932,[282]6.1761,[283]6.1595,[284]6.1452,[285]6.1104,[286]6.1358,[287]6.1332,[288]6.1229,
+[289]6.1120,[290]6.1249,[291]6.1059,[292]6.0787,[293]6.0853,[294]6.0926,[295]6.1361,[296]6.1663,
+[297]6.1906,[298]6.1709,[299]6.1633,[300]6.1708,[301]6.1938,[302]6.2295,[303]6.2587,[304]6.2506,[305]6.2326,[306]6.2400,[307]6.2573,[308]6.2657,
+[309]6.2496,[310]6.2283,[311]6.2322,[312]6.2196,[313]6.2066,[314]6.1870,[315]6.1787,[316]6.1677,
+[317]6.1515,[318]6.1565,[319]6.1587,[320]6.1703,[321]6.1699,[322]6.1577,[323]6.1531,[324]6.1585,[325]6.1402,[326]6.1446,[327]6.1480,[328]6.1463,
+[329]6.1557,[330]6.1362,[331]6.1505,[332]6.1800,[333]6.1590,[334]6.2018,[335]6.2350,[336]6.2426,
+[337]6.2355,[338]6.2247,[339]6.2106,[340]6.2270,[341]6.2049,[342]6.2010,[343]6.1816,[344]6.1797,[345]6.1760,[346]6.1575,[347]6.1322,[348]6.1424,
+[349]6.1159,[350]6.1149,[351]6.1098,[352]6.0809,[353]6.0695,[354]6.0509,[355]6.0247,[356]6.0171,
+[357]6.0280,[358]6.0010,[359]5.9875,[360]5.9973,[361]5.9926,[362]5.9959,[363]5.9851,[364]5.9752,[365]6.0016,[366]6.0111,[367]6.0381,[368]6.0515,
+[369]6.0442,[370]6.0443,[371]6.0493,[372]6.0285,[373]6.0243,[374]6.0278,[375]6.0255,[376]6.0196,
+[377]6.0425,[378]6.0537,[379]6.0656,[380]6.0554,[381]6.0399,[382]6.0332,[383]6.0087,[384]6.0513,[385]6.0317,[386]6.0099,[387]6.0186,[388]6.0443,
+[389]6.0291,[390]6.0203,[391]6.0242,[392]6.0112,[393]6.0233,[394]6.0224,[395]6.0069,[396]6.0115,
+[397]5.9998,[398]5.9854,[399]5.9806,[400]6.0001,
+Final estimate: PPL = 6.0001 +/- 0.06414
+
+

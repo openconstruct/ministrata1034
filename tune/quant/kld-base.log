@@ -1,0 +1,28 @@
+0.00.399.677 W llama_model_loader: tensor overrides to CPU are used with mmap enabled - consider using --load-mode none for better performance
+0.00.401.003 W model has unused tensor blk.28.attn_norm.weight (size = 9216 bytes) -- ignoring
+0.00.401.016 W model has unused tensor blk.28.attn_q.weight (size = 10027008 bytes) -- ignoring
+0.00.401.021 W model has unused tensor blk.28.attn_k.weight (size = 1253376 bytes) -- ignoring
+0.00.401.026 W model has unused tensor blk.28.attn_v.weight (size = 1253376 bytes) -- ignoring
+0.00.401.039 W model has unused tensor blk.28.attn_output.weight (size = 10027008 bytes) -- ignoring
+0.00.401.045 W model has unused tensor blk.28.attn_k_norm.weight (size = 512 bytes) -- ignoring
+0.00.401.050 W model has unused tensor blk.28.attn_q_norm.weight (size = 512 bytes) -- ignoring
+0.00.401.054 W model has unused tensor blk.28.ffn_norm.weight (size = 9216 bytes) -- ignoring
+0.00.401.059 W model has unused tensor blk.28.ffn_gate_inp.weight (size = 589824 bytes) -- ignoring
+0.00.401.063 W model has unused tensor blk.28.ffn_gate_exps.weight (size = 140378112 bytes) -- ignoring
+0.00.401.069 W model has unused tensor blk.28.ffn_down_exps.weight (size = 140378112 bytes) -- ignoring
+0.00.401.073 W model has unused tensor blk.28.ffn_up_exps.weight (size = 140378112 bytes) -- ignoring
+0.00.401.080 W model has unused tensor blk.28.nextn.eh_proj.weight (size = 11280384 bytes) -- ignoring
+0.00.401.085 W model has unused tensor blk.28.nextn.enorm.weight (size = 9216 bytes) -- ignoring
+0.00.401.090 W model has unused tensor blk.28.nextn.hnorm.weight (size = 9216 bytes) -- ignoring
+0.00.401.096 W model has unused tensor blk.28.nextn.shared_head_norm.weight (size = 9216 bytes) -- ignoring
+0.05.365.017 I cmn          init: llama threadpool init, n_threads = 6
+0.06.285.477 I 
+0.06.285.927 I system_info: n_threads = 6 (n_threads_batch = 6) / 12 | CPU : SSE3 = 1 | SSSE3 = 1 | AVX = 1 | AVX2 = 1 | F16C = 1 | FMA = 1 | BMI2 = 1 | LLAMAFILE = 1 | OPENMP = 1 | REPACK = 1 | 
+0.06.286.411 I perplexity: saving all logits to /home/jerr/mellum1034/models/kld-base-q8.bin.part
+0.06.286.420 I perplexity: tokenizing the input ..
+0.06.406.278 I perplexity: tokenization took 119.851 ms
+0.06.406.432 I perplexity: calculating perplexity over 60 chunks, n_ctx=512, batch_size=2048, n_seq=4
+0.39.736.746 I perplexity: 33.32 seconds per pass - ETA 8.32 minutes
+[1]1.8516,[2]3.1165,[3]3.0644,[4]3.5747,[5]3.8025,[6]3.9679,[7]3.3735,[8]3.4570,[9]3.3509,[10]3.1123,[11]3.4532,[12]3.6371,[13]3.5502,[14]3.6692,[15]3.6124,[16]3.9961,[17]3.7944,[18]3.9668,[19]3.8733,[20]3.8767,[21]3.9618,[22]4.1814,[23]4.2158,[24]4.2415,[25]4.1146,[26]4.1938,[27]4.1392,[28]4.2357,[29]4.1593,[30]4.1477,[31]4.1398,[32]4.2643,[33]4.2252,[34]4.4564,[35]4.3445,[36]4.3548,[37]4.4478,[38]4.4238,[39]4.3500,[40]4.2965,[41]4.2716,[42]4.4411,[43]4.6471,[44]4.7507,[45]4.9184,[46]4.8610,[47]4.7845,[48]4.8690,[49]4.8746,[50]4.7819,[51]4.7146,[52]4.6955,[53]4.6426,[54]4.5924,[55]4.5055,[56]4.5232,[57]4.4978,[58]4.4708,[59]4.4595,[60]4.6543,
+4.03.878.139 I Final estimate: PPL = 4.6543 +/- 0.12033
+

@@ -1,0 +1,41 @@
+{
+ "exe": "/home/jerr/mellum1034/terminal/build-tune/strata-poly",
+ "args": [
+  "--model",
+  "/home/jerr/mellum1034/models/Mellum2.1-Instruct-MTP-IQ3_M-imat.gguf",
+  "--max-context",
+  "65536",
+  "--kv",
+  "q8_0",
+  "--expert-swaps",
+  "64",
+  "--vram-pool",
+  "--prompt-batch",
+  "2048",
+  "--vram-reserve-mib",
+  "768",
+  "--draft-vocab",
+  "32768"
+ ],
+ "cwd": "/home/jerr/mellum1034/terminal",
+ "tokenizer": "/home/jerr/mellum1034/models/packs/instruct/tokenizer",
+ "model_name": "mellum-instruct",
+ "display_name": "Mellum 2.1 Instruct-MTP IQ3_M imatrix (tuned, 64k)",
+ "log": "/home/jerr/mellum1034/terminal/strata-mellum-instruct.log",
+ "lib_dirs": [
+  "/opt/rocm/lib"
+ ],
+ "port": 8080,
+ "gpu": 0,
+ "gpus_asked": true,
+ "backend": "hip",
+ "parallel": 1,
+ "env": {
+  "STRATA_POLY_BLAS_H16": "16",
+  "STRATA_HIP_SPLIT_ATTEND": "2",
+  "STRATA_HIP_FA_PREFILL": "1",
+  "STRATA_HIP_FA_DECODE": "2",
+  "STRATA_ROCBLAS_TUNING": "/home/jerr/mellum1034/terminal/tools/hip"
+ },
+ "thinking": false
+}

@@ -1,0 +1,34 @@
+ministrata: mellum-instruct on http://127.0.0.1:8080  (OpenAI API at /v1, Ctrl-C stops)
+  Mellum 2.1 Instruct-MTP IQ3_M imatrix (tuned, 64k)
+  engine   terminal/build-tune/strata-poly
+  context  65536   kv q8_0   vram-reserve 768 MiB
+  env      STRATA_POLY_BLAS_H16=16 STRATA_HIP_SPLIT_ATTEND=2 STRATA_HIP_FA_PREFILL=1 STRATA_HIP_FA_DECODE=2 STRATA_ROCBLAS_TUNING=hip
+[strata] WARNING: This session has a real-time CPU limit (RLIMIT_RTTIME hard limit 200000; the desktop's audio system sets it to 0 when rtkit is not installed). Linux can then end a program with signal 9 for no visible reason. Install rtkit, or start PolyStrata outside the desktop session's limits, for example: systemd-run --user --collect -p LimitRTTIME=infinity -- strata serve ...
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] note: 766 MiB of VRAM free with the model loaded. If this AMD card also drives your desktop and the desktop or apps crash after the start (the driver moves the expert cache to RAM and the OOM killer ends the session), keep more VRAM free: ./setup.sh --vram-reserve-mib 3072 (remembered; the expert cache gets 2.2 GB less, a few % of speed)
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 65536 tokens)
+       open http://127.0.0.1:8080/ in a browser to chat; close this window to stop the model
+[strata] reading the prompt: 538 of 1,737 tokens, 1 s so far
+[strata] reading the prompt: 1,257 of 1,737 tokens, 2 s so far
+[strata] answering: 7 of max 16384 tokens, 25.9 tok/s, 3 s
+[strata] answering: 53 of max 16384 tokens, 41.1 tok/s, 4 s
+[strata] done: 57 tokens in 4 s (40.9 tok/s) (stop, cancel=False), expert cache 67.0% hit
+[strata] answering: 45 of max 16384 tokens, 58.1 tok/s, 1 s
+[strata] answering: 106 of max 16384 tokens, 59.0 tok/s, 2 s
+[strata] answering: 167 of max 16384 tokens, 59.3 tok/s, 3 s
+[strata] answering: 231 of max 16384 tokens, 60.1 tok/s, 4 s
+[strata] answering: 296 of max 16384 tokens, 61.0 tok/s, 5 s
+[strata] answering: 367 of max 16384 tokens, 62.5 tok/s, 6 s
+[strata] answering: 434 of max 16384 tokens, 63.1 tok/s, 7 s
+[strata] answering: 502 of max 16384 tokens, 63.6 tok/s, 8 s
+[strata] done: 562 tokens in 9 s (63.9 tok/s) (stop, cancel=False), expert cache 78.6% hit
+[strata] answering: 16 of max 16384 tokens, 45.7 tok/s, 1 s
+[strata] done: 45 tokens in 2 s (52.3 tok/s) (stop, cancel=False), expert cache 60.3% hit
+[strata] answering: 37 of max 16384 tokens, 47.6 tok/s, 1 s
+[strata] answering: 89 of max 16384 tokens, 49.5 tok/s, 2 s
+[strata] done: 135 tokens in 3 s (51.6 tok/s) (stop, cancel=False), expert cache 72.3% hit
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

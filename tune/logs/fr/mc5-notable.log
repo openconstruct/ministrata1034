@@ -1,0 +1,5 @@
+strata-poly: q8_0 KV cache: 272 bytes a row
+strata-poly: VRAM pool: 1244 MiB claimed for the run (the card had 1545 MiB free; margin left outside it 300 MiB, of the card's free VRAM; the most the model can use: 7134 MiB)
+strata-poly: loaded in 3.3 s; 852 of 4320 routed experts in VRAM (1.1 GiB), 8 CPU threads
+prompt 5172 tokens 385.2 tok/s, generated 64 tokens 37.50 tok/s (length); experts from VRAM 61.6%, CPU experts 0.2 ms/token, router wait 0.1 ms/token, 1629 experts swapped into VRAM, 0 experts uploaded ahead for 0 uses, 0 left out, 0 of 4 guessed tokens right
+608,1088,5450,74687,703,891,618,9913,84379,87048,357,280,1812,34175,380,18274,280,9694,2488,4256,5179,74687,3715,891,618,49,59,805,51,87048,471,60850,12776,18111,33,19653,380,285,5179,19078,950,3783,30358,33,26900,88804,33,34753,339,13436,104,36,2020,23752,19078,33,43902,21562,78730,3121,1000,5577,9339,33

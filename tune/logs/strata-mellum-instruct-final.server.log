@@ -1,0 +1,462 @@
+[strata] WARNING: This session has a real-time CPU limit (RLIMIT_RTTIME hard limit 200000; the desktop's audio system sets it to 0 when rtkit is not installed). Linux can then end a program with signal 9 for no visible reason. Install rtkit, or start PolyStrata outside the desktop session's limits, for example: systemd-run --user --collect -p LimitRTTIME=infinity -- strata serve ...
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] note: 766 MiB of VRAM free with the model loaded. If this AMD card also drives your desktop and the desktop or apps crash after the start (the driver moves the expert cache to RAM and the OOM killer ends the session), keep more VRAM free: ./setup.sh --vram-reserve-mib 3072 (remembered; the expert cache gets 2.2 GB less, a few % of speed)
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 65536 tokens)
+       open http://127.0.0.1:8080/ in a browser to chat; close this window to stop the model
+[strata] reading the prompt: 80 of 161 tokens, 2 s so far
+[strata] answering: 36 of max 2048 tokens, 43.4 tok/s, 3 s
+[strata] done: 73 tokens in 3 s (52.2 tok/s) (stop, cancel=False), expert cache 58.5% hit
+[strata] answering: 5 of max 2048 tokens, 20.0 tok/s, 1 s
+[strata] answering: 68 of max 2048 tokens, 58.0 tok/s, 2 s
+[strata] answering: 125 of max 2048 tokens, 56.8 tok/s, 3 s
+[strata] done: 147 tokens in 3 s (57.9 tok/s) (stop, cancel=False), expert cache 72.9% hit
+[strata] answering: 12 of max 2048 tokens, 46.1 tok/s, 1 s
+[strata] done: 22 tokens in 1 s (54.8 tok/s) (stop, cancel=False), expert cache 54.9% hit
+[strata] answering: 10 of max 2048 tokens, 40.0 tok/s, 1 s
+[strata] done: 49 tokens in 2 s (71.6 tok/s) (stop, cancel=False), expert cache 60.3% hit
+[strata] answering: 11 of max 2048 tokens, 44.0 tok/s, 1 s
+[strata] done: 64 tokens in 2 s (62.8 tok/s) (stop, cancel=False), expert cache 66.9% hit
+[strata] answering: 10 of max 2048 tokens, 40.0 tok/s, 1 s
+[strata] done: 77 tokens in 2 s (68.9 tok/s) (stop, cancel=False), expert cache 71.5% hit
+[strata] answering: 9 of max 2048 tokens, 36.0 tok/s, 1 s
+[strata] answering: 86 of max 2048 tokens, 69.4 tok/s, 2 s
+[strata] done: 129 tokens in 3 s (68.2 tok/s) (stop, cancel=False), expert cache 74.6% hit
+[strata] answering: 9 of max 2048 tokens, 36.0 tok/s, 1 s
+[strata] done: 37 tokens in 1 s (60.3 tok/s) (stop, cancel=False), expert cache 60.2% hit
+[strata] answering: 11 of max 2048 tokens, 44.0 tok/s, 1 s
+[strata] done: 68 tokens in 2 s (67.8 tok/s) (stop, cancel=False), expert cache 69.6% hit
+[strata] answering: 11 of max 2048 tokens, 44.0 tok/s, 1 s
+[strata] answering: 84 of max 2048 tokens, 67.9 tok/s, 2 s
+[strata] done: 104 tokens in 2 s (66.4 tok/s) (stop, cancel=False), expert cache 74.2% hit
+[strata] answering: 2 of max 2048 tokens, 8.0 tok/s, 1 s
+[strata] answering: 61 of max 2048 tokens, 55.6 tok/s, 2 s
+[strata] done: 70 tokens in 2 s (54.2 tok/s) (stop, cancel=False), expert cache 70.0% hit
+[strata] answering: 19 of max 2048 tokens, 58.6 tok/s, 1 s
+[strata] done: 74 tokens in 2 s (57.3 tok/s) (stop, cancel=False), expert cache 71.9% hit
+[strata] answering: 12 of max 2048 tokens, 48.0 tok/s, 1 s
+[strata] done: 54 tokens in 2 s (65.0 tok/s) (stop, cancel=False), expert cache 66.4% hit
+[strata] answering: 17 of max 2048 tokens, 54.2 tok/s, 1 s
+[strata] done: 44 tokens in 1 s (66.2 tok/s) (stop, cancel=False), expert cache 64.9% hit
+[strata] answering: 18 of max 2048 tokens, 56.0 tok/s, 1 s
+[strata] done: 51 tokens in 2 s (60.2 tok/s) (stop, cancel=False), expert cache 69.2% hit
+[strata] answering: 16 of max 2048 tokens, 54.7 tok/s, 1 s
+[strata] done: 34 tokens in 1 s (59.2 tok/s) (stop, cancel=False), expert cache 63.7% hit
+[strata] answering: 11 of max 2048 tokens, 44.0 tok/s, 1 s
+[strata] done: 31 tokens in 1 s (67.6 tok/s) (stop, cancel=False), expert cache 58.2% hit
+[strata] answering: 2 of max 2048 tokens, 8.0 tok/s, 1 s
+[strata] answering: 69 of max 2048 tokens, 63.8 tok/s, 2 s
+[strata] done: 92 tokens in 2 s (61.7 tok/s) (stop, cancel=False), expert cache 69.6% hit
+[strata] answering: 9 of max 2048 tokens, 36.0 tok/s, 1 s
+[strata] answering: 82 of max 2048 tokens, 64.8 tok/s, 2 s
+[strata] done: 88 tokens in 2 s (65.7 tok/s) (stop, cancel=False), expert cache 71.7% hit
+[strata] answering: 11 of max 2048 tokens, 44.0 tok/s, 1 s
+[strata] answering: 77 of max 2048 tokens, 62.4 tok/s, 2 s
+[strata] done: 142 tokens in 3 s (64.2 tok/s) (stop, cancel=False), expert cache 74.4% hit
+[strata] answering: 4 of max 2048 tokens, 16.0 tok/s, 1 s
+[strata] answering: 69 of max 2048 tokens, 60.2 tok/s, 2 s
+[strata] answering: 129 of max 2048 tokens, 59.5 tok/s, 3 s
+[strata] done: 141 tokens in 3 s (60.4 tok/s) (stop, cancel=False), expert cache 74.8% hit
+[strata] answering: 7 of max 2048 tokens, 28.0 tok/s, 1 s
+[strata] done: 64 tokens in 2 s (64.2 tok/s) (stop, cancel=False), expert cache 68.0% hit
+[strata] answering: 11 of max 2048 tokens, 44.0 tok/s, 1 s
+[strata] done: 58 tokens in 2 s (68.1 tok/s) (stop, cancel=False), expert cache 67.5% hit
+[strata] answering: 23 of max 2048 tokens, 58.9 tok/s, 1 s
+[strata] done: 49 tokens in 1 s (70.1 tok/s) (stop, cancel=False), expert cache 68.5% hit
+[strata] answering: 18 of max 2048 tokens, 56.0 tok/s, 1 s
+[strata] done: 50 tokens in 1 s (64.0 tok/s) (stop, cancel=False), expert cache 68.3% hit
+[strata] answering: 10 of max 2048 tokens, 40.0 tok/s, 1 s
+[strata] answering: 71 of max 2048 tokens, 56.7 tok/s, 2 s
+[strata] answering: 131 of max 2048 tokens, 57.5 tok/s, 3 s
+[strata] done: 150 tokens in 3 s (59.1 tok/s) (stop, cancel=False), expert cache 74.5% hit
+[strata] answering: 11 of max 2048 tokens, 44.0 tok/s, 1 s
+[strata] answering: 75 of max 2048 tokens, 60.1 tok/s, 2 s
+[strata] done: 84 tokens in 2 s (61.5 tok/s) (stop, cancel=False), expert cache 73.2% hit
+[strata] answering: 21 of max 2048 tokens, 61.2 tok/s, 1 s
+[strata] done: 68 tokens in 2 s (63.3 tok/s) (stop, cancel=False), expert cache 72.9% hit
+[strata] answering: 21 of max 2048 tokens, 60.4 tok/s, 1 s
+[strata] done: 62 tokens in 2 s (73.5 tok/s) (stop, cancel=False), expert cache 69.0% hit
+[strata] answering: 10 of max 2048 tokens, 40.0 tok/s, 1 s
+[strata] done: 39 tokens in 1 s (56.0 tok/s) (stop, cancel=False), expert cache 62.9% hit
+[strata] answering: 11 of max 2048 tokens, 44.0 tok/s, 1 s
+[strata] done: 25 tokens in 1 s (54.0 tok/s) (stop, cancel=False), expert cache 57.8% hit
+[strata] answering: 13 of max 2048 tokens, 48.3 tok/s, 1 s
+[strata] answering: 74 of max 2048 tokens, 57.8 tok/s, 2 s
+[strata] done: 87 tokens in 2 s (58.8 tok/s) (stop, cancel=False), expert cache 70.7% hit
+[strata] reading the prompt: 316 of 316 tokens, 1 s so far
+[strata] answering: 45 of max 2048 tokens, 44.5 tok/s, 2 s
+[strata] answering: 105 of max 2048 tokens, 51.5 tok/s, 3 s
+[strata] answering: 160 of max 2048 tokens, 52.6 tok/s, 4 s
+[strata] answering: 216 of max 2048 tokens, 53.4 tok/s, 5 s
+[strata] answering: 265 of max 2048 tokens, 52.4 tok/s, 6 s
+[strata] answering: 318 of max 2048 tokens, 52.4 tok/s, 7 s
+[strata] done: 328 tokens in 7 s (52.5 tok/s) (stop, cancel=False), expert cache 77.8% hit
+[strata] answering: 6 of max 2048 tokens, 24.0 tok/s, 1 s
+[strata] answering: 83 of max 2048 tokens, 67.2 tok/s, 2 s
+[strata] answering: 164 of max 2048 tokens, 72.2 tok/s, 3 s
+[strata] answering: 220 of max 2048 tokens, 66.7 tok/s, 4 s
+[strata] answering: 276 of max 2048 tokens, 63.8 tok/s, 5 s
+[strata] done: 303 tokens in 6 s (63.9 tok/s) (stop, cancel=False), expert cache 74.6% hit
+[strata] answering: 15 of max 2048 tokens, 46.6 tok/s, 1 s
+[strata] done: 86 tokens in 2 s (68.0 tok/s) (stop, cancel=False), expert cache 71.0% hit
+[strata] answering: 11 of max 2048 tokens, 44.0 tok/s, 1 s
+[strata] done: 97 tokens in 2 s (75.6 tok/s) (stop, cancel=False), expert cache 72.3% hit
+[strata] answering: 8 of max 2048 tokens, 32.0 tok/s, 1 s
+[strata] done: 76 tokens in 2 s (62.5 tok/s) (stop, cancel=False), expert cache 70.3% hit
+[strata] answering: 7 of max 2048 tokens, 28.0 tok/s, 1 s
+[strata] answering: 81 of max 2048 tokens, 67.6 tok/s, 2 s
+[strata] answering: 150 of max 2048 tokens, 68.0 tok/s, 3 s
+[strata] answering: 209 of max 2048 tokens, 65.1 tok/s, 4 s
+[strata] done: 213 tokens in 4 s (65.4 tok/s) (stop, cancel=False), expert cache 76.0% hit
+[strata] answering: 3 of max 2048 tokens, 12.0 tok/s, 1 s
+[strata] answering: 67 of max 2048 tokens, 58.4 tok/s, 2 s
+[strata] answering: 130 of max 2048 tokens, 60.0 tok/s, 3 s
+[strata] done: 173 tokens in 4 s (58.4 tok/s) (stop, cancel=False), expert cache 74.8% hit
+[strata] answering: 13 of max 2048 tokens, 52.0 tok/s, 1 s
+[strata] answering: 72 of max 2048 tokens, 58.1 tok/s, 2 s
+[strata] answering: 135 of max 2048 tokens, 59.7 tok/s, 3 s
+[strata] done: 166 tokens in 4 s (60.6 tok/s) (stop, cancel=False), expert cache 77.4% hit
+[strata] answering: 5 of max 2048 tokens, 20.0 tok/s, 1 s
+[strata] answering: 47 of max 2048 tokens, 40.1 tok/s, 2 s
+[strata] answering: 93 of max 2048 tokens, 42.1 tok/s, 3 s
+[strata] answering: 145 of max 2048 tokens, 44.7 tok/s, 4 s
+[strata] done: 195 tokens in 5 s (46.4 tok/s) (stop, cancel=False), expert cache 66.8% hit
+[strata] answering: 12 of max 2048 tokens, 43.6 tok/s, 1 s
+[strata] answering: 65 of max 2048 tokens, 50.0 tok/s, 2 s
+[strata] done: 111 tokens in 3 s (49.4 tok/s) (stop, cancel=False), expert cache 72.4% hit
+[strata] answering: 9 of max 2048 tokens, 34.6 tok/s, 1 s
+[strata] answering: 60 of max 2048 tokens, 46.9 tok/s, 2 s
+[strata] answering: 120 of max 2048 tokens, 52.6 tok/s, 3 s
+[strata] answering: 182 of max 2048 tokens, 55.2 tok/s, 4 s
+[strata] answering: 239 of max 2048 tokens, 55.5 tok/s, 5 s
+[strata] answering: 306 of max 2048 tokens, 57.4 tok/s, 6 s
+[strata] done: 351 tokens in 7 s (57.1 tok/s) (stop, cancel=False), expert cache 78.7% hit
+[strata] answering: 15 of max 2048 tokens, 45.4 tok/s, 1 s
+[strata] answering: 75 of max 2048 tokens, 55.5 tok/s, 2 s
+[strata] answering: 132 of max 2048 tokens, 55.2 tok/s, 3 s
+[strata] done: 142 tokens in 3 s (55.7 tok/s) (stop, cancel=False), expert cache 73.7% hit
+[strata] answering: 7 of max 2048 tokens, 28.0 tok/s, 1 s
+[strata] answering: 57 of max 2048 tokens, 47.6 tok/s, 2 s
+[strata] answering: 114 of max 2048 tokens, 51.3 tok/s, 3 s
+[strata] answering: 177 of max 2048 tokens, 54.8 tok/s, 4 s
+[strata] answering: 235 of max 2048 tokens, 55.4 tok/s, 5 s
+[strata] done: 243 tokens in 5 s (55.6 tok/s) (stop, cancel=False), expert cache 77.6% hit
+[strata] answering: 10 of max 2048 tokens, 40.0 tok/s, 1 s
+[strata] answering: 69 of max 2048 tokens, 56.7 tok/s, 2 s
+[strata] answering: 137 of max 2048 tokens, 61.0 tok/s, 3 s
+[strata] answering: 202 of max 2048 tokens, 61.5 tok/s, 4 s
+[strata] done: 214 tokens in 4 s (62.2 tok/s) (stop, cancel=False), expert cache 78.9% hit
+[strata] answering: 14 of max 2048 tokens, 48.0 tok/s, 1 s
+[strata] answering: 72 of max 2048 tokens, 55.3 tok/s, 2 s
+[strata] answering: 131 of max 2048 tokens, 56.6 tok/s, 3 s
+[strata] answering: 189 of max 2048 tokens, 56.8 tok/s, 4 s
+[strata] done: 208 tokens in 4 s (56.9 tok/s) (stop, cancel=False), expert cache 74.3% hit
+[strata] answering: 8 of max 2048 tokens, 32.0 tok/s, 1 s
+[strata] answering: 62 of max 2048 tokens, 50.6 tok/s, 2 s
+[strata] answering: 125 of max 2048 tokens, 55.7 tok/s, 3 s
+[strata] answering: 184 of max 2048 tokens, 56.7 tok/s, 4 s
+[strata] answering: 241 of max 2048 tokens, 56.1 tok/s, 5 s
+[strata] answering: 297 of max 2048 tokens, 56.1 tok/s, 6 s
+[strata] done: 326 tokens in 7 s (56.3 tok/s) (stop, cancel=False), expert cache 78.3% hit
+[strata] answering: 8 of max 2048 tokens, 32.0 tok/s, 1 s
+[strata] answering: 65 of max 2048 tokens, 53.8 tok/s, 2 s
+[strata] answering: 125 of max 2048 tokens, 56.4 tok/s, 3 s
+[strata] answering: 180 of max 2048 tokens, 55.7 tok/s, 4 s
+[strata] answering: 238 of max 2048 tokens, 56.1 tok/s, 5 s
+[strata] answering: 303 of max 2048 tokens, 57.5 tok/s, 6 s
+[strata] answering: 357 of max 2048 tokens, 56.7 tok/s, 7 s
+[strata] answering: 418 of max 2048 tokens, 56.7 tok/s, 8 s
+[strata] answering: 478 of max 2048 tokens, 56.9 tok/s, 9 s
+[strata] done: 490 tokens in 9 s (57.2 tok/s) (stop, cancel=False), expert cache 82.0% hit
+[strata] answering: 10 of max 2048 tokens, 38.9 tok/s, 1 s
+[strata] answering: 65 of max 2048 tokens, 51.0 tok/s, 2 s
+[strata] answering: 127 of max 2048 tokens, 55.5 tok/s, 3 s
+[strata] done: 177 tokens in 4 s (57.4 tok/s) (stop, cancel=False), expert cache 78.4% hit
+[strata] answering: 15 of max 2048 tokens, 52.3 tok/s, 1 s
+[strata] answering: 80 of max 2048 tokens, 61.5 tok/s, 2 s
+[strata] answering: 148 of max 2048 tokens, 63.2 tok/s, 3 s
+[strata] done: 182 tokens in 4 s (64.9 tok/s) (stop, cancel=False), expert cache 78.3% hit
+[strata] answering: 9 of max 2048 tokens, 36.0 tok/s, 1 s
+[strata] answering: 71 of max 2048 tokens, 56.1 tok/s, 2 s
+[strata] answering: 124 of max 2048 tokens, 54.0 tok/s, 3 s
+[strata] answering: 184 of max 2048 tokens, 55.4 tok/s, 4 s
+[strata] done: 199 tokens in 4 s (55.6 tok/s) (stop, cancel=False), expert cache 74.6% hit
+[strata] answering: 11 of max 2048 tokens, 38.0 tok/s, 1 s
+[strata] answering: 73 of max 2048 tokens, 55.5 tok/s, 2 s
+[strata] answering: 141 of max 2048 tokens, 60.3 tok/s, 3 s
+[strata] answering: 197 of max 2048 tokens, 58.6 tok/s, 4 s
+[strata] answering: 263 of max 2048 tokens, 59.8 tok/s, 5 s
+[strata] answering: 328 of max 2048 tokens, 60.5 tok/s, 6 s
+[strata] done: 359 tokens in 7 s (60.5 tok/s) (stop, cancel=False), expert cache 80.0% hit
+[strata] answering: 7 of max 2048 tokens, 28.0 tok/s, 1 s
+[strata] answering: 63 of max 2048 tokens, 50.9 tok/s, 2 s
+[strata] answering: 130 of max 2048 tokens, 57.6 tok/s, 3 s
+[strata] answering: 196 of max 2048 tokens, 60.1 tok/s, 4 s
+[strata] answering: 258 of max 2048 tokens, 60.4 tok/s, 5 s
+[strata] answering: 319 of max 2048 tokens, 60.4 tok/s, 6 s
+[strata] answering: 383 of max 2048 tokens, 60.5 tok/s, 7 s
+[strata] answering: 450 of max 2048 tokens, 61.3 tok/s, 8 s
+[strata] answering: 512 of max 2048 tokens, 61.1 tok/s, 9 s
+[strata] done: 554 tokens in 10 s (61.3 tok/s) (stop, cancel=False), expert cache 79.9% hit
+[strata] answering: 16 of max 2048 tokens, 53.0 tok/s, 1 s
+[strata] answering: 76 of max 2048 tokens, 57.5 tok/s, 2 s
+[strata] answering: 138 of max 2048 tokens, 59.2 tok/s, 3 s
+[strata] answering: 210 of max 2048 tokens, 62.2 tok/s, 4 s
+[strata] answering: 275 of max 2048 tokens, 62.5 tok/s, 5 s
+[strata] done: 291 tokens in 5 s (62.9 tok/s) (stop, cancel=False), expert cache 79.5% hit
+[strata] answering: 6 of max 2048 tokens, 24.0 tok/s, 1 s
+[strata] answering: 67 of max 2048 tokens, 55.5 tok/s, 2 s
+[strata] answering: 128 of max 2048 tokens, 57.7 tok/s, 3 s
+[strata] answering: 189 of max 2048 tokens, 58.7 tok/s, 4 s
+[strata] answering: 250 of max 2048 tokens, 59.0 tok/s, 5 s
+[strata] done: 314 tokens in 6 s (61.0 tok/s) (stop, cancel=False), expert cache 78.6% hit
+[strata] answering: 10 of max 2048 tokens, 36.5 tok/s, 1 s
+[strata] answering: 77 of max 2048 tokens, 58.9 tok/s, 2 s
+[strata] done: 136 tokens in 3 s (60.9 tok/s) (stop, cancel=False), expert cache 73.0% hit
+[strata] answering: 13 of max 2048 tokens, 44.7 tok/s, 1 s
+[strata] answering: 83 of max 2048 tokens, 64.0 tok/s, 2 s
+[strata] answering: 151 of max 2048 tokens, 65.7 tok/s, 3 s
+[strata] answering: 220 of max 2048 tokens, 66.7 tok/s, 4 s
+[strata] done: 258 tokens in 5 s (66.6 tok/s) (stop, cancel=False), expert cache 77.7% hit
+[strata] answering: 16 of max 2048 tokens, 44.4 tok/s, 1 s
+[strata] answering: 85 of max 2048 tokens, 62.2 tok/s, 2 s
+[strata] answering: 155 of max 2048 tokens, 65.4 tok/s, 3 s
+[strata] done: 168 tokens in 3 s (65.3 tok/s) (stop, cancel=False), expert cache 77.1% hit
+[strata] answering: 13 of max 2048 tokens, 50.4 tok/s, 1 s
+[strata] answering: 77 of max 2048 tokens, 59.4 tok/s, 2 s
+[strata] answering: 135 of max 2048 tokens, 58.1 tok/s, 3 s
+[strata] answering: 200 of max 2048 tokens, 59.7 tok/s, 4 s
+[strata] answering: 268 of max 2048 tokens, 61.3 tok/s, 5 s
+[strata] done: 291 tokens in 5 s (62.0 tok/s) (stop, cancel=False), expert cache 79.8% hit
+[strata] answering: 14 of max 2048 tokens, 48.0 tok/s, 1 s
+[strata] answering: 76 of max 2048 tokens, 58.6 tok/s, 2 s
+[strata] answering: 138 of max 2048 tokens, 59.5 tok/s, 3 s
+[strata] answering: 201 of max 2048 tokens, 60.4 tok/s, 4 s
+[strata] answering: 264 of max 2048 tokens, 60.7 tok/s, 5 s
+[strata] answering: 330 of max 2048 tokens, 61.4 tok/s, 6 s
+[strata] answering: 396 of max 2048 tokens, 61.9 tok/s, 7 s
+[strata] done: 447 tokens in 8 s (61.9 tok/s) (stop, cancel=False), expert cache 81.8% hit
+[strata] answering: 13 of max 2048 tokens, 41.2 tok/s, 1 s
+[strata] answering: 76 of max 2048 tokens, 56.8 tok/s, 2 s
+[strata] answering: 136 of max 2048 tokens, 57.8 tok/s, 3 s
+[strata] answering: 188 of max 2048 tokens, 55.7 tok/s, 4 s
+[strata] done: 241 tokens in 5 s (57.1 tok/s) (stop, cancel=False), expert cache 75.6% hit
+[strata] answering: 11 of max 2048 tokens, 36.0 tok/s, 1 s
+[strata] answering: 70 of max 2048 tokens, 53.5 tok/s, 2 s
+[strata] answering: 126 of max 2048 tokens, 54.5 tok/s, 3 s
+[strata] done: 176 tokens in 4 s (56.7 tok/s) (stop, cancel=False), expert cache 76.4% hit
+[strata] answering: 14 of max 2048 tokens, 40.5 tok/s, 1 s
+[strata] answering: 70 of max 2048 tokens, 51.0 tok/s, 2 s
+[strata] done: 130 tokens in 3 s (58.3 tok/s) (stop, cancel=False), expert cache 74.6% hit
+[strata] answering: 12 of max 2048 tokens, 39.8 tok/s, 1 s
+[strata] answering: 77 of max 2048 tokens, 57.3 tok/s, 2 s
+[strata] done: 115 tokens in 3 s (60.6 tok/s) (stop, cancel=False), expert cache 73.3% hit
+[strata] answering: 14 of max 2048 tokens, 47.5 tok/s, 1 s
+[strata] answering: 84 of max 2048 tokens, 63.4 tok/s, 2 s
+[strata] answering: 151 of max 2048 tokens, 64.9 tok/s, 3 s
+[strata] done: 208 tokens in 4 s (66.4 tok/s) (stop, cancel=False), expert cache 79.3% hit
+[strata] answering: 15 of max 2048 tokens, 60.0 tok/s, 1 s
+[strata] answering: 81 of max 2048 tokens, 62.9 tok/s, 2 s
+[strata] answering: 148 of max 2048 tokens, 64.3 tok/s, 3 s
+[strata] done: 204 tokens in 4 s (64.8 tok/s) (stop, cancel=False), expert cache 77.8% hit
+[strata] answering: 9 of max 2048 tokens, 36.0 tok/s, 1 s
+[strata] answering: 65 of max 2048 tokens, 52.4 tok/s, 2 s
+[strata] answering: 128 of max 2048 tokens, 57.0 tok/s, 3 s
+[strata] answering: 198 of max 2048 tokens, 61.0 tok/s, 4 s
+[strata] done: 227 tokens in 4 s (61.4 tok/s) (stop, cancel=False), expert cache 77.4% hit
+[strata] answering: 16 of max 2048 tokens, 51.5 tok/s, 1 s
+[strata] answering: 82 of max 2048 tokens, 62.2 tok/s, 2 s
+[strata] answering: 142 of max 2048 tokens, 61.2 tok/s, 3 s
+[strata] done: 177 tokens in 4 s (61.8 tok/s) (stop, cancel=False), expert cache 77.6% hit
+[strata] answering: 11 of max 2048 tokens, 44.0 tok/s, 1 s
+[strata] answering: 65 of max 2048 tokens, 51.3 tok/s, 2 s
+[strata] answering: 124 of max 2048 tokens, 54.1 tok/s, 3 s
+[strata] done: 172 tokens in 4 s (53.1 tok/s) (stop, cancel=False), expert cache 76.0% hit
+[strata] answering: 14 of max 2048 tokens, 43.6 tok/s, 1 s
+[strata] answering: 79 of max 2048 tokens, 59.4 tok/s, 2 s
+[strata] answering: 144 of max 2048 tokens, 61.1 tok/s, 3 s
+[strata] done: 197 tokens in 4 s (62.1 tok/s) (stop, cancel=False), expert cache 76.3% hit
+[strata] answering: 12 of max 2048 tokens, 46.2 tok/s, 1 s
+[strata] answering: 82 of max 2048 tokens, 64.1 tok/s, 2 s
+[strata] answering: 149 of max 2048 tokens, 65.3 tok/s, 3 s
+[strata] done: 209 tokens in 4 s (66.2 tok/s) (stop, cancel=False), expert cache 80.0% hit
+[strata] answering: 15 of max 2048 tokens, 50.1 tok/s, 1 s
+[strata] answering: 77 of max 2048 tokens, 58.1 tok/s, 2 s
+[strata] answering: 142 of max 2048 tokens, 60.5 tok/s, 3 s
+[strata] done: 161 tokens in 3 s (60.9 tok/s) (stop, cancel=False), expert cache 75.1% hit
+[strata] answering: 18 of max 2048 tokens, 53.0 tok/s, 1 s
+[strata] answering: 80 of max 2048 tokens, 58.6 tok/s, 2 s
+[strata] answering: 141 of max 2048 tokens, 58.8 tok/s, 3 s
+[strata] done: 191 tokens in 4 s (60.2 tok/s) (stop, cancel=False), expert cache 77.1% hit
+[strata] answering: 14 of max 2048 tokens, 45.8 tok/s, 1 s
+[strata] answering: 77 of max 2048 tokens, 57.9 tok/s, 2 s
+[strata] answering: 144 of max 2048 tokens, 60.9 tok/s, 3 s
+[strata] done: 156 tokens in 3 s (61.6 tok/s) (stop, cancel=False), expert cache 76.3% hit
+[strata] answering: 13 of max 2048 tokens, 38.6 tok/s, 1 s
+[strata] answering: 76 of max 2048 tokens, 56.5 tok/s, 2 s
+[strata] answering: 136 of max 2048 tokens, 57.7 tok/s, 3 s
+[strata] done: 188 tokens in 4 s (58.1 tok/s) (stop, cancel=False), expert cache 78.9% hit
+[strata] answering: 13 of max 2048 tokens, 39.7 tok/s, 1 s
+[strata] answering: 80 of max 2048 tokens, 58.0 tok/s, 2 s
+[strata] answering: 150 of max 2048 tokens, 62.1 tok/s, 3 s
+[strata] done: 215 tokens in 4 s (63.3 tok/s) (stop, cancel=False), expert cache 77.2% hit
+[strata] answering: 12 of max 2048 tokens, 46.1 tok/s, 1 s
+[strata] answering: 74 of max 2048 tokens, 56.7 tok/s, 2 s
+[strata] answering: 133 of max 2048 tokens, 56.6 tok/s, 3 s
+[strata] answering: 201 of max 2048 tokens, 59.9 tok/s, 4 s
+[strata] done: 210 tokens in 4 s (59.5 tok/s) (stop, cancel=False), expert cache 74.6% hit
+[strata] answering: 15 of max 2048 tokens, 47.8 tok/s, 1 s
+[strata] answering: 87 of max 2048 tokens, 64.9 tok/s, 2 s
+[strata] answering: 148 of max 2048 tokens, 63.2 tok/s, 3 s
+[strata] answering: 210 of max 2048 tokens, 62.4 tok/s, 4 s
+[strata] answering: 276 of max 2048 tokens, 63.0 tok/s, 5 s
+[strata] answering: 343 of max 2048 tokens, 63.7 tok/s, 6 s
+[strata] answering: 408 of max 2048 tokens, 63.9 tok/s, 7 s
+[strata] done: 419 tokens in 7 s (64.0 tok/s) (stop, cancel=False), expert cache 81.6% hit
+[strata] answering: 10 of max 2048 tokens, 40.0 tok/s, 1 s
+[strata] answering: 74 of max 2048 tokens, 58.0 tok/s, 2 s
+[strata] answering: 134 of max 2048 tokens, 58.9 tok/s, 3 s
+[strata] answering: 193 of max 2048 tokens, 58.6 tok/s, 4 s
+[strata] answering: 254 of max 2048 tokens, 59.2 tok/s, 5 s
+[strata] answering: 323 of max 2048 tokens, 60.8 tok/s, 6 s
+[strata] answering: 392 of max 2048 tokens, 61.9 tok/s, 7 s
+[strata] answering: 461 of max 2048 tokens, 62.7 tok/s, 8 s
+[strata] done: 469 tokens in 8 s (62.8 tok/s) (stop, cancel=False), expert cache 81.7% hit
+[strata] answering: 14 of max 2048 tokens, 46.4 tok/s, 1 s
+[strata] answering: 70 of max 2048 tokens, 52.6 tok/s, 2 s
+[strata] answering: 133 of max 2048 tokens, 56.0 tok/s, 3 s
+[strata] done: 165 tokens in 4 s (56.4 tok/s) (stop, cancel=False), expert cache 74.5% hit
+[strata] answering: 4 of max 2048 tokens, 16.0 tok/s, 1 s
+[strata] answering: 57 of max 2048 tokens, 50.4 tok/s, 2 s
+[strata] answering: 105 of max 2048 tokens, 49.1 tok/s, 3 s
+[strata] answering: 160 of max 2048 tokens, 51.0 tok/s, 4 s
+[strata] answering: 214 of max 2048 tokens, 51.5 tok/s, 5 s
+[strata] answering: 270 of max 2048 tokens, 52.0 tok/s, 6 s
+[strata] answering: 325 of max 2048 tokens, 52.3 tok/s, 7 s
+[strata] answering: 379 of max 2048 tokens, 52.5 tok/s, 8 s
+[strata] done: 417 tokens in 9 s (52.6 tok/s) (stop, cancel=False), expert cache 78.1% hit
+[strata] answering: 8 of max 2048 tokens, 32.0 tok/s, 1 s
+[strata] answering: 66 of max 2048 tokens, 55.0 tok/s, 2 s
+[strata] done: 119 tokens in 3 s (58.6 tok/s) (stop, cancel=False), expert cache 70.6% hit
+[strata] answering: 13 of max 2048 tokens, 47.1 tok/s, 1 s
+[strata] answering: 72 of max 2048 tokens, 55.5 tok/s, 2 s
+[strata] answering: 138 of max 2048 tokens, 59.7 tok/s, 3 s
+[strata] answering: 197 of max 2048 tokens, 59.3 tok/s, 4 s
+[strata] answering: 259 of max 2048 tokens, 59.7 tok/s, 5 s
+[strata] answering: 329 of max 2048 tokens, 61.4 tok/s, 6 s
+[strata] answering: 389 of max 2048 tokens, 61.0 tok/s, 7 s
+[strata] answering: 452 of max 2048 tokens, 61.3 tok/s, 8 s
+[strata] done: 501 tokens in 9 s (61.5 tok/s) (stop, cancel=False), expert cache 82.2% hit
+[strata] answering: 13 of max 2048 tokens, 52.0 tok/s, 1 s
+[strata] answering: 72 of max 2048 tokens, 57.8 tok/s, 2 s
+[strata] answering: 141 of max 2048 tokens, 62.6 tok/s, 3 s
+[strata] answering: 205 of max 2048 tokens, 62.8 tok/s, 4 s
+[strata] answering: 270 of max 2048 tokens, 63.2 tok/s, 5 s
+[strata] answering: 334 of max 2048 tokens, 63.1 tok/s, 6 s
+[strata] done: 370 tokens in 7 s (62.9 tok/s) (stop, cancel=False), expert cache 80.0% hit
+[strata] answering: 7 of max 2048 tokens, 28.0 tok/s, 1 s
+[strata] answering: 72 of max 2048 tokens, 60.5 tok/s, 2 s
+[strata] answering: 137 of max 2048 tokens, 61.8 tok/s, 3 s
+[strata] answering: 202 of max 2048 tokens, 62.2 tok/s, 4 s
+[strata] answering: 270 of max 2048 tokens, 63.2 tok/s, 5 s
+[strata] done: 299 tokens in 6 s (63.5 tok/s) (stop, cancel=False), expert cache 79.2% hit
+[strata] answering: 7 of max 2048 tokens, 28.0 tok/s, 1 s
+[strata] answering: 66 of max 2048 tokens, 55.4 tok/s, 2 s
+[strata] answering: 132 of max 2048 tokens, 59.8 tok/s, 3 s
+[strata] done: 197 tokens in 4 s (62.1 tok/s) (stop, cancel=False), expert cache 74.6% hit
+[strata] answering: 17 of max 2048 tokens, 53.4 tok/s, 1 s
+[strata] answering: 84 of max 2048 tokens, 63.1 tok/s, 2 s
+[strata] answering: 153 of max 2048 tokens, 64.2 tok/s, 3 s
+[strata] answering: 221 of max 2048 tokens, 64.7 tok/s, 4 s
+[strata] answering: 290 of max 2048 tokens, 65.6 tok/s, 5 s
+[strata] answering: 357 of max 2048 tokens, 65.8 tok/s, 6 s
+[strata] done: 364 tokens in 6 s (66.1 tok/s) (stop, cancel=False), expert cache 80.5% hit
+[strata] answering: 19 of max 2048 tokens, 57.2 tok/s, 1 s
+[strata] answering: 86 of max 2048 tokens, 64.4 tok/s, 2 s
+[strata] done: 141 tokens in 3 s (63.1 tok/s) (stop, cancel=False), expert cache 76.4% hit
+[strata] answering: 19 of max 2048 tokens, 56.6 tok/s, 1 s
+[strata] answering: 89 of max 2048 tokens, 66.4 tok/s, 2 s
+[strata] answering: 160 of max 2048 tokens, 67.4 tok/s, 3 s
+[strata] done: 213 tokens in 4 s (67.4 tok/s) (stop, cancel=False), expert cache 78.1% hit
+[strata] answering: 19 of max 2048 tokens, 55.7 tok/s, 1 s
+[strata] answering: 85 of max 2048 tokens, 62.1 tok/s, 2 s
+[strata] answering: 152 of max 2048 tokens, 63.3 tok/s, 3 s
+[strata] answering: 221 of max 2048 tokens, 64.6 tok/s, 4 s
+[strata] done: 225 tokens in 4 s (63.7 tok/s) (stop, cancel=False), expert cache 78.5% hit
+[strata] answering: 17 of max 2048 tokens, 53.7 tok/s, 1 s
+[strata] answering: 73 of max 2048 tokens, 54.6 tok/s, 2 s
+[strata] answering: 140 of max 2048 tokens, 59.4 tok/s, 3 s
+[strata] done: 177 tokens in 4 s (60.5 tok/s) (stop, cancel=False), expert cache 76.9% hit
+[strata] answering: 11 of max 2048 tokens, 44.0 tok/s, 1 s
+[strata] answering: 74 of max 2048 tokens, 59.0 tok/s, 2 s
+[strata] answering: 136 of max 2048 tokens, 60.1 tok/s, 3 s
+[strata] answering: 205 of max 2048 tokens, 62.4 tok/s, 4 s
+[strata] answering: 270 of max 2048 tokens, 62.6 tok/s, 5 s
+[strata] done: 273 tokens in 5 s (62.6 tok/s) (stop, cancel=False), expert cache 78.1% hit
+[strata] answering: 6 of max 2048 tokens, 24.0 tok/s, 1 s
+[strata] answering: 67 of max 2048 tokens, 57.0 tok/s, 2 s
+[strata] answering: 127 of max 2048 tokens, 57.8 tok/s, 3 s
+[strata] answering: 193 of max 2048 tokens, 59.9 tok/s, 4 s
+[strata] answering: 253 of max 2048 tokens, 59.3 tok/s, 5 s
+[strata] done: 264 tokens in 5 s (59.4 tok/s) (stop, cancel=False), expert cache 79.1% hit
+[strata] answering: 8 of max 2048 tokens, 32.0 tok/s, 1 s
+[strata] answering: 73 of max 2048 tokens, 60.5 tok/s, 2 s
+[strata] answering: 133 of max 2048 tokens, 60.2 tok/s, 3 s
+[strata] answering: 192 of max 2048 tokens, 59.7 tok/s, 4 s
+[strata] done: 214 tokens in 4 s (60.2 tok/s) (stop, cancel=False), expert cache 74.6% hit
+[strata] answering: 15 of max 2048 tokens, 47.7 tok/s, 1 s
+[strata] answering: 73 of max 2048 tokens, 55.2 tok/s, 2 s
+[strata] done: 96 tokens in 2 s (57.5 tok/s) (stop, cancel=False), expert cache 71.8% hit
+[strata] answering: 18 of max 2048 tokens, 53.7 tok/s, 1 s
+[strata] answering: 81 of max 2048 tokens, 59.1 tok/s, 2 s
+[strata] done: 113 tokens in 3 s (59.7 tok/s) (stop, cancel=False), expert cache 74.6% hit
+[strata] answering: 11 of max 2048 tokens, 44.0 tok/s, 1 s
+[strata] answering: 74 of max 2048 tokens, 59.7 tok/s, 2 s
+[strata] answering: 142 of max 2048 tokens, 63.0 tok/s, 3 s
+[strata] answering: 208 of max 2048 tokens, 63.7 tok/s, 4 s
+[strata] done: 234 tokens in 4 s (64.1 tok/s) (stop, cancel=False), expert cache 77.8% hit
+[strata] answering: 7 of max 2048 tokens, 28.0 tok/s, 1 s
+[strata] answering: 64 of max 2048 tokens, 52.2 tok/s, 2 s
+[strata] answering: 122 of max 2048 tokens, 54.4 tok/s, 3 s
+[strata] answering: 187 of max 2048 tokens, 57.0 tok/s, 4 s
+[strata] answering: 256 of max 2048 tokens, 59.7 tok/s, 5 s
+[strata] done: 316 tokens in 6 s (60.7 tok/s) (stop, cancel=False), expert cache 79.1% hit
+[strata] answering: 18 of max 2048 tokens, 52.1 tok/s, 1 s
+[strata] answering: 84 of max 2048 tokens, 61.9 tok/s, 2 s
+[strata] done: 115 tokens in 2 s (63.5 tok/s) (stop, cancel=False), expert cache 73.7% hit
+[strata] reading the prompt: 183 of 183 tokens, 1 s so far
+[strata] done: 28 tokens in 2 s (36.8 tok/s) (stop, cancel=False), expert cache 33.8% hit
+[strata] reading the prompt: 194 of 194 tokens, 1 s so far
+[strata] done: 45 tokens in 2 s (43.9 tok/s) (stop, cancel=False), expert cache 41.0% hit
+[strata] reading the prompt: 195 of 195 tokens, 1 s so far
+[strata] done: 48 tokens in 2 s (51.4 tok/s) (stop, cancel=False), expert cache 49.5% hit
+[strata] reading the prompt: 2 of max 512 tokens, 8.0 tok/s, 1 s
+[strata] done: 30 tokens in 2 s (53.6 tok/s) (stop, cancel=False), expert cache 44.1% hit
+[strata] reading the prompt: 2 of max 512 tokens, 8.0 tok/s, 1 s
+[strata] done: 27 tokens in 2 s (46.2 tok/s) (stop, cancel=False), expert cache 40.7% hit
+[strata] reading the prompt: 2 of max 512 tokens, 8.0 tok/s, 1 s
+[strata] done: 29 tokens in 2 s (51.3 tok/s) (stop, cancel=False), expert cache 46.3% hit
+[strata] reading the prompt: 2 of max 512 tokens, 8.0 tok/s, 1 s
+[strata] done: 35 tokens in 2 s (54.3 tok/s) (stop, cancel=False), expert cache 49.0% hit
+[strata] reading the prompt: 204 of 204 tokens, 1 s so far
+[strata] done: 52 tokens in 2 s (57.3 tok/s) (stop, cancel=False), expert cache 54.5% hit
+[strata] reading the prompt: 4 of max 512 tokens, 16.0 tok/s, 1 s
+[strata] done: 29 tokens in 1 s (60.8 tok/s) (stop, cancel=False), expert cache 46.7% hit
+[strata] reading the prompt: 4 of max 512 tokens, 16.0 tok/s, 1 s
+[strata] done: 25 tokens in 1 s (50.1 tok/s) (stop, cancel=False), expert cache 44.0% hit
+[strata] reading the prompt: 2 of max 512 tokens, 8.0 tok/s, 1 s
+[strata] done: 30 tokens in 1 s (57.0 tok/s) (stop, cancel=False), expert cache 47.2% hit
+[strata] reading the prompt: 2 of max 512 tokens, 8.0 tok/s, 1 s
+[strata] done: 23 tokens in 1 s (52.8 tok/s) (stop, cancel=False), expert cache 43.4% hit
+[strata] reading the prompt: 2 of max 512 tokens, 8.0 tok/s, 1 s
+[strata] done: 30 tokens in 2 s (51.9 tok/s) (stop, cancel=False), expert cache 49.0% hit
+[strata] reading the prompt: 2 of max 512 tokens, 8.0 tok/s, 1 s
+[strata] done: 31 tokens in 2 s (52.4 tok/s) (stop, cancel=False), expert cache 50.1% hit
+[strata] reading the prompt: 2 of max 512 tokens, 8.0 tok/s, 1 s
+[strata] done: 32 tokens in 2 s (49.3 tok/s) (stop, cancel=False), expert cache 49.3% hit
+[strata] reading the prompt: 2 of max 512 tokens, 8.0 tok/s, 1 s
+[strata] done: 33 tokens in 2 s (48.6 tok/s) (stop, cancel=False), expert cache 52.3% hit
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

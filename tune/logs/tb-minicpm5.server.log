@@ -1,0 +1,94 @@
+ministrata: minicpm5 on http://127.0.0.1:8080  (OpenAI API at /v1, Ctrl-C stops)
+  MiniCPM5 15B-A2.5B IQ3_M imatrix (thinking, 64k)
+  engine   terminal/build-tune/strata-poly
+  context  65536   kv q8_0   vram-reserve 512 MiB
+  env      STRATA_POLY_BLAS_H16=16 STRATA_HIP_SPLIT_ATTEND=2 STRATA_HIP_FA_PREFILL=1 STRATA_HIP_FA_DECODE=2 STRATA_ROCBLAS_TUNING=hip
+[strata] WARNING: This session has a real-time CPU limit (RLIMIT_RTTIME hard limit 200000; the desktop's audio system sets it to 0 when rtkit is not installed). Linux can then end a program with signal 9 for no visible reason. Install rtkit, or start PolyStrata outside the desktop session's limits, for example: systemd-run --user --collect -p LimitRTTIME=infinity -- strata serve ...
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] note: 510 MiB of VRAM free with the model loaded. If this AMD card also drives your desktop and the desktop or apps crash after the start (the driver moves the expert cache to RAM and the OOM killer ends the session), keep more VRAM free: ./setup.sh --vram-reserve-mib 3072 (remembered; the expert cache gets 2.5 GB less, a few % of speed)
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 65536 tokens)
+       open http://127.0.0.1:8080/ in a browser to chat; close this window to stop the model
+[strata] thinking limited to 12288 of max_tokens 16384 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 366 of 1,712 tokens, 1 s so far
+[strata] reading the prompt: 916 of 1,712 tokens, 3 s so far
+[strata] reading the prompt: 1,527 of 1,712 tokens, 4 s so far
+[strata] thinking: 13 of budget 12288 (max 16384) tokens, 25.2 tok/s, 5 s
+[strata] thinking: 56 of budget 12288 (max 16384) tokens, 36.9 tok/s, 6 s
+[strata] writing a tool call: Bash: 100 of max 16384 tokens, 39.6 tok/s, 7 s
+[strata] done: 108 tokens in 7 s (39.4 tok/s) (stop, cancel=False), expert cache 57.4% hit
+[strata] thinking limited to 12288 of max_tokens 16384 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 1,917 of 1,917 tokens, 1 s so far
+[strata] writing a tool call: Write: 41 of max 16384 tokens, 40.7 tok/s, 2 s
+[strata] writing a tool call: Write: 83 of max 16384 tokens, 41.2 tok/s, 3 s
+[strata] writing a tool call: Write: 122 of max 16384 tokens, 40.3 tok/s, 4 s
+[strata] writing a tool call: Write: 163 of max 16384 tokens, 40.4 tok/s, 5 s
+[strata] writing a tool call: Write: 208 of max 16384 tokens, 41.1 tok/s, 6 s
+[strata] writing a tool call: Write: 254 of max 16384 tokens, 41.8 tok/s, 7 s
+[strata] writing a tool call: Write: 303 of max 16384 tokens, 42.8 tok/s, 8 s
+[strata] writing a tool call: Write: 352 of max 16384 tokens, 43.5 tok/s, 9 s
+[strata] writing a tool call: Write: 402 of max 16384 tokens, 44.2 tok/s, 10 s
+[strata] writing a tool call: Write: 449 of max 16384 tokens, 44.4 tok/s, 11 s
+[strata] writing a tool call: Write: 500 of max 16384 tokens, 45.0 tok/s, 12 s
+[strata] writing a tool call: Write: 547 of max 16384 tokens, 45.1 tok/s, 13 s
+[strata] writing a tool call: Write: 589 of max 16384 tokens, 44.8 tok/s, 14 s
+[strata] writing a tool call: Write: 637 of max 16384 tokens, 45.0 tok/s, 15 s
+[strata] writing a tool call: Write: 688 of max 16384 tokens, 45.3 tok/s, 16 s
+[strata] writing a tool call: Write: 731 of max 16384 tokens, 45.1 tok/s, 17 s
+[strata] writing a tool call: Write: 780 of max 16384 tokens, 45.3 tok/s, 18 s
+[strata] writing a tool call: Write: 829 of max 16384 tokens, 45.5 tok/s, 19 s
+[strata] writing a tool call: Write: 875 of max 16384 tokens, 45.5 tok/s, 20 s
+[strata] done: 886 tokens in 21 s (45.4 tok/s) (stop, cancel=False), expert cache 65.8% hit
+[strata] thinking limited to 12288 of max_tokens 16384 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 4 of budget 12288 (max 16384) tokens, 16.0 tok/s, 1 s
+[strata] done: 25 tokens in 2 s (37.2 tok/s) (stop, cancel=False), expert cache 40.0% hit
+[strata] thinking limited to 12288 of max_tokens 16384 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 2,996 of 2,996 tokens, 1 s so far
+[strata] thinking: 36 of budget 12288 (max 16384) tokens, 35.7 tok/s, 2 s
+[strata] thinking: 78 of budget 12288 (max 16384) tokens, 38.8 tok/s, 3 s
+[strata] thinking: 120 of budget 12288 (max 16384) tokens, 39.8 tok/s, 4 s
+[strata] thinking: 160 of budget 12288 (max 16384) tokens, 39.6 tok/s, 5 s
+[strata] done: 200 tokens in 6 s (40.3 tok/s) (stop, cancel=False), expert cache 53.2% hit
+[strata] thinking limited to 12288 of max_tokens 16384 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 3,384 of 3,574 tokens, 1 s so far
+[strata] thinking: 32 of budget 12288 (max 16384) tokens, 40.3 tok/s, 2 s
+[strata] thinking: 79 of budget 12288 (max 16384) tokens, 43.8 tok/s, 3 s
+[strata] thinking: 128 of budget 12288 (max 16384) tokens, 45.5 tok/s, 4 s
+[strata] thinking: 173 of budget 12288 (max 16384) tokens, 45.1 tok/s, 5 s
+[strata] thinking: 223 of budget 12288 (max 16384) tokens, 46.0 tok/s, 7 s
+[strata] thinking: 273 of budget 12288 (max 16384) tokens, 46.6 tok/s, 8 s
+[strata] thinking: 321 of budget 12288 (max 16384) tokens, 46.7 tok/s, 9 s
+[strata] writing a tool call: Edit: 366 of max 16384 tokens, 46.3 tok/s, 10 s
+[strata] writing a tool call: Edit: 417 of max 16384 tokens, 46.7 tok/s, 11 s
+[strata] writing a tool call: Edit: 472 of max 16384 tokens, 47.5 tok/s, 12 s
+[strata] writing a tool call: Edit: 528 of max 16384 tokens, 48.2 tok/s, 13 s
+[strata] writing a tool call: Edit: 582 of max 16384 tokens, 48.6 tok/s, 14 s
+[strata] writing a tool call: Edit: 638 of max 16384 tokens, 49.2 tok/s, 15 s
+[strata] done: 691 tokens in 16 s (49.5 tok/s) (stop, cancel=False), expert cache 63.2% hit
+[strata] thinking limited to 12288 of max_tokens 16384 so the answer has room ("answer_room": false in the config turns this off)
+[strata] thinking: 5 of budget 12288 (max 16384) tokens, 20.0 tok/s, 1 s
+[strata] thinking: 45 of budget 12288 (max 16384) tokens, 38.8 tok/s, 2 s
+[strata] thinking: 93 of budget 12288 (max 16384) tokens, 42.8 tok/s, 3 s
+[strata] thinking: 138 of budget 12288 (max 16384) tokens, 43.4 tok/s, 4 s
+[strata] done: 171 tokens in 5 s (44.0 tok/s) (stop, cancel=False), expert cache 60.6% hit
+[strata] thinking limited to 12288 of max_tokens 16384 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 4,416 of 4,513 tokens, 1 s so far
+[strata] thinking: 26 of budget 12288 (max 16384) tokens, 33.5 tok/s, 2 s
+[strata] done: 55 tokens in 3 s (39.2 tok/s) (stop, cancel=False), expert cache 41.1% hit
+[strata] thinking limited to 12288 of max_tokens 16384 so the answer has room ("answer_room": false in the config turns this off)
+[strata] reading the prompt: 4,951 of 5,640 tokens, 1 s so far
+[strata] reading the prompt: 5,333 of 5,640 tokens, 2 s so far
+[strata] reading the prompt: 5,640 of 5,640 tokens, 3 s so far
+[strata] thinking: 37 of budget 12288 (max 16384) tokens, 36.4 tok/s, 4 s
+[strata] thinking: 75 of budget 12288 (max 16384) tokens, 36.5 tok/s, 6 s
+[strata] answering: 116 of max 16384 tokens, 37.8 tok/s, 7 s
+[strata] answering: 153 of max 16384 tokens, 37.6 tok/s, 8 s
+[strata] answering: 193 of max 16384 tokens, 38.0 tok/s, 9 s
+[strata] answering: 235 of max 16384 tokens, 38.7 tok/s, 10 s
+[strata] answering: 277 of max 16384 tokens, 39.0 tok/s, 11 s
+[strata] answering: 318 of max 16384 tokens, 39.1 tok/s, 12 s
+[strata] done: 356 tokens in 13 s (39.5 tok/s) (stop, cancel=False), expert cache 60.4% hit
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

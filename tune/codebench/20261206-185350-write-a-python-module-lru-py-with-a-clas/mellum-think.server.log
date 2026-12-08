@@ -1,0 +1,44 @@
+[strata] WARNING: This session has a real-time CPU limit (RLIMIT_RTTIME hard limit 200000; the desktop's audio system sets it to 0 when rtkit is not installed). Linux can then end a program with signal 9 for no visible reason. Install rtkit, or start PolyStrata outside the desktop session's limits, for example: systemd-run --user --collect -p LimitRTTIME=infinity -- strata serve ...
+loading the model (the first start takes a minute or two) ...
+[strata] starting the engine: reading the model's weights ...
+[strata] engine priority: nice +5 (this PC has built-in Radeon graphics that usually draw the desktop; STRATA_ENGINE_NICE=0 turns it off)
+[strata] note: 766 MiB of VRAM free with the model loaded. If this AMD card also drives your desktop and the desktop or apps crash after the start (the driver moves the expert cache to RAM and the OOM killer ends the session), keep more VRAM free: ./setup.sh --vram-reserve-mib 3072 (remembered; the expert cache gets 2.2 GB less, a few % of speed)
+[strata] thinking budget: 16000 tokens (reasoning_budget_tokens; a request can set its own)
+ready: http://127.0.0.1:8080/v1  (OpenAI: /v1/chat/completions, Anthropic: /v1/messages, context 65536 tokens)
+       open http://127.0.0.1:8080/ in a browser to chat; close this window to stop the model
+[strata] thinking capped at 4608 of max_tokens 6144 to leave room for the answer (budget 16000)
+[strata] reading the prompt: 53 of 108 tokens, 1 s so far
+[strata] thinking: 40 of budget 4608 (max 6144) tokens, 48.2 tok/s, 2 s
+[strata] thinking: 74 of budget 4608 (max 6144) tokens, 40.2 tok/s, 3 s
+[strata] thinking: 140 of budget 4608 (max 6144) tokens, 49.0 tok/s, 4 s
+[strata] thinking: 209 of budget 4608 (max 6144) tokens, 54.1 tok/s, 5 s
+[strata] thinking: 279 of budget 4608 (max 6144) tokens, 57.1 tok/s, 6 s
+[strata] thinking: 334 of budget 4608 (max 6144) tokens, 56.6 tok/s, 7 s
+[strata] thinking: 400 of budget 4608 (max 6144) tokens, 57.6 tok/s, 8 s
+[strata] thinking: 462 of budget 4608 (max 6144) tokens, 58.2 tok/s, 9 s
+[strata] thinking: 528 of budget 4608 (max 6144) tokens, 58.9 tok/s, 10 s
+[strata] thinking: 586 of budget 4608 (max 6144) tokens, 58.8 tok/s, 11 s
+[strata] thinking: 655 of budget 4608 (max 6144) tokens, 59.5 tok/s, 12 s
+[strata] thinking: 711 of budget 4608 (max 6144) tokens, 59.1 tok/s, 13 s
+[strata] thinking: 775 of budget 4608 (max 6144) tokens, 59.4 tok/s, 14 s
+[strata] thinking: 839 of budget 4608 (max 6144) tokens, 59.6 tok/s, 15 s
+[strata] thinking: 911 of budget 4608 (max 6144) tokens, 60.3 tok/s, 16 s
+[strata] thinking: 976 of budget 4608 (max 6144) tokens, 60.6 tok/s, 18 s
+[strata] thinking: 1044 of budget 4608 (max 6144) tokens, 61.0 tok/s, 19 s
+[strata] thinking: 1120 of budget 4608 (max 6144) tokens, 61.8 tok/s, 20 s
+[strata] thinking: 1202 of budget 4608 (max 6144) tokens, 62.6 tok/s, 21 s
+[strata] thinking: 1291 of budget 4608 (max 6144) tokens, 63.8 tok/s, 22 s
+[strata] thinking: 1362 of budget 4608 (max 6144) tokens, 64.1 tok/s, 23 s
+[strata] thinking: 1429 of budget 4608 (max 6144) tokens, 64.2 tok/s, 24 s
+[strata] thinking: 1499 of budget 4608 (max 6144) tokens, 64.4 tok/s, 25 s
+[strata] answering: 1572 of max 6144 tokens, 64.6 tok/s, 26 s
+[strata] answering: 1658 of max 6144 tokens, 65.4 tok/s, 27 s
+[strata] answering: 1746 of max 6144 tokens, 66.1 tok/s, 28 s
+[strata] answering: 1836 of max 6144 tokens, 66.8 tok/s, 29 s
+[strata] answering: 1925 of max 6144 tokens, 67.6 tok/s, 30 s
+[strata] answering: 2017 of max 6144 tokens, 68.3 tok/s, 31 s
+[strata] answering: 2100 of max 6144 tokens, 68.8 tok/s, 32 s
+[strata] done: 2180 tokens in 33 s (69.4 tok/s) (stop, cancel=False), expert cache 77.6% hit
+
+[strata] stopping (Ctrl+C again to end the engine at once) ...
+[strata] stopped

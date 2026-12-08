@@ -1,0 +1,4 @@
+[long32k-base] rc=124  |  |  strata generate: prefill: device buffers for a chunk of 1024 tokens do not fit (293 of 4080 MiB free at the fa
+[long32k-staged] rc=1  |  |  strata generate: prefill: device buffers for a chunk of 512 tokens do not fit (234 of 4080 MiB free at the fai
+[long64k-base] rc=1  |  |  strata generate: prefill: device buffers for a chunk of 1024 tokens do not fit (293 of 4080 MiB free at the fa
+[long64k-staged] rc=1  |  |  strata generate: prefill: device buffers for a chunk of 512 tokens do not fit (235 of 4080 MiB free at the fai
