@@ -6,15 +6,16 @@ Mixture-of-experts models whose weights don't fit in VRAM stream their experts f
 
 One command starts an OpenAI-compatible server (`/v1/chat/completions`, tool calls, streaming) for one of these:
 
-| name | model | context | measured on RX 6500M + Ryzen 5 7535HS |
-|---|---|---|---|
-| `qwen4` | Qwen4 35B-A3B, GSQ-RCO IQ2_S, thinking, MTP drafter | 32k | prefill ~240 / decode ~32-40 tok/s |
-| `qwen4-nothink` | same, thinking off | 32k | same |
-| `qwen4-64k` | same, no drafter | 64k | 237 / 24 tok/s at 62k |
-| `mellum-instruct` | JetBrains Mellum 2.1 12B-A2.5B Instruct-MTP, IQ3_M (code imatrix) | 64k | 591 / 56 at 32k, 477 / 48 at 61k |
-| `mellum-think` | Mellum 2.1 Thinking-MTP, Q3_K_M | 64k | 587 / 55 at 32k, 472 / 51 at 61k |
-| `minicpm5` | MiniCPM5 15B-A2.5B, IQ3_M, thinking | 64k | 515 / 39 at 5k, 333 / 32 at 28k |
-| `minicpm5-nothink` | same, thinking off | 64k | same |
+
+| Profile | Model | Quantization | Context | Prefill (tok/s) | Decode (tok/s) |
+|:--|:--|:--:|--:|--:|--:|
+| `qwen4` | Qwen4 35B-A3B · Thinking · MTP | IQ2_S | 32k | ~240 | 32–40 |
+| `qwen4-nothink` | Qwen4 35B-A3B · No Thinking · MTP | IQ2_S | 32k | ~240 | 32–40 |
+| `qwen4-64k` | Qwen4 35B-A3B · No Drafter | IQ2_S | 64k | 237 | 24* |
+| `mellum-instruct` | Mellum 2.1 12B-A2.5B · Instruct-MTP | IQ3_M | 64k | 591 / 477 | 56 / 48 |
+| `mellum-think` | Mellum 2.1 12B-A2.5B · Thinking-MTP | Q3_K_M | 64k | 587 / 472 | 55 / 51 |
+| `minicpm5` | MiniCPM5 15B-A2.5B · Thinking | IQ3_M | 64k | 515 / 333 | 39 / 32 |
+| `minicpm5-nothink` | MiniCPM5 15B-A2.5B · No Thinking | IQ3_M | 64k | 515 / 333 | 39 / 32 |
 
 Quality checks (40 HumanEval / 60 GSM8K / 16 tool-call prompts) are in `tune/results/`; every default
 here passed them before it became a default.
