@@ -36,11 +36,11 @@
   --st-ink-muted:#6f6f6f;        /* Gainsty #7a7a7a darkened slightly for 4.5:1 on white */
   --st-icon:#2F384C;             /* Anron default */
 
-  --st-accent:#10b981;
-  --st-accent-hover:#0c8a60;
+  --st-accent:#5e97f6;
+  --st-accent-hover:#4285f4;
   --st-accent-ink:#ffffff;
-  --st-accent-tint:#ecfdf5;
-  --st-accent-text:#0c8a60;      /* accent used as text on light */
+  --st-accent-tint:#eef4fe;
+  --st-accent-text:#2b6cb0;      /* accent used as text on light */
   --st-focus:#405de6;
 
   --st-info:#0f97ff;     --st-info-tint:#e8f4ff;    --st-info-text:#0668c2;
@@ -67,11 +67,11 @@
   --st-ink-muted:#8e979f;
   --st-icon:#c7cdd3;
 
-  --st-accent:#34d399;
-  --st-accent-hover:#4ade80;
-  --st-accent-ink:#052e20;
-  --st-accent-tint:rgba(52,211,153,.12);
-  --st-accent-text:#4ade80;
+  --st-accent:#8ab4f8;
+  --st-accent-hover:#aecbfa;
+  --st-accent-ink:#0b1e3d;
+  --st-accent-tint:rgba(138,180,248,.14);
+  --st-accent-text:#8ab4f8;
   --st-focus:#7b93ff;
 
   --st-info:#3aa9ff;     --st-info-tint:rgba(58,169,255,.12);  --st-info-text:#7cc4ff;
