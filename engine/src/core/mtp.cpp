@@ -972,7 +972,7 @@ void mtp_list_nodes(cudaGraph_t graph, const char* what) {
 #if defined(STRATA_GPU_METAL)
     (void) what;    // Metal has no graph nodes to list
 #else
-#if defined(STRATA_USE_HIP)
+#if defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)
     using NodeT = hipGraphNode_t;
     using NodeTypeT = hipGraphNodeType;
 #define MTP_GET_NODES hipGraphGetNodes
@@ -992,7 +992,7 @@ void mtp_list_nodes(cudaGraph_t graph, const char* what) {
         NodeTypeT ty;
         MTP_NODE_TYPE(nd, &ty);
         std::string name = "type" + std::to_string((int) ty);
-#if defined(STRATA_USE_HIP) && !defined(_WIN32)
+#if (defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)) && !defined(_WIN32)
         if (ty == hipGraphNodeTypeKernel) {
             hipKernelNodeParams kp{};
             if (hipGraphKernelNodeGetParams(nd, &kp) == hipSuccess && kp.func != nullptr) {
@@ -1000,7 +1000,7 @@ void mtp_list_nodes(cudaGraph_t graph, const char* what) {
                 if (fn != nullptr) name = fn;
             }
         }
-#elif defined(STRATA_USE_HIP)
+#elif defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)
         if (ty == hipGraphNodeTypeKernel) name = "kernel";
 #else
         if (ty == cudaGraphNodeTypeKernel) name = "kernel";

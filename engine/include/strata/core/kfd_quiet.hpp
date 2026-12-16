@@ -195,9 +195,9 @@ inline Node parse_node_properties(const std::string& text) {
     return n;
 }
 
-/// gfx1103 = 110003, gfx1150 = 110500, gfx1151 = 110501 (major * 10000 + minor * 100 + stepping).  All three exist only as
-/// integrated GPUs.
-inline bool gfx_in_class(int64_t gfx) { return gfx == 110003 || gfx == 110500 || gfx == 110501; }
+/// gfx1103 = 110003, gfx1150 = 110500, gfx1151 = 110501, gfx90c = 90012 (major * 10000 + minor * 100 + stepping).
+/// All four exist only as integrated GPUs.
+inline bool gfx_in_class(int64_t gfx) { return gfx == 110003 || gfx == 110500 || gfx == 110501 || gfx == 90012; }
 
 /// The class: at least one GPU node, and every GPU node one of the three.  A machine with any other GPU beside them (a discrete
 /// card) is not the class, so its path stays the old one.
@@ -211,10 +211,9 @@ inline bool nodes_in_class(const std::vector<Node>& nodes) {
     return gpus > 0;
 }
 
-/// NOREG's class: the Radeon 780M class only, gfx1103 = 110003 (the 780M and the 760M / 740M of the same chip family).  Every GPU
-/// node must be one.  gfx1150 (Strix Point) and gfx1151 (Strix Halo) keep the registered arena as before, and so does a machine with
-/// any other GPU beside it.  LOAD, EXIT and XFER keep the whole class of nodes_in_class.
-inline bool gfx_in_noreg_class(int64_t gfx) { return gfx == 110003; }
+/// NOREG's class: integrated GPUs whose small carve-out / KFD userptr handling needs the unregistered UMA arena by default:
+/// Radeon 780M class (gfx1103 = 110003) and Renoir/Barcelo/Cezanne Vega iGPU (gfx90c = 90012).
+inline bool gfx_in_noreg_class(int64_t gfx) { return gfx == 110003 || gfx == 90012; }
 inline bool nodes_in_noreg_class(const std::vector<Node>& nodes) {
     int gpus = 0;
     for (const Node& n : nodes) {
