@@ -40,7 +40,7 @@ DEVLIB="$ROCM/lib/llvm/amdgcn/bitcode"; [ -d "$DEVLIB" ] || DEVLIB="$ROCM/amdgcn
 # Wave64 GCN5/Vega (gfx90c, gfx906, gfx900, gfx902) uses the STRATA_HIP_GFX906 wave64 compat backend;
 # RDNA (gfx10xx/gfx11xx/gfx12xx) uses STRATA_ENABLE_HIP (wave32).
 WAVE64=0
-case "${ARCH%%:*}" in gfx900|gfx902|gfx906|gfx90c) WAVE64=1 ;; esac
+case "${ARCH%%[;:]*}" in gfx900|gfx902|gfx906|gfx90c) WAVE64=1 ;; esac
 
 # ---- cmake + ninja (system, else the venv's pip copies from requirements-build.txt)
 VENV_BIN="$ROOT/terminal/.venv/bin"

@@ -45,6 +45,7 @@
   "reasoning_loop_recovery": "recover",
   "reasoning_close_retry": true,
   "env": {
+    "HSA_OVERRIDE_GFX_VERSION": "9.0.0",
     "STRATA_ROCBLAS_TUNING": "/home/ron/Projects/ministrata1034/terminal/tools/hip",
     "STRATA_HIP_PROMPT_F16": "1",
     "STRATA_ARENA_PIN_GIB": "none",
