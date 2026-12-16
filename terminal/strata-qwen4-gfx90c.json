@@ -21,6 +21,8 @@
     "3",
     "--prefill",
     "2048",
+    "--conversation-cache-mib",
+    "512",
     "--expert-profile",
     "/home/ron/Projects/ministrata1034/models/packs/qwen4-iq2xxs/expert-profile.bin",
     "--mtp",
