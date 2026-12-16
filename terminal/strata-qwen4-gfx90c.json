@@ -20,7 +20,7 @@
     "--spec",
     "2",
     "--prefill",
-    "512",
+    "2048",
     "--expert-profile",
     "/home/ron/Projects/ministrata1034/models/packs/qwen4-iq2xxs/expert-profile.bin",
     "--mtp",
@@ -50,6 +50,11 @@
     "STRATA_ARENA_PIN_GIB": "none",
     "STRATA_UMA_HEADROOM_GIB": "2",
     "STRATA_PF_FEWROWS": "1",
+    "STRATA_PF_FUSED": "1",
+    "STRATA_GDN_HEAD": "1",
+    "STRATA_GDN_PP": "2",
+    "STRATA_GDN_CONVL2": "1",
+    "STRATA_GDN_NOY": "1",
     "STRATA_MTP_KEEP": "1"
   }
 }
