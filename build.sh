@@ -57,7 +57,7 @@ configure_and_build() {  # <build dir> <target> <extra cmake args...>
   local B="$1" T="$2"; shift 2
   local BACKEND_FLAGS=(-DSTRATA_ENABLE_HIP=ON -DSTRATA_ENABLE_CUDA=OFF)
   if [ "$WAVE64" = 1 ]; then
-    BACKEND_FLAGS=(-DSTRATA_HIP_GFX906=ON -DSTRATA_ENABLE_HIP=OFF)
+    BACKEND_FLAGS=(-DSTRATA_HIP_GFX906=ON -DSTRATA_ENABLE_HIP=OFF -DSTRATA_ENABLE_CUDA=OFF)
   fi
   "$CMAKE" -S "$ROOT/engine" -B "$B" -G Ninja \
     -DCMAKE_MAKE_PROGRAM="$NINJA" -DCMAKE_BUILD_TYPE=Release \
@@ -73,14 +73,9 @@ configure_and_build() {  # <build dir> <target> <extra cmake args...>
 }
 
 case "$WHAT" in all|poly)
-  if [ "$WAVE64" = 1 ]; then
-    [ "$WHAT" = "poly" ] && { echo "build.sh: strata-poly requires wave32 RDNA; use './build.sh q4lite' for $ARCH" >&2; exit 2; }
-    echo "== skipping strata-poly ($ARCH is wave64; building q4lite strata only)"
-  else
-    echo "== strata-poly (Mellum 2.1, MiniCPM5)"
-    configure_and_build "$ROOT/terminal/build-tune" strata-poly -DSTRATA_BUILD_POLY=ON -DSTRATA_GEOMETRY=flash_next
-    ls -la "$ROOT/terminal/build-tune/strata-poly"
-  fi ;; esac
+  echo "== strata-poly (Mellum 2.1, MiniCPM5, multi-MoE)"
+  configure_and_build "$ROOT/terminal/build-tune" strata-poly -DSTRATA_BUILD_POLY=ON -DSTRATA_GEOMETRY=flash_next
+  ls -la "$ROOT/terminal/build-tune/strata-poly" ;; esac
 case "$WHAT" in all|q4lite|qwen4)
   echo "== strata q4_lite (Qwen4 35B-A3B)"
   configure_and_build "$ROOT/terminal/build-q4lite" strata -DSTRATA_BUILD_POLY=OFF -DSTRATA_GEOMETRY=q4_lite
