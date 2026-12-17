@@ -152,7 +152,8 @@ bool igpu_uma_arena_default(const char* gcn_arch, bool integrated, bool windows,
 bool igpu_arena_no_thp_default(const char* gcn_arch, bool integrated, bool windows) {
     if (!integrated || windows) return false;
     return strata::kernels::gfx_arch_is(gcn_arch, "gfx1103") || strata::kernels::gfx_arch_is(gcn_arch, "gfx1150") ||
-           strata::kernels::gfx_arch_is(gcn_arch, "gfx1151");
+           strata::kernels::gfx_arch_is(gcn_arch, "gfx1151") || strata::kernels::gfx_arch_is(gcn_arch, "gfx90c") ||
+           strata::kernels::gfx_arch_is(gcn_arch, "gfx900");
 }
 
 bool igpu_kfd_settle_default(const char* gcn_arch, bool integrated, bool windows) {

@@ -6538,7 +6538,8 @@ bool gfx1151_exp8(int dev) {
         if (cudaGetDeviceProperties(&p, dev) == cudaSuccess) {
             if (strata::kernels::gfx_arch_is_gfx1151(p.gcnArchName)) {
                 yes = !(v != nullptr && v[0] == '0') && !(v11 != nullptr && v11[0] == '0');
-            } else if (strata::kernels::gfx_arch_is_discrete_rdna3(p.gcnArchName)) {
+            } else if (strata::kernels::gfx_arch_is_discrete_rdna3(p.gcnArchName) ||
+                       strata::kernels::gfx_arch_is(p.gcnArchName, "gfx1034")) {
                 yes = !(v != nullptr && v[0] == '0') && !(v11 != nullptr && v11[0] == '0') && !(off11 != nullptr && off11[0] == '0');
             }
         }

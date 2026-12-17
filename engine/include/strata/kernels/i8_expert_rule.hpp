@@ -23,7 +23,8 @@ inline constexpr int64_t kI8MinGroupEntries = 256;
 
 /// The RDNA2 parts that take the int8 kernels by default.  `gcn` is hipDeviceProp_t::gcnArchName (a CUDA card has none: nullptr or "").
 inline bool gfx_arch_is_gfx103x_i8(const char* gcn) {
-    return gfx_arch_is(gcn, "gfx1030") || gfx_arch_is(gcn, "gfx1031") || gfx_arch_is(gcn, "gfx1032");
+    return gfx_arch_is(gcn, "gfx1030") || gfx_arch_is(gcn, "gfx1031") || gfx_arch_is(gcn, "gfx1032") ||
+           gfx_arch_is(gcn, "gfx1034");
 }
 
 /// STRATA_EXPERT_I8 read as a state: 1 = on (any non-empty text that does not start with '0'), 0 = off (starts with '0'), -1 = not set (null or empty).
