@@ -8207,7 +8207,7 @@ int main(int argc, char** argv) {
     const int64_t n_vocab = wo->ne1;
     strata::core::NativeHead native_head;
     const char* alias_map_env = std::getenv("STRATA_HEAD_ALIAS_MAP");
-    const bool alias_map = o.prefill_head_alias && alias_map_env && std::strcmp(alias_map_env, "1") == 0;
+    const bool alias_map = o.prefill_head_alias && (!alias_map_env || std::strcmp(alias_map_env, "0") != 0);
     if (!o.native_head_gguf.empty() && !multi_gpu) {   // a layer split's head is on its last stage
         const auto head_t0 = std::chrono::steady_clock::now();
         if (!native_head.load(o.native_head_shards, g.n_embd, n_vocab, err, alias_map)) {

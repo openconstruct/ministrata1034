@@ -4832,11 +4832,19 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
         }();
         static const int copy_event_every = [] {
             const char* v = std::getenv("STRATA_PREFILL_COPY_EVENT_EVERY");
+#if defined(_WIN32) && (defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906))
+            return strata::prefill::copy_event_every_from(v && v[0] ? std::atoi(v) : 8);
+#else
             return strata::prefill::copy_event_every_from(v ? std::atoi(v) : 1);
+#endif
         }();
         static const bool copy_wait_dedupe = [] {
             const char* v = std::getenv("STRATA_PREFILL_COPY_WAIT_DEDUPE");
+#if defined(_WIN32) && (defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906))
+            return v && v[0] ? std::atoi(v) != 0 : true;
+#else
             return v != nullptr && std::atoi(v) != 0;
+#endif
         }();
         // STRATA_PREFILL_ROUTED_STREAM=1 (opt-in, routed_stream.hpp): the issuer keeps at most a few copies queued
         // ahead of the link (STRATA_PREFILL_ROUTED_STREAM_DEPTH, default 16), each layer's routing is published once
