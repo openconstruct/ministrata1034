@@ -21,6 +21,8 @@
     "3",
     "--prefill",
     "2048",
+    "--vram-reserve-mib",
+    "1024",
     "--conversation-cache-mib",
     "512",
     "--expert-profile",

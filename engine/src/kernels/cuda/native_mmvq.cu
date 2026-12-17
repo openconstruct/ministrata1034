@@ -3872,7 +3872,8 @@ __device__ __forceinline__ __amdgpu_buffer_rsrc_t q6r_rsrc(const void* p, unsign
 }
 
 __device__ __forceinline__ int q6r_dot(int a, int b) {
-#if defined(__gfx1011__) || defined(__gfx1012__)
+#if defined(__gfx1011__) || defined(__gfx1012__) || defined(__gfx1030__) || defined(__gfx1031__) || \
+    defined(__gfx1032__) || defined(__gfx1033__) || defined(__gfx1034__) || defined(__gfx1035__) || defined(__gfx1036__)
     int r;
     asm volatile("v_dot4_i32_i8 %0, %1, %2, 0" : "=v"(r) : "v"(a), "v"(b));
     return r;
@@ -4014,7 +4015,8 @@ bool q6k_rdna1_on() {
         cudaDeviceProp p;
         bool ok = false;
         if (cudaGetDeviceProperties(&p, dev) == cudaSuccess && p.warpSize == 32 && std::strncmp(p.gcnArchName, "gfx10", 5) == 0)
-            ok = env == 1 || gfx_arch_is(p.gcnArchName, "gfx1011") || gfx_arch_is(p.gcnArchName, "gfx1012");
+            ok = env == 1 || gfx_arch_is(p.gcnArchName, "gfx1011") || gfx_arch_is(p.gcnArchName, "gfx1012") ||
+                 gfx_arch_is(p.gcnArchName, "gfx1034");
         (void) cudaGetLastError();
         on[dev] = ok ? 1 : -1;
     }
