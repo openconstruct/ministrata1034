@@ -12,6 +12,7 @@
 #include "inkling2.hpp" // its kernels: inkling2.cu, and metal/src/poly/inkling.cpp on Metal
 #if !defined(STRATA_GPU_METAL)
 #include "arch_registry.hpp"
+#include "bailingmoe3.hpp"
 #include "mellum.hpp"   // CUDA and HIP: it shares Laguna's YaRN turn
 #include "laguna.hpp"   // CUDA and HIP: its YaRN turn and softplus gate have no Metal kernels yet
 #include "expert_card.hpp"
@@ -1871,6 +1872,7 @@ std::unique_ptr<Engine> Engine::open(const Options& o) {
         {"laguna",        kArchKvQ8_0, kArchFeatNone, &make_poly_engine<Laguna>},
         {"minicpm5_moe",  kArchKvQ8_0, kArchFeatNone, &make_poly_engine<Laguna>},     // Laguna's layer, no q/k norms, sigmoid gate
         {"mellum",        kArchKvQ8_0, kArchFeatNone, &make_poly_engine<Mellum>},
+        {"bailingmoe3",   kArchKvNone, kArchFeatNone, &make_poly_engine<BailingMoe3>},
 #endif
     };
     const PolyArchSpec* spec = find_poly_arch(kSpecs, sizeof(kSpecs) / sizeof(kSpecs[0]), name);
