@@ -111,6 +111,9 @@ def main() -> int:
             if cur is not None and cur < VRAM_RESERVE_FLOOR_MIB:
                 print(f"  {name}: --vram-reserve-mib {cur} -> {VRAM_RESERVE_FLOOR_MIB} (WDDM floor)")
                 args[i] = str(VRAM_RESERVE_FLOOR_MIB)
+        else:
+            args.extend(["--vram-reserve-mib", "768"])
+            print(f"  {name}: added --vram-reserve-mib 768 (WDDM floor)")
         if "--draft-vocab" in args and "--model" in args:
             gguf = pathlib.Path(args[args.index("--model") + 1])
             if gguf.exists() and not has_mtp(gguf):
