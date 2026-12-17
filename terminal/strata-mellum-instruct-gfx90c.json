@@ -34,7 +34,7 @@
   "lib_dirs": [
     "/home/ron/Projects/ministrata1034/terminal/.venv/lib/python3.14/site-packages/_rocm_sdk_devel/lib"
   ],
-  "port": 8085,
+  "port": 8080,
   "gpu": 0,
   "gpus_asked": true,
   "backend": "hip",
