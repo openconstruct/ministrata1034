@@ -1003,7 +1003,11 @@ int attn_merge_v2() {
         const char* v = std::getenv("STRATA_ATTN_MERGE_V2");
         return v != nullptr && *v != '\0' ? (std::atoi(v) != 0 ? 1 : 0) : -1;
     }();
+#if defined(__HIPCC__)
+    return env >= 0 ? env : 1;
+#else
     return env >= 0 ? env : (daily_attn() ? 1 : 0);
+#endif
 }
 
 // the merge of `n_q` queries' partials: v2 = 0 attn_merge_kernel, 1 attn_merge_v2_kernel (bitwise the same output)

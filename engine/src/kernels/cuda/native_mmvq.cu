@@ -469,7 +469,12 @@ __device__ __forceinline__ float q3_q8_dot_impl(int vl, int vh, const int* __res
         const int sc = (sc_low | sc_high) - 32;
         const int vil = (vl >> (2 * i)) & 0x03030303;
         const int vih = ((vh >> i) << 2) & 0x04040404;
+#if defined(__HIPCC__)
+        // vil in [0, 3], vih in {0, 4} -> vil - vih in [-4, 3]; never saturates/borrows across bytes.
+        const int vi = (int) (((uint32_t) vil | 0x80808080u) - (uint32_t) vih) ^ 0x80808080;
+#else
         const int vi = __vsubss4(vil, vih);
+#endif
         sumf += d8[i] * (STRATA_DP4A(vi, u[i], 0) * sc);
     }
     return d3 * sumf;
@@ -802,6 +807,11 @@ __global__ void native_q4_k_mmvq_kernel(const Q4KBlock* __restrict__ w,
 }
 
 // Exact pinned vec_dot_q6_K_q8_1: keep signed per-16-element scales,
+// P2: __vsubss4(x, 0x20202020) for bytes of x in [0, 63] (Q6_K's codes, so nothing saturates): x | 0x80 is x + 0x80 per
+// byte, minus 0x20 never borrows (0x60..0x9f), and the xor takes the 0x80 back: the same int8 bytes, 2 instructions
+// instead of 8-11 for the saturating subtract sm_80 and HIP lack.
+__device__ __forceinline__ int sub32_bytes(int x) { return (x + 0x60606060) ^ 0x80808080; }
+
 // signed-byte subtraction, DP4A order, and the float accumulation sequence.
 __device__ __forceinline__ float q6_q8_dot_impl(int vl, int vh, const int* __restrict__ u,
                                               const int8_t* __restrict__ scales,
@@ -812,7 +822,11 @@ __device__ __forceinline__ float q6_q8_dot_impl(int vl, int vh, const int* __res
         const int sc = scales[4 * i];
         const int vil = (vl >> (4 * i)) & 0x0f0f0f0f;
         const int vih = ((vh >> (4 * i)) << 4) & 0x30303030;
+#if defined(__HIPCC__)
+        const int vi = sub32_bytes(vil | vih);
+#else
         const int vi = __vsubss4(vil | vih, 0x20202020);
+#endif
         sumf += d8[i] * (STRATA_DP4A(vi, u[i], 0) * sc);
     }
     return d * sumf;
@@ -857,10 +871,6 @@ __device__ __forceinline__ const void* madw(const void* base, int k, int stride)
 // conversion's, +0 included
 __device__ __forceinline__ float i2f_small(int p_plus_magic) { return __int_as_float(p_plus_magic) - 12582912.0f; }
 constexpr int kI2fMagic = 0x4B400000;
-// P2: __vsubss4(x, 0x20202020) for bytes of x in [0, 63] (Q6_K's codes, so nothing saturates): x | 0x80 is x + 0x80 per
-// byte, minus 0x20 never borrows (0x60..0x9f), and the xor takes the 0x80 back: the same int8 bytes, 2 instructions
-// instead of ptxas's 8 for the saturating subtract sm_80 lacks
-__device__ __forceinline__ int sub32_bytes(int x) { return (x + 0x60606060) ^ 0x80808080; }
 // q6_q8_dot_sc with P2's integer forms: the dp4a inputs are the same 32-bit values, (dp * sc) the same int, and
 // i2f_small its exact float (|dp * sc| <= 4 * 32 * 127 * 128 = 2.1M < 2^22), so every FFMA sees the bits q6_q8_dot_impl's does
 __device__ __forceinline__ float q6_q8_dot_fast(int vl, int vh, const int* __restrict__ u, int sc0, int sc1, float d,
@@ -1678,7 +1688,11 @@ template<> struct B6X<Q6KTraits> {
         for (int i = 0; i < 2; ++i) {
             const int vil = (w.vl >> (4 * i)) & 0x0f0f0f0f;
             const int vih = ((w.vh >> (4 * i)) << 4) & 0x30303030;
+#if defined(__HIPCC__)
+            const int vi = sub32_bytes(vil | vih);
+#else
             const int vi = __vsubss4(vil | vih, 0x20202020);
+#endif
             sumf += x.d8[i] * (STRATA_DP4A(vi, x.u[i], 0) * w.sc[i]);
         }
         return w.d * sumf;
@@ -2773,13 +2787,15 @@ __global__ void native_mmvq_wave_kernel(const typename F::Block* __restrict__ w,
 #pragma unroll
         for (int i = 0; i < R; ++i) {
             float v = tmp[j][i];
-            // Wave64 butterfly: ds_bpermute for cross-quad offsets (32..4), GCN5-native DPP quad_perm for 2 and 1 (bitwise equal)
-            v += __shfl_xor(v, 32, 64);
-            v += __shfl_xor(v, 16, 64);
-            v += __shfl_xor(v, 8, 64);
-            v += __shfl_xor(v, 4, 64);
-            v += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(v), 0x4E, 0xf, 0xf, false));
+            // Wave64 reduction: GCN5-native register DPP within each 16-lane row
+            // (quad_perm 0xB1 -> 0x4E -> row_half_mirror 0x141 -> row_mirror 0x140),
+            // then only 2 ds_bpermute LDS round-trips across rows (16, 32).
             v += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(v), 0xB1, 0xf, 0xf, false));
+            v += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(v), 0x4E, 0xf, 0xf, false));
+            v += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(v), 0x141, 0xf, 0xf, false));
+            v += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(v), 0x140, 0xf, 0xf, false));
+            v += __shfl_xor(v, 16, 64);
+            v += __shfl_xor(v, 32, 64);
             if (lane == 0 && row0 + i < n_out) y[std::size_t(j) * n_out + row0 + i] = v;
         }
 }
@@ -3960,7 +3976,7 @@ __global__ void q6k_rdna1_kernel(const char* __restrict__ wb, const char* __rest
             for (int i = 0; i < 2; ++i) {
                 const int vil = (vl[r] >> (4 * i)) & 0x0f0f0f0f;
                 const int vih = ((vhr >> (4 * i)) << 4) & 0x30303030;
-                vi[i] = __vsubss4(vil | vih, 0x20202020);
+                vi[i] = sub32_bytes(vil | vih);
             }
 #pragma unroll
             for (int j = 0; j < NCOLS; ++j) {   // q6_q8_dot_impl, then the row's running sum
