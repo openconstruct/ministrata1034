@@ -27,6 +27,37 @@
 #include <vector>
 
 namespace strata::kernels {
+#if defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)
+namespace {
+bool audit_enabled() {
+    static const bool enabled = [] {
+        const char* v = std::getenv("STRATA_AUDIT_LOGITS");
+        return v && v[0] == '1';
+    }();
+    return enabled;
+}
+__device__ unsigned long long head_counts[3];
+__global__ void audit_kernel(const float* x, size_t n, int rows, bool draft) {
+    const size_t i = (size_t) blockIdx.x * blockDim.x + threadIdx.x;
+    if (!i) atomicAdd(&head_counts[draft ? 1 : 0], (unsigned long long) rows);
+    if (i < n && (__float_as_uint(x[i]) & 0x7f800000u) == 0x7f800000u)
+        atomicAdd(&head_counts[2], 1ull);
+}
+}
+void audit_head(const float* logits, int rows, int vocab, bool draft, void* stream) {
+    if (!audit_enabled()) return;
+    const size_t n = (size_t) rows * vocab;
+    audit_kernel<<<(unsigned) ((n + 255) / 256), 256, 0, (cudaStream_t) stream>>>(logits, n, rows, draft);
+}
+bool audit_read(HeadAudit& counts) {
+    if (!audit_enabled()) return false;
+    unsigned long long v[3];
+    if (hipDeviceSynchronize() != hipSuccess ||
+        hipMemcpyFromSymbol(v, HIP_SYMBOL(head_counts), sizeof(v)) != hipSuccess) return false;
+    counts = {v[0], v[1], v[2]};
+    return true;
+}
+#endif
 namespace {
 
 constexpr int S = 128;          // GDN state size

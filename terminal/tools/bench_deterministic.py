@@ -4,7 +4,7 @@ Deterministic, routing-entropy-controlled benchmark for ministrata1034 (gfx90c &
 
 Eliminates the two main sources of MoE benchmark noise:
   1. First-request cold-start distortion (runs a throwaway warm-up request first so
-     HIP graph capture and --prefill-head-alias 2.1 s restore are excluded).
+     lazy graph capture is warmed; per-request swaps still count).
   2. Prompt routing entropy drift (uses frozen, SHA-256-pinned prompts across three
      explicit routing regimes instead of mutable workspace files):
        - R0 (minimal-entropy repeat): isolates dense GEMM / GDN / attention throughput
@@ -19,7 +19,7 @@ Usage:
 import argparse
 import hashlib
 import json
-import re
+import math
 import sys
 import time
 import urllib.request
@@ -99,14 +99,39 @@ def post_chat(url: str, model: str, content: str, max_tokens: int, timeout: int 
     return resp
 
 
+def validate(resp, audit=False):
+    tm = resp["timings"]
+    for key in ("prompt_n", "predicted_n", "prompt_per_second", "predicted_per_second"):
+        value = tm.get(key)
+        if not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+            raise ValueError(f"invalid {key}: {value!r}")
+    if resp["choices"][0]["finish_reason"] not in ("stop", "length"):
+        raise ValueError("abnormal finish")
+    if tm.get("bad_logits", 0) != 0:
+        raise ValueError("non-finite raw logits")
+    checked = (tm.get("target_rows", 0) > 0 and tm.get("draft_rows", 0) > 0
+               and tm.get("bad_logits") == 0)
+    if audit and (not checked or not tm.get("token_sha256")):
+        raise ValueError("need STRATA_AUDIT_LOGITS=1 on a single-slot HIP server with MTP and token hashes")
+    return True if checked else None
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Deterministic routing-entropy-controlled benchmark")
     ap.add_argument("--url", default="http://127.0.0.1:8080", help="Server base URL")
     ap.add_argument("--model", default="qwen4", help="Model name")
     ap.add_argument("--label", default="run", help="Run label")
     ap.add_argument("--json", dest="json_out", default="", help="Optional JSON output path")
-    ap.add_argument("--only", default="", help="Comma-separated subset of case names")
+    ap.add_argument("--only", help="Comma-separated subset of case names (default: all)")
+    ap.add_argument("--require-audit", action="store_true", help="Require raw target + MTP checks and generated ID hash")
+    ap.add_argument("--require-zero-reads", action="store_true", help="Require Linux STRATA_BENCH_IO=1 and zero measured storage reads")
     args = ap.parse_args()
+    suite = make_suite()
+    if args.only is not None:
+        wanted = {x.strip() for x in args.only.split(",") if x.strip()}
+        suite = [c for c in suite if c[0] in wanted]
+        if not suite or wanted != {c[0] for c in suite}:
+            ap.error("unknown or empty --only selection")
 
     # Check server health
     with urllib.request.urlopen(f"{args.url.rstrip('/')}/v1/models", timeout=5) as r:
@@ -116,12 +141,7 @@ def main() -> int:
 
     # 1. Warm-up discard (pays lazy graph capture, rocBLAS init, and --prefill-head-alias restore)
     print(f"[{args.label}] Warm-up discard...", flush=True)
-    _ = post_chat(args.url, args.model, WARMUP_PROMPT, max_tokens=8)
-
-    suite = make_suite()
-    if args.only:
-        wanted = {x.strip() for x in args.only.split(",") if x.strip()}
-        suite = [c for c in suite if c[0] in wanted]
+    validate(post_chat(args.url, args.model, WARMUP_PROMPT, max_tokens=8), args.require_audit)
 
     results = []
     print(f"\n| Case | SHA256[:8] | Prompt Tok | PP (tok/s) | Gen Tok | Dec (tok/s) | Wall (s) | Finite |", flush=True)
@@ -130,9 +150,10 @@ def main() -> int:
         h = hashlib.sha256(prompt.encode()).hexdigest()[:8]
         resp = post_chat(args.url, args.model, prompt, max_tokens=max_tok)
         tm = resp.get("timings", {})
-        msg = resp["choices"][0]["message"]
-        txt = (msg.get("content") or "") + (msg.get("reasoning_content") or "")
-        finite_ok = bool(txt.strip()) and not re.search(r"\b(nan|inf|-inf)\b", txt.lower())
+        finite_ok = validate(resp, args.require_audit)
+        if args.require_zero_reads and tm.get("storage_read_bytes") != 0:
+            raise SystemExit(f"{name}: storage reads nonzero or unmeasured: {tm.get('storage_read_bytes')}")
+        blobs, issue = tm.get("experts_streamed"), tm.get("experts_host_us")
         row = {
             "label": args.label,
             "case": name,
@@ -143,6 +164,10 @@ def main() -> int:
             "dec_tps": round(tm.get("predicted_per_second", 0.0), 2),
             "wall_s": round(resp["_wall_s"], 2),
             "finite_ok": finite_ok,
+            "finish": resp["choices"][0]["finish_reason"],
+            "host_us_per_blob": issue / blobs if blobs and issue is not None else None,
+            **{k: tm.get(k) for k in ("token_sha256", "cache_n", "draft_n", "draft_n_accepted", "file_blobs",
+                                      "experts_streamed", "experts_host_us", "target_rows", "draft_rows", "bad_logits", "storage_read_bytes")},
         }
         results.append(row)
         print(

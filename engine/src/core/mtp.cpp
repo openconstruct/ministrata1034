@@ -33,6 +33,7 @@
 #include "strata/kernels/sampler.hpp"
 #include "strata/kernels/shared_expert.hpp"
 #include "strata/kernels/verify_kernels.hpp"
+#include "strata/core/mtp_depth.hpp"
 #include "strata/kernels/ngram.hpp"
 #include "strata/kernels/gfx_arch.hpp"
 
@@ -1393,6 +1394,9 @@ bool MtpDrafter::record_rest(int step_row, cudaStream_t cs, std::string& err) {
         const int64_t nv = sub ? n_dvocab_ : n_vocab_;
         native_mmvq(sub ? dhead_type_ : head_->type(), sub ? dhead_ : head_->weights(), xq_, head_logits_, (int) N,
                     (int) nv, T, cs);
+#if defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)
+        strata::kernels::audit_head(head_logits_, T, (int) nv, true, cs);
+#endif
         g_mp.stamp(14, cs);
         if (coupled_rec_) {
             // coupled draft sampling: the target's chain and Philox draw for the row that will verify this draft
@@ -1561,21 +1565,20 @@ bool MtpDrafter::prepare_prefill(std::string& err) {
 }
 
 // STRATA_MTP_PREFILL_SYNC: the prompt pass's per-group loop (see MtpDrafter::prefill); HIP's default
-static bool prefill_per_group_sync() {
-    static const bool v = [] {
-        if (const char* e = std::getenv("STRATA_MTP_PREFILL_SYNC")) return std::atoi(e) != 0;
+static int prefill_depth() {
 #if defined(STRATA_USE_HIP)
-        return true;
+    constexpr bool hip_default = true;
 #else
-        return false;
+    constexpr bool hip_default = false;
 #endif
-    }();
-    return v;
+    static const int depth = mtp_depth(std::getenv("STRATA_MTP_PREFILL_SYNC"),
+                                       std::getenv("STRATA_MTP_PREFILL_DEPTH"), hip_default);
+    return depth;
 }
 
 bool MtpDrafter::reserve_prefill(int64_t n, std::string& err) {
     const OnDevice on_device(device_);
-    if (prefill_per_group_sync()) {
+    if (prefill_depth() == 1) {
         for (int T = 1; T <= max_t_; ++T)
             if (!capture_prefill(T, err)) return false;
         return true;
@@ -1621,7 +1624,8 @@ bool MtpDrafter::prefill(const float* R_rows, const int32_t* next_tokens, int64_
     // in hipGraphLaunch or the final sync until the watchdog ends the engine.  R9700, full IQ3_XXS, --kv-resident
     // 32768, mixed load (chats, 32K and 7K prompts, deep follow-ups): E-4 hung in the first round on 2 of 2 tries,
     // the old loop ran 30 of 30 rounds clean, prompt speed unchanged.
-    const bool per_group_sync = prefill_per_group_sync();
+    const int depth = prefill_depth();
+    const bool per_group_sync = depth == 1;
     const int64_t NHp = g_->n_head, per_row = 1 + 4 + NHp;
     if (!per_group_sync && n > 0) {
         if (pf_cap_ < n * per_row) {
@@ -1654,6 +1658,7 @@ bool MtpDrafter::prefill(const float* R_rows, const int32_t* next_tokens, int64_
         const int32_t* d_tk = pf_dev_;
         const int32_t* d_stp = d_tk + n;
         const int32_t* d_ps = d_stp + 4 * n;
+        int outstanding = 0;
         for (int64_t c = 0; c < n; c += max_t_) {
             const int T = (int) std::min<int64_t>(max_t_, n - c);
             if (cell0 + c + T <= first_needed) continue;
@@ -1667,8 +1672,18 @@ bool MtpDrafter::prefill(const float* R_rows, const int32_t* next_tokens, int64_
                 err = std::string("mtp prefill: ") + cudaGetErrorString(cudaGetLastError());
                 return false;
             }
+            // Count actual launches, not rows skipped by first_needed. Drain the
+            // final batch below even on async catch-up to bound across requests.
+            if (depth > 1 && ++outstanding == depth && c + T < n) {
+                const auto status = cudaStreamSynchronize(cs_);
+                if (status != cudaSuccess) {
+                    err = std::string("mtp prefill: bounded drain: ") + cudaGetErrorString(status);
+                    return false;
+                }
+                outstanding = 0;
+            }
         }
-        if (!sync) {   // the caller orders on stream(); the records are staged (a pageable copy returns once taken)
+        if (!sync && depth == 0) {   // the caller orders on stream(); the records are staged (a pageable copy returns once taken)
             (void) cudaStreamQuery(cs_);
             ms_prefill += ms_since(t0);
             return true;

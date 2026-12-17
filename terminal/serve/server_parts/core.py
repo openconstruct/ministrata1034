@@ -404,7 +404,9 @@ def request_timings(prompt_tokens: int, generated: int, last: dict) -> dict | No
         cache_n = max(cache_n, max(0, prompt_tokens - int(last["prompt_read"])))
     prompt_n, prompt_ms, decode_ms = max(0, prompt_tokens - cache_n), float(last["prompt_ms"]), last.get("decode_ms")
     decoded = last.get("generated")          # explicit zero and missing native work are not the API's output count
-    return {"cache_n": cache_n, "prompt_n": prompt_n, "prompt_ms": round(prompt_ms, 1),
+    return {**{k: last[k] for k in ("experts_streamed", "experts_host_us", "target_rows", "draft_rows", "bad_logits", "storage_read_bytes", "file_blobs")
+               if last.get(k) is not None and last[k] >= 0},
+            "cache_n": cache_n, "prompt_n": prompt_n, "prompt_ms": round(prompt_ms, 1),
             "prompt_per_token_ms": round(prompt_ms / prompt_n, 3) if prompt_n else None,
             "prompt_per_second": round(prompt_n / (prompt_ms / 1000), 1) if prompt_n and prompt_ms > 0 else None,
             "predicted_n": generated, "predicted_ms": round(decode_ms, 1) if decode_ms is not None else None,
@@ -426,7 +428,11 @@ def request_stats(segments: list[dict]) -> dict:
         else:
             result.pop(key, None)
     for key in ("prompt_ms", "decode_ms", "generated", "drafts_offered", "drafts_accepted",
-                "hits", "lookups", "offloaded", "ram_blobs", "file_blobs", "file_mb", "experts_streamed"):
+                "hits", "lookups", "offloaded", "ram_blobs", "file_blobs", "file_mb", "experts_streamed", "experts_host_us", "target_rows", "draft_rows", "bad_logits", "storage_read_bytes"):
+        if key in ("target_rows", "draft_rows", "bad_logits", "storage_read_bytes") and any(
+                s.get(key) is None or s[key] < 0 for s in segments):
+            result.pop(key, None)
+            continue
         if key in ("decode_ms", "generated") and any(segment.get(key) is None for segment in segments):
             result[key] = None
         elif any(segment.get(key) is not None for segment in segments):

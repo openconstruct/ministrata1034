@@ -1,5 +1,6 @@
 // src/prefill/kernels.cu - see include/strata/prefill/kernels.hpp.
 #include "strata/prefill/kernels.hpp"
+#include "strata/prefill/fewrows.hpp"
 #include "strata/prefill/gdn_chunk.hpp"
 #include "strata/prefill/gdn_probe.hpp"
 #include "strata/kernels/mrope.hpp"
@@ -3333,6 +3334,17 @@ __global__ void fewrows_record_kernel(uint8_t* rec, unsigned long long blob, int
         r[3] = 0;
     }
     if (i < ne) r[4 + i] = o0 + i;
+}
+__global__ void fewrows_plan_kernel(FewPlan* out, FewBatch batch, int base) {
+    const int i = threadIdx.x;
+    if (i < batch.count) out->batch.ptr[i] = batch.ptr[i];
+    if (i <= batch.count) out->batch.start[i] = batch.start[i];
+    if (!i) out->batch.count = batch.count;
+    if (i < batch.start[batch.count]) out->dst[i] = base + i;
+}
+void fewrows_plan(FewPlan* out, FewBatch batch, int base, void* stream) {
+    fewrows_plan_kernel<<<1, kFewBatch * kFewRows, 0, (cudaStream_t) stream>>>(out, batch, base);
+    check("fewrows_plan");
 }
 void fewrows_record(void* rec, const void* blob, int ne, int o0, void* stream) {
     fewrows_record_kernel<<<1, 32, 0, (cudaStream_t) stream>>>((uint8_t*) rec, (unsigned long long) (uintptr_t) blob, ne, o0);

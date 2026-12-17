@@ -23,6 +23,7 @@
 #pragma once
 
 #include <atomic>
+#include <cerrno>
 #include <cstdint>
 #include <cstdlib>
 #include <string>
@@ -140,8 +141,12 @@ inline int64_t no_lend_keep_mib(const char* keep_env, int64_t def = kNoLendKeepM
     int64_t v = def;
     if (keep_env != nullptr && keep_env[0] != '\0') {
         char* end = nullptr;
+        const int saved = errno;
+        errno = 0;
         const long long parsed = std::strtoll(keep_env, &end, 10);
-        if (end != keep_env && parsed >= 0) v = (int64_t) parsed;
+        const bool valid = errno != ERANGE && end != keep_env && *end == '\0';
+        errno = saved;
+        if (valid && parsed >= 0) v = (int64_t) parsed;
     }
     return v < kNoLendMinKeepMib ? kNoLendMinKeepMib : v;
 }
@@ -176,7 +181,7 @@ inline NoLend no_lend_pick(bool rule_on, bool lends, bool one_gpu, int64_t chunk
                                            : no_lend_keep_mib(std::getenv("STRATA_KFD_QUIET_LEND_KEEP_MIB"));
     r.keep_mib = eff_keep;
     if (!rule_on || !lends || !one_gpu || chunk <= 0 || chunk > kNoLendMaxChunk || own_mib <= 0 || room_mib <= 0) return r;
-    r.fits = room_mib >= own_mib + eff_keep;
+    r.fits = room_mib >= own_mib && eff_keep <= room_mib - own_mib;
     r.no_lend = r.fits;
     return r;
 }

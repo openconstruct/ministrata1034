@@ -30,7 +30,9 @@ inline constexpr int64_t kConstrainedMoEFloor = 256;
 /// True when a MoE layer set under constrained VRAM/UMA (<60% experts resident) saturates nearly every expert
 /// at T >= kConstrainedMoEFloor and therefore benefits from cross-layer streamed prefetching.
 constexpr bool constrained_moe_prefers_stream(int64_t n_experts, int64_t top_k, int64_t resident_experts, int64_t total_experts) {
-    return n_experts >= 128 && top_k >= 4 && total_experts > 0 && resident_experts * 100 < total_experts * 60;
+    if (n_experts < 128 || top_k < 4 || total_experts <= 0 || resident_experts < 0) return false;
+    // resident < ceil(3 * total / 5), without overflowing for large totals.
+    return resident_experts < (total_experts / 5) * 3 + (3 * (total_experts % 5) + 4) / 5;
 }
 
 /// `class_measured`: the device class this default was measured on (Windows gfx1151).  `all_layers_fused_only`: the layer set has no MMQ tile and the fused kernels take every layer.
