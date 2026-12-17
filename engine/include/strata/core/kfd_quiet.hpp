@@ -128,9 +128,23 @@ inline bool arena_lock_wanted(bool noreg, const char* lock_env) {
 inline constexpr bool kNoLendDefaultOn = false;
 /// What the prompt path's own buffers must leave free beside the cache and the reserve (AUTO NO-BORROW's kNoBorrowKeepMib).
 inline constexpr int64_t kNoLendKeepMib = 3072;
+/// Hard safety floor for spare VRAM/GTT kept beside the expert cache and prompt buffers so hipblasCreate and late ROCm
+/// workspace allocations never fail on 16 GiB UMA (gfx90c) even when STRATA_KFD_QUIET_LEND_KEEP_MIB lowers the 3 GiB default.
+inline constexpr int64_t kNoLendMinKeepMib = 1024;
 /// The largest chunk taken without a loan: above it a chunk without a loan meets the Strix Halo launch probe
 /// (generate.cpp uma_refuse_chunk_if_full), which can end the start; such a chunk keeps its loan.
 inline constexpr int64_t kNoLendMaxChunk = 16384;
+
+/// Effective keep-free headroom (MiB) for LEND: STRATA_KFD_QUIET_LEND_KEEP_MIB overrides `def` when set, clamped to >= kNoLendMinKeepMib.
+inline int64_t no_lend_keep_mib(const char* keep_env, int64_t def = kNoLendKeepMib) {
+    int64_t v = def;
+    if (keep_env != nullptr && keep_env[0] != '\0') {
+        char* end = nullptr;
+        const long long parsed = std::strtoll(keep_env, &end, 10);
+        if (end != keep_env && parsed >= 0) v = (int64_t) parsed;
+    }
+    return v < kNoLendMinKeepMib ? kNoLendMinKeepMib : v;
+}
 
 /// LEND's switch: the class; STRATA_KFD_QUIET=0 or STRATA_KFD_QUIET_LEND=0 off; STRATA_KFD_QUIET_LEND=1 on whatever the default;
 /// STRATA_PREFILL_BORROW=1 (the existing "keep the loan") off; otherwise kNoLendDefaultOn.
@@ -146,17 +160,23 @@ inline bool lend_rule_on(bool cls, const char* all, const char* one, const char*
 /// The decision, made AFTER the expert cache is sized as with a loan (so the cache gets the same slots as with lending): the loan
 /// is dropped only where the prompt path would lend (`lends`), on one GPU, with a chunk of 1 .. kNoLendMaxChunk, and when the path's
 /// own buffers for that chunk (`own_mib`) fit in what the driver reports free beside the cache and the reserve (`room_mib`) with
-/// kNoLendKeepMib to spare.  The chunk is never changed here (no drop to the 2,048 of a bare --no-prefill-borrow).
+/// `keep_mib` (defaulting to STRATA_KFD_QUIET_LEND_KEEP_MIB or kNoLendKeepMib, clamped >= kNoLendMinKeepMib) to spare.
+/// The chunk is never changed here (no drop to the 2,048 of a bare --no-prefill-borrow).
 struct NoLend {
     bool no_lend = false;
     bool fits = false;
     int64_t chunk = 0;
+    int64_t keep_mib = kNoLendKeepMib;
 };
-inline NoLend no_lend_pick(bool rule_on, bool lends, bool one_gpu, int64_t chunk, int64_t room_mib, int64_t own_mib) {
+inline NoLend no_lend_pick(bool rule_on, bool lends, bool one_gpu, int64_t chunk, int64_t room_mib, int64_t own_mib,
+                           int64_t keep_mib = -1) {
     NoLend r;
     r.chunk = chunk;
-    if (!rule_on || !lends || !one_gpu || chunk <= 0 || chunk > kNoLendMaxChunk) return r;
-    r.fits = room_mib >= own_mib + kNoLendKeepMib;
+    const int64_t eff_keep = keep_mib >= 0 ? (keep_mib < kNoLendMinKeepMib ? kNoLendMinKeepMib : keep_mib)
+                                           : no_lend_keep_mib(std::getenv("STRATA_KFD_QUIET_LEND_KEEP_MIB"));
+    r.keep_mib = eff_keep;
+    if (!rule_on || !lends || !one_gpu || chunk <= 0 || chunk > kNoLendMaxChunk || own_mib <= 0 || room_mib <= 0) return r;
+    r.fits = room_mib >= own_mib + eff_keep;
     r.no_lend = r.fits;
     return r;
 }
