@@ -67,9 +67,16 @@ __device__ __forceinline__ float wsum(float v) {
 }
 
 __device__ __forceinline__ float max8(float v) {
+#if defined(__gfx1100__) || defined(__gfx1101__) || defined(__gfx1102__) || defined(__gfx1103__) || \
+    defined(__gfx1150__) || defined(__gfx1151__) || defined(__gfx1200__) || defined(__gfx1201__)
     v = fmaxf(v, STRATA_GR_DPP(v, 0x161));
     v = fmaxf(v, STRATA_GR_DPP(v, 0x162));
     v = fmaxf(v, STRATA_GR_DPP(v, 0x164));
+#else
+    v = fmaxf(v, STRATA_GR_DPP(v, 0xB1));
+    v = fmaxf(v, STRATA_GR_DPP(v, 0x4E));
+    v = fmaxf(v, __shfl_xor_sync(0xffffffffu, v, 4));
+#endif
     return v;
 }
 
@@ -559,7 +566,8 @@ bool rdna_gr_enabled() {
     if (arch_ok[dev] == 0) {
         cudaDeviceProp p{};
         arch_ok[dev] = (cudaGetDeviceProperties(&p, dev) == cudaSuccess &&
-                        (gfx_arch_is_gfx11_wmma(p.gcnArchName) || gfx_arch_is_gfx12(p.gcnArchName))) ? 2 : 1;
+                        (gfx_arch_is_gfx11_wmma(p.gcnArchName) || gfx_arch_is_gfx12(p.gcnArchName) ||
+                         gfx_arch_is(p.gcnArchName, "gfx1034"))) ? 2 : 1;
     }
     return arch_ok[dev] == 2;
 }
