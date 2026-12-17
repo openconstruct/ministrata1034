@@ -2803,7 +2803,7 @@ template<typename F, int NCOLS>
 void wave_launch_n(const void* weights, const void* x_q8_1, float* y, int n_in, int n_out, cudaStream_t s) {
     const auto* w = static_cast<const typename F::Block*>(weights);
     const auto* x = static_cast<const Q81Block*>(x_q8_1);
-    constexpr int R = 1;
+    constexpr int R = (NCOLS <= 2) ? 2 : 1;
     const unsigned blocks = unsigned((std::size_t(n_out) + 4 * R - 1) / (4 * R));
     native_mmvq_wave_kernel<F, NCOLS, R><<<blocks, 256, 0, s>>>(w, x, y, n_in, n_out);
 }
@@ -2833,6 +2833,70 @@ void wave_launch(const void* weights, const void* x_q8_1, float* y, int n_in, in
 #endif
         default: throw std::invalid_argument("native MMVQ (wave) requires 1 <= ncols <= MAX_NCOLS");
     }
+}
+template<typename F, typename S, int R, int G>
+__launch_bounds__(256)
+__global__ void native_mmvq_slots_wave_kernel(S slots, int n_in, int n_out) {
+    constexpr int L = 64 / G;
+    constexpr int BPIW = L / F::T;
+    static_assert(L % F::T == 0, "a block's threads must tile the row group");
+    const int wave_row0 = (int(blockIdx.x) * 4 + (int(threadIdx.x) >> 6)) * G * R;
+    if (wave_row0 >= n_out) return;
+    const SlotPtrs at = slot_ptrs(slots, int(blockIdx.y));
+    const auto* w = static_cast<const typename F::Block*>(at.w);
+    const auto* x = static_cast<const Q81Block*>(at.x);
+    float* y = at.y;
+    const int lane = int(threadIdx.x) & 63;
+    const int grp = (G == 1) ? 0 : (lane / L);
+    const int local = (G == 1) ? lane : (lane & (L - 1));
+    const int row0 = wave_row0 + grp * R;
+    const int blocks_per_row = n_in / F::DIV;
+    const int kqs = F::kqs(local);
+    float tmp[R] = {};
+    if (row0 < n_out) {
+        for (int kbx = local / F::T; kbx < blocks_per_row; kbx += BPIW) {
+            const int kby = kbx * F::KBY;
+#pragma unroll
+            for (int i = 0; i < R; ++i) {
+                if (row0 + i < n_out) {
+                    const typename F::W wv = F::load(w + std::size_t(row0 + i) * blocks_per_row + kbx, kqs);
+                    tmp[i] += F::apply(wv, x + kby, kqs);
+                }
+            }
+        }
+    }
+#pragma unroll
+    for (int i = 0; i < R; ++i) {
+        float v = tmp[i];
+        v += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(v), 0xB1, 0xf, 0xf, false));
+        v += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(v), 0x4E, 0xf, 0xf, false));
+        v += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(v), 0x141, 0xf, 0xf, false));
+        v += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(v), 0x140, 0xf, 0xf, false));
+        if constexpr (L >= 32) v += __shfl_xor(v, 16, 64);
+        if constexpr (L == 64) v += __shfl_xor(v, 32, 64);
+        if (local == 0 && row0 + i < n_out) y[row0 + i] = v;
+    }
+}
+template<typename F, typename S>
+void wave_launch_slots(const S& slots, int count, int n_in, int n_out, cudaStream_t s) {
+    const int lanes_needed = (n_in / F::DIV) * F::T;
+    constexpr int R = 2;
+    if constexpr (16 % F::T == 0) {
+        if (lanes_needed <= 16) {
+            const dim3 blocks(unsigned((std::size_t(n_out) + 4 * 4 * R - 1) / (4 * 4 * R)), unsigned(count));
+            native_mmvq_slots_wave_kernel<F, S, R, 4><<<blocks, 256, 0, s>>>(slots, n_in, n_out);
+            return;
+        }
+    }
+    if constexpr (32 % F::T == 0) {
+        if (lanes_needed <= 32) {
+            const dim3 blocks(unsigned((std::size_t(n_out) + 4 * 2 * R - 1) / (4 * 2 * R)), unsigned(count));
+            native_mmvq_slots_wave_kernel<F, S, R, 2><<<blocks, 256, 0, s>>>(slots, n_in, n_out);
+            return;
+        }
+    }
+    const dim3 blocks(unsigned((std::size_t(n_out) + 4 * R - 1) / (4 * R)), unsigned(count));
+    native_mmvq_slots_wave_kernel<F, S, R, 1><<<blocks, 256, 0, s>>>(slots, n_in, n_out);
 }
 #define STRATA_WAVE_MMVQ(...) \
     if (!g_wave_off) { wave_launch<__VA_ARGS__>(weights, x_q8_1, y, n_in, n_out, ncols, stream); launch_check(); return; }
@@ -4350,8 +4414,12 @@ namespace {
 // The formats a slots launch has a kernel for: 1 this file's, 2 iq_kernels.cu's, 0 none.
 int slots_kind(int ggml_type) {
 #if defined(STRATA_HIP_GFX906)
-    (void) ggml_type;
-    return 0;   // the wave layout has no kernel for it
+    static const bool slots_off = std::getenv("STRATA_SLOTS_WAVE") && std::string(std::getenv("STRATA_SLOTS_WAVE")) == "0";
+    if (slots_off || g_wave_off) return 0;
+    switch (ggml_type) {
+    case 2: case 6: case 8: case 20: case 39: case 10: case 11: case 12: case 13: case 14: case 23: case 42: return 1;
+    default: return 0;
+    }
 #else
     switch (ggml_type) {
     case 2: case 6: case 8: case 20: case 39: case 10: case 11: case 12: case 13: case 14: case 23: case 42: return 1;
@@ -4359,6 +4427,17 @@ int slots_kind(int ggml_type) {
     default: return 0;
     }
 #endif
+}
+
+template<typename F, typename S>
+void launch_slots_dispatch(const S& slots, int count, int n_in, int n_out, cudaStream_t s) {
+#if defined(STRATA_HIP_GFX906)
+    if (!g_wave_off) {
+        wave_launch_slots<F, S>(slots, count, n_in, n_out, s);
+        return;
+    }
+#endif
+    launch_slots<F, S>(slots, count, n_in, n_out, s);
 }
 
 template<typename S>
@@ -4373,18 +4452,18 @@ void launch_slots_of(int ggml_type, const S& slots, int count, int n_in, int n_o
     }
     const auto s = static_cast<cudaStream_t>(stream);
     switch (ggml_type) {
-    case 2: launch_slots<SmallTraits<Q40Block, 4>>(slots, count, n_in, n_out, s); break;
-    case 6: launch_slots<SmallTraits<Q50Block, 4>>(slots, count, n_in, n_out, s); break;
-    case 8: launch_slots<SmallTraits<Q80Block, 8>>(slots, count, n_in, n_out, s); break;
-    case 20: launch_slots<SmallTraits<IQ4NLBlock, 4>>(slots, count, n_in, n_out, s); break;
-    case 39: launch_slots<SmallTraits<MXFP4Block, 4>>(slots, count, n_in, n_out, s); break;
-    case 10: launch_slots<Q2KTraits>(slots, count, n_in, n_out, s); break;
-    case 11: launch_slots<Q3KTraits>(slots, count, n_in, n_out, s); break;
-    case 12: launch_slots<Q4KTraits>(slots, count, n_in, n_out, s); break;
-    case 13: launch_slots<Q5KTraits>(slots, count, n_in, n_out, s); break;
-    case 14: launch_slots<Q6KTraits>(slots, count, n_in, n_out, s); break;
-    case 23: launch_slots<IQ4XSTraits>(slots, count, n_in, n_out, s); break;
-    default: launch_slots<Q20Traits>(slots, count, n_in, n_out, s); break;
+    case 2: launch_slots_dispatch<SmallTraits<Q40Block, 4>>(slots, count, n_in, n_out, s); break;
+    case 6: launch_slots_dispatch<SmallTraits<Q50Block, 4>>(slots, count, n_in, n_out, s); break;
+    case 8: launch_slots_dispatch<SmallTraits<Q80Block, 8>>(slots, count, n_in, n_out, s); break;
+    case 20: launch_slots_dispatch<SmallTraits<IQ4NLBlock, 4>>(slots, count, n_in, n_out, s); break;
+    case 39: launch_slots_dispatch<SmallTraits<MXFP4Block, 4>>(slots, count, n_in, n_out, s); break;
+    case 10: launch_slots_dispatch<Q2KTraits>(slots, count, n_in, n_out, s); break;
+    case 11: launch_slots_dispatch<Q3KTraits>(slots, count, n_in, n_out, s); break;
+    case 12: launch_slots_dispatch<Q4KTraits>(slots, count, n_in, n_out, s); break;
+    case 13: launch_slots_dispatch<Q5KTraits>(slots, count, n_in, n_out, s); break;
+    case 14: launch_slots_dispatch<Q6KTraits>(slots, count, n_in, n_out, s); break;
+    case 23: launch_slots_dispatch<IQ4XSTraits>(slots, count, n_in, n_out, s); break;
+    default: launch_slots_dispatch<Q20Traits>(slots, count, n_in, n_out, s); break;
     }
     launch_check();
 }

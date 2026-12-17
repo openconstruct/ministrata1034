@@ -13,7 +13,9 @@
     "--prompt-batch",
     "2048",
     "--vram-reserve-mib",
-    "2048",
+    "2560",
+    "--threads",
+    "10",
     "--ram-experts-mib",
     "-1",
     "--no-graphs",
@@ -35,10 +37,11 @@
   "parallel": 1,
   "env": {
     "HSA_OVERRIDE_GFX_VERSION": "9.0.0",
-    "STRATA_POLY_BLAS_H16": "16",
-    "STRATA_HIP_SPLIT_ATTEND": "2",
+    "STRATA_POLY_BLAS_H16": "8",
+    "STRATA_POLY_FEWROWS": "16",
+    "STRATA_HIP_SPLIT_ATTEND": "0",
     "STRATA_HIP_FA_PREFILL": "1",
-    "STRATA_HIP_FA_DECODE": "2",
+    "STRATA_HIP_FA_DECODE": "1",
     "STRATA_ROCBLAS_TUNING": "/home/ron/Projects/ministrata1034/terminal/tools/hip"
   },
   "reasoning_budget_tokens": 16000
