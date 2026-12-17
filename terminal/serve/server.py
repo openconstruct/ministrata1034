@@ -6741,7 +6741,10 @@ class Service:
                                 fresh = getattr(self.engine, "last", None)
                                 if fresh is not None and fresh is not before:      # the engine's clock for THIS request
                                     timings = request_timings(seen, n, last)
-                                    if timings and raw_ids:
+                                    if timings and raw_ids and (
+                                        timings.get("target_rows") is not None
+                                        or os.environ.get("STRATA_TOKEN_HASH") == "1"
+                                    ):
                                         timings["token_sha256"] = hashlib.sha256(json.dumps(raw_ids).encode()).hexdigest()
                                     self.last_timings = dict(timings, at=int(time.time())) if timings else None
                             self.last_request_at = time.time()

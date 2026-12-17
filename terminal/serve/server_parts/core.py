@@ -323,20 +323,32 @@ class ToolMarkupHold:
                     out.append(self._send(Event("content", text[:p])))
                 ev, text = Event("content", text[p:]), text[p:]
             self.held.append(ev)
-            self.text += text
+            chunks = getattr(self, "_chunks", None)
+            if chunks is None:
+                chunks = self._chunks = ([self.text] if self.text else [])
+            chunks.append(text)
             if not self.closed:                         # (until a closer arrives the block is open: held, no scan)
-                near = self.text[-(len(text) + len(CALL_END)):]
-                self.closed = CALL_END in near or FUNC_END in near
-            if self.closed and text.strip() and dead_markup_tail(self.text) is None:
-                out += self.release()                   # text after the block: the reply goes on
+                tail = (chunks[-2][-len(CALL_END):] if len(chunks) >= 2 else "") + text
+                self.closed = CALL_END in tail or FUNC_END in tail
+            if self.closed and text.strip():
+                self.text = "".join(chunks)
+                chunks[:] = [self.text]
+                if dead_markup_tail(self.text) is None:
+                    out += self.release()               # text after the block: the reply goes on
         return out
 
     def release(self) -> list:
         evs, self.held, self.text, self.closed = self.held, [], "", False
+        if hasattr(self, "_chunks"):
+            self._chunks = []
         return [self._send(ev) for ev in evs]
 
     def drop(self) -> str:
-        text, self.held, self.text, self.closed = self.text, [], "", False
+        chunks = getattr(self, "_chunks", None)
+        text = "".join(chunks) if chunks else self.text
+        self.held, self.text, self.closed = [], "", False
+        if hasattr(self, "_chunks"):
+            self._chunks = []
         return text
 
     def reply_text(self) -> str:

@@ -22393,8 +22393,19 @@ int main(int argc, char** argv) {
                 const bool initial_round = first_window;   // a single-row window: no proposal to learn from
                 first_window = false;
                 bool eos = false;
+                char tbuf[256];
+                size_t tlen = 0;
                 for (int i = merged ? a : 0; i <= a && produced_n < cap_now() && !eos; ++i) {   // (merged: row T-1 only)
-                    std::printf("T %d\n", (int) outv[(size_t) i]);
+                    if (req_logprobs >= 0) {
+                        std::printf("T %d\n", (int) outv[(size_t) i]);
+                    } else {
+                        const int wn = std::snprintf(tbuf + tlen, sizeof(tbuf) - tlen, "T %d\n", (int) outv[(size_t) i]);
+                        if (wn > 0 && tlen + (size_t) wn < sizeof(tbuf)) tlen += (size_t) wn;
+                        else {
+                            if (tlen > 0) { (void) std::fwrite(tbuf, 1, tlen, stdout); tlen = 0; }
+                            std::printf("T %d\n", (int) outv[(size_t) i]);
+                        }
+                    }
                     if (hold_on && (int64_t) outv[(size_t) i] == req_hold_id) hold_on = false;
                     if (dump_on) dump_ids.push_back(outv[(size_t) i]);
                     if (req_logprobs >= 0) emit_lp_line(ver, i, outv[(size_t) i], req_logprobs, req_allowed);
@@ -22404,6 +22415,7 @@ int main(int argc, char** argv) {
                     if (o.lookup_chain > 0) extra_sources_append(&outv[(size_t) i], 1);
                     eos = std::find(o.eos_ids.begin(), o.eos_ids.end(), (int64_t) outv[(size_t) i]) != o.eos_ids.end();
                 }
+                if (tlen > 0) (void) std::fwrite(tbuf, 1, tlen, stdout);
                 std::fflush(stdout);
                 ++rounds;
                 if (drive.d.fs) drive.d.fs->completed.fetch_add(1, std::memory_order_release);

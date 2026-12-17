@@ -6717,7 +6717,8 @@ bool native_expert_i8_floor_gated() noexcept {
     cudaDeviceGetAttribute(&minor, cudaDevAttrComputeCapabilityMinor, dev);
     return major == 6 && minor == 0;
 #else
-    return false;
+    const std::string& gcn = i8_device_gcn();
+    return gfx_arch_is(gcn.c_str(), "gfx900") || gfx_arch_is(gcn.c_str(), "gfx902") || gfx_arch_is(gcn.c_str(), "gfx90c");
 #endif
 }
 
