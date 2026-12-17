@@ -7520,23 +7520,32 @@ bool Prefill::run_impl(const int64_t* tokens, int64_t n, int64_t pos0, std::stri
                                 const int64_t fo0 = m.off[(size_t) e], fne = m.cnt[(size_t) e];
                                 if (fewrows_takes(fr_env, !use_mmq, lay.native, had_gu || had_d, fne)) {
                                     const auto& f = lay.fmt[(size_t) l];
-                                    if (m.fr_rec == nullptr || m.fr_xq_rows < T) {
-                                        if (m.fr_xq) cudaFree(m.fr_xq);
-                                        m.fr_xq = nullptr;
-                                        const size_t xb = (size_t) T * (size_t) (N / 32) * 36;
+                                    if (m.fr_xq == nullptr || m.fr_xq_rows < T || m.fr_rec == nullptr || m.fr_scr == nullptr) {
+                                        if (m.fr_xq == nullptr || m.fr_xq_rows < T) {
+                                            if (m.fr_xq) {
+                                                (void) cudaStreamSynchronize(m.cs);
+                                                (void) cudaFree(m.fr_xq);
+                                                m.fr_xq = nullptr;
+                                                m.fr_xq_rows = 0;
+                                            }
+                                            const size_t xb = (size_t) T * (size_t) (N / 32) * 36;
+                                            if (cudaMalloc(&m.fr_xq, xb) != cudaSuccess) {
+                                                err = "prefill: few-row experts: no memory";
+                                                return false;
+                                            }
+                                            m.fr_xq_rows = T;
+                                            fr_q_done = false;
+                                        }
                                         if (!m.fr_scr && fr_limit > 1 && m.g->n_expert >= kFewBatch) {
                                             if (cudaMalloc(&m.fr_scr, strata::kernels::native_expert_scratch_bytes(kFewRows * fr_limit, f.n_ff)) == cudaSuccess)
                                                 m.fr_batch = fr_limit;
                                             else (void) cudaGetLastError(); // retry at the original footprint
                                         }
-                                        if (cudaMalloc(&m.fr_xq, xb) != cudaSuccess ||
-                                            (m.fr_rec == nullptr && cudaMalloc((void**) &m.fr_rec, (size_t) m.g->n_expert * kFewRowsRecBytes) != cudaSuccess) ||
+                                        if ((m.fr_rec == nullptr && cudaMalloc((void**) &m.fr_rec, (size_t) m.g->n_expert * kFewRowsRecBytes) != cudaSuccess) ||
                                             (m.fr_scr == nullptr && cudaMalloc(&m.fr_scr, strata::kernels::native_expert_scratch_bytes(kFewRows, f.n_ff)) != cudaSuccess)) {
                                             err = "prefill: few-row experts: no memory";
                                             return false;
                                         }
-                                        m.fr_xq_rows = T;
-                                        fr_q_done = false;
                                     }
                                     if (!fr_q_done) {   // the layer's T rows as q8_1, once
                                         strata::kernels::quantize_q8_1_rows(m.mixed, T, N, m.fr_xq, m.cs);

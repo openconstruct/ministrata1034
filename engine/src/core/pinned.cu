@@ -646,7 +646,7 @@ std::vector<uint64_t> uniform_bounds(uint64_t bytes, uint64_t slice) {
     return b;
 }
 
-#if defined(_WIN32) && defined(STRATA_USE_HIP)
+#if defined(_WIN32) && (defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906))
 // #3431.  On Windows the HIP runtime gives every cudaHostRegister'ed range a second address for the GPU (its alias), and it
 // takes any host pointer inside that alias for the registered memory.  Unlike the addresses of cudaMalloc, the alias is not
 // reserved in the process's own address space, so a thread stack, a heap block or a mapping can be placed there.  In about one
@@ -748,7 +748,7 @@ cudaError_t register_range(PinnedArena& arena, void* p, uint64_t n) {
         g_reg_starts.push_back(p);
     }
 #endif
-#if defined(_WIN32) && defined(STRATA_USE_HIP)
+#if defined(_WIN32) && (defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906))
     std::string why;
     if (e == cudaSuccess && !claim_alias(p, n, arena.alias_claims, why)) {
         (void) pin_unregister(p);

@@ -1376,7 +1376,7 @@ __device__ __forceinline__ unsigned long long strata_now_ns() {
     return t;
 }
 
-__global__ void wait_flag_ge_kernel(const volatile uint32_t* flag, uint32_t value) {
+__device__ __forceinline__ void strata_wait_flag_ge_bounded(const volatile uint32_t* flag, uint32_t value) {
 #if defined(__HIPCC__) && defined(_WIN32)
     // Windows WDDM enforces a strict 2,000 ms TdrDelay; cap a single spin to 1,200 ms so an extreme
     // host/NVMe stall never resets the display driver.
@@ -1391,6 +1391,10 @@ __global__ void wait_flag_ge_kernel(const volatile uint32_t* flag, uint32_t valu
     while (*flag < value) strata_spin_pause();
 #endif
     __threadfence_system();
+}
+
+__global__ void wait_flag_ge_kernel(const volatile uint32_t* flag, uint32_t value) {
+    strata_wait_flag_ge_bounded(flag, value);
 }
 
 // the overlapped split's hand-off wait, bounded: spin until *flag >= value, or give up after timeout_ns (0: never),
@@ -1440,8 +1444,7 @@ __global__ void handoff_publish_kernel(float* dst, const float* __restrict__ a, 
 __global__ void wait_flag_ge_stamped_kernel(const volatile uint32_t* flag, uint32_t value, volatile unsigned long long* t_in,
                                             volatile unsigned long long* t_out) {
     if (t_in != nullptr) *t_in = strata_now_ns();
-    while (*flag < value) strata_spin_pause();
-    __threadfence_system();
+    strata_wait_flag_ge_bounded(flag, value);
     if (t_out != nullptr) *t_out = strata_now_ns();
 }
 }  // namespace
@@ -1797,8 +1800,7 @@ __global__ void resident_plan_par_kernel(const int32_t* __restrict__ ids, int n,
 }
 __global__ void wait_flag_ge_or_kernel(const volatile uint32_t* flag, uint32_t value, const volatile uint32_t* skip) {
     if (*skip == value) return;
-    while (*flag < value) strata_spin_pause();
-    __threadfence_system();
+    strata_wait_flag_ge_bounded(flag, value);
 }
 __global__ void copy_i32_unless_kernel(int32_t* __restrict__ dst, const volatile int32_t* src, int n,
                                        const uint32_t* skip, uint32_t value) {
@@ -1888,10 +1890,7 @@ void copy_or_zero_from_mapped(float* dst, const float* src, long long n, const u
 namespace {
 __global__ void wait_copy_i32_kernel(const volatile uint32_t* flag, uint32_t value, int32_t* __restrict__ dst,
                                      const volatile int32_t* src, int n) {
-    if (threadIdx.x == 0) {
-        while (*flag < value) strata_spin_pause();
-        __threadfence_system();
-    }
+    if (threadIdx.x == 0) strata_wait_flag_ge_bounded(flag, value);
     __syncthreads();
     for (int i = threadIdx.x; i < n; i += blockDim.x) dst[i] = src[i];
 }

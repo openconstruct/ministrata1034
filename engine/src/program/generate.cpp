@@ -2208,7 +2208,7 @@ constexpr bool kWinHip = true;    // (win_hip_risky.hpp: --adapt-async 1 and STR
 #else
 constexpr bool kWinHip = false;
 #endif
-#if defined(STRATA_USE_HIP)
+#if defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)
 constexpr bool kHipBuild = true;
 #else
 constexpr bool kHipBuild = false;
@@ -2243,7 +2243,7 @@ std::string draft_costs_key(int argc, char** argv, const std::string& extra, boo
     std::string k = "engine " STRATA_VERSION;
 #if defined(STRATA_GPU_METAL)
     k += "|metal";
-#elif defined(STRATA_USE_HIP)
+#elif defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)
     k += "|hip";
 #else
     k += "|cuda";
@@ -3604,7 +3604,7 @@ namespace {
 std::atomic<bool> g_prompt_stop_req{false};
 }
 
-#if defined(STRATA_USE_HIP) && defined(_WIN32)
+#if (defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)) && defined(_WIN32)
 static int engine_main(int argc, char** argv) {   // main() is at the end of this file (#3431)
 #else
 int main(int argc, char** argv) {
@@ -3613,7 +3613,7 @@ int main(int argc, char** argv) {
     // pipe or a file is block-buffered, so a program that dies loses every line it had already printed - which
     // turns "it crashed at step 7" into "it crashed somewhere", and the difference is a debugging session.
     std::setvbuf(stdout, nullptr, _IONBF, 0);
-#if defined(STRATA_USE_HIP) && defined(__linux__)
+#if (defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)) && defined(__linux__)
     // #4866 (PR #4867): keep the kernel's NUMA scanner off the memory the GPU reads, before any thread is made or anything allocated
     // (include/strata/platform/numa_balancing.hpp: it evicted the GPU queues for minutes per start on a two-socket host).  AMD only:
     // the userptr / SVM registration of hipHostRegister is what the scanner's invalidations evict the queues for.
@@ -3621,7 +3621,7 @@ int main(int argc, char** argv) {
         std::fprintf(stderr, "%s\n", numa.c_str());
 #endif
     strata::platform::restore_normal_io_priority();   // #4733: not the low disk priority of the program that started this one
-#if defined(STRATA_USE_HIP) && defined(_WIN32)
+#if (defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)) && defined(_WIN32)
     {   // 0.2.1.2: hipblas / libhipblaslt / rocblas are delay-loaded (CMakeLists.txt) and live in <exe folder>\rocm\bin, which only the
         // launcher puts on PATH; make the folder part of this process's DLL search, so `strata.exe --version` run straight from the
         // package folder works.  The HIP runtime and the C++ runtime sit beside the exe and are found without it.
@@ -8569,7 +8569,7 @@ int main(int argc, char** argv) {
         std::vector<std::pair<int32_t, int32_t>> pin_cand;   // the non-resident estimate, by decreasing rank, then the resident one
         size_t pin_nonres = 0;                               // (how many of them are the non-resident estimate)
         const char* pn_env = std::getenv("STRATA_PIN_BY_NEED");
-#if defined(STRATA_USE_HIP) && defined(_WIN32)
+#if (defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)) && defined(_WIN32)
         // Windows HIP under WDDM: enable pin-by-need by default on single-GPU discrete runs with a profile so ~10-15 GiB
         // of WDDM's ~RAM/2 pinned-memory quota is not wasted on experts that already reside in VRAM.
         const bool pn_wddm_hip_default = (pn_env == nullptr || pn_env[0] == '\0') && under_wddm() && spill_discrete_gpu() &&
@@ -9273,7 +9273,7 @@ int main(int argc, char** argv) {
         }
     }
 #endif
-#if !defined(STRATA_USE_HIP) && !defined(STRATA_GPU_METAL) && !defined(_WIN32)
+#if !defined(STRATA_USE_HIP) && !defined(STRATA_HIP_GFX906) && !defined(STRATA_GPU_METAL) && !defined(_WIN32)
     // 0.2.10.1 (round0212 item 7): the FP16 weight cache is on when the engine runs batch slots on Linux CUDA.  Bit-exact against the uncached
     // form (gemm_w16_parity, greedy identity 12/12, first-token KL 0); +3.8% (c=1) .. +6.6% (c=8) total tokens/s on l620.  It takes only VRAM beyond
     // 3 GiB kept free; STRATA_PF_W16_CACHE_MIB=0 turns it off, =N is an explicit budget.
@@ -9288,7 +9288,7 @@ int main(int argc, char** argv) {
                         : std::any_of(o.expert_cache_remote.begin(), o.expert_cache_remote.end(),
                                       [](int n) { return n > 0; }) ? "the helper caches on other GPUs"
                         : o.vram_segment_mib < 64 ? "--vram-segment-mib is below 64" : nullptr;
-#if defined(STRATA_USE_HIP)
+#if defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)
         if (why == nullptr) why = "it is NVIDIA-only for now";
 #endif
         if (why != nullptr) {
@@ -24811,7 +24811,7 @@ int main(int argc, char** argv) {
     return 0;
 }
 
-#if defined(STRATA_USE_HIP) && defined(_WIN32)
+#if (defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)) && defined(_WIN32)
 // #3431: no stack, heap block or mapping the engine uses may lie under the GPU alias of a pinned expert-arena range (see
 // claim_alias in src/core/pinned.cu: such a range and the ones after it are left unpinned, which is right but slower).  The
 // aliases sit low in the address space (seen between 8 and 300 GiB), where Windows also places stacks and heaps, and in about one

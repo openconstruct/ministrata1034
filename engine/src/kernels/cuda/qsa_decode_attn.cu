@@ -549,7 +549,14 @@ template <bool DPP, int M> __device__ __forceinline__ float shfl_x(float v) {
     if constexpr (DPP) {
         const int x = __float_as_int(v);
         if constexpr (M == 16) return __int_as_float(__builtin_amdgcn_permlanex16(x, x, 0x76543210, 0xfedcba98, false, false));
+#if defined(__GFX10__)
+        // DPP row_xmask (0x160|M) is RDNA3/gfx11+ only and corrupts values on RDNA2 (gfx1034);
+        // use RDNA2-native quad_perm for M=1/2 and __shfl_xor_sync for M=4/8.
+        else if constexpr (M == 2) return __int_as_float(__builtin_amdgcn_mov_dpp(x, 0x4e, 0xF, 0xF, false));
+        else if constexpr (M == 1) return __int_as_float(__builtin_amdgcn_mov_dpp(x, 0xb1, 0xF, 0xF, false));
+#else
         else return __int_as_float(__builtin_amdgcn_mov_dpp(x, 0x160 | M, 0xF, 0xF, false));   // row_xmask:M
+#endif
     }
 #endif
     return __shfl_xor_sync(0xffffffffu, v, M);

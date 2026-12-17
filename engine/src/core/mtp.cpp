@@ -1566,7 +1566,7 @@ bool MtpDrafter::prepare_prefill(std::string& err) {
 
 // STRATA_MTP_PREFILL_SYNC: the prompt pass's per-group loop (see MtpDrafter::prefill); HIP's default
 static int prefill_depth() {
-#if defined(STRATA_USE_HIP)
+#if defined(STRATA_USE_HIP) || defined(STRATA_HIP_GFX906)
     constexpr bool hip_default = true;
 #else
     constexpr bool hip_default = false;

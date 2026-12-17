@@ -3891,10 +3891,12 @@ __device__ __forceinline__ int q6r_dot(int a, int b) {
 __device__ __forceinline__ float q6r_warp_sum(float x) {   // warp_sum's additions in its order: xor 16, 8, 4, 2, 1
     x += __int_as_float(__builtin_amdgcn_permlanex16(__float_as_int(x), __float_as_int(x), 0x76543210u, 0xfedcba98u,
                                                      false, false));
-    x += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(x), 0x168, 0xf, 0xf, false));   // row_xmask:8
-    x += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(x), 0x164, 0xf, 0xf, false));   // row_xmask:4
-    x += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(x), 0x162, 0xf, 0xf, false));   // row_xmask:2
-    x += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(x), 0x161, 0xf, 0xf, false));   // row_xmask:1
+    // DPP row_xmask (0x160..0x16f) is RDNA3/gfx11+ only and corrupts values on RDNA2 (gfx1034);
+    // use __shfl_xor_sync for offsets 8/4 and RDNA2-native quad_perm for 2/1.
+    x += __shfl_xor_sync(0xffffffffu, x, 8);
+    x += __shfl_xor_sync(0xffffffffu, x, 4);
+    x += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(x), 0x4e, 0xf, 0xf, false));   // quad_perm:[2,3,0,1] (xor 2)
+    x += __int_as_float(__builtin_amdgcn_update_dpp(0, __float_as_int(x), 0xb1, 0xf, 0xf, false));   // quad_perm:[1,0,3,2] (xor 1)
     return x;
 }
 #endif
