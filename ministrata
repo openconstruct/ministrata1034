@@ -27,6 +27,7 @@ MODELS=(
   "mellum-think-gfx90c|strata-mellum-think-gfx90c.json|Mellum 2.1 Thinking, gfx90c Vega iGPU UMA, 64k, Q8 KV, MTP"
   "minicpm5|strata-minicpm5.json|MiniCPM5 15B-A2.5B, thinking, 64k - ~39 tok/s"
   "minicpm5-gfx90c|strata-minicpm5-gfx90c.json|MiniCPM5 15B-A2.5B, gfx90c Vega iGPU UMA, 64k, Q8 KV"
+  "ling-tiny-gfx90c|strata-ling-tiny-gfx90c.json|Ling-3.0-tiny Q4_K_M, gfx90c Vega iGPU UMA, 100% GPU, 3x64k"
   "minicpm5-nothink|strata-minicpm5-nothink.json|MiniCPM5 15B-A2.5B, no thinking, 64k"
 )
 # short names people type
@@ -42,6 +43,7 @@ alias_of() {
     instruct-gfx90c|mellum-inst-gfx90c) echo mellum-instruct-gfx90c ;;
     minicpm|mc5|minicpm5-think) echo minicpm5 ;;
     minicpm-gfx90c|minicpm5-vega|mc5-gfx90c) echo minicpm5-gfx90c ;;
+    ling|ling-tiny|ling-gfx90c) echo ling-tiny-gfx90c ;;
     minicpm-nothink|mc5-nothink) echo minicpm5-nothink ;;
     *) echo "$1" ;;
   esac

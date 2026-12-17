@@ -235,13 +235,36 @@ void BailingMoe3::load_card_rows(const uint8_t* src, int64_t from, int64_t count
 
 void BailingMoe3::kda(Block& B, int n) {
     const size_t d = (size_t) n * d_inner_;
-    lin(B.wq, xn_, proj_, n, xq_);
-    lin(B.wk, xn_, proj_ + d, n, xq_);
-    lin(B.wv, xn_, proj_ + 2 * d, n, xq_);
-    lin(B.f_a, xn_, g1_, n, xq_);
+    if (n == 1 && kernels::native_mmvq_supported((int) B.wq.type)) {
+        // Fuse all KDA input projections that share xq_, shape (n_embd -> d_inner), and quant type into one slots launch.
+        const Dev* devs[5] = {&B.wq, &B.wk, &B.wv, &B.f_a, &B.g_a};
+        float* outs[5] = {proj_, proj_ + d, proj_ + 2 * d, g1_, g2_};
+        kernels::MmvqSlots slots{};
+        int count = 0;
+        bool batched_mask[5] = {};
+        const int t0 = (int) B.wq.type;
+        for (int i = 0; i < 5; ++i) {
+            if ((int) devs[i]->type == t0 && devs[i]->n_in == n_embd_ && devs[i]->n_out == d_inner_) {
+                slots.w[count] = devs[i]->p;
+                slots.x[count] = xq_;
+                slots.y[count] = outs[i];
+                batched_mask[i] = true;
+                ++count;
+            }
+        }
+        bool ok = count > 1 && kernels::native_mmvq_slots(t0, slots, count, n_embd_, d_inner_, st_);
+        for (int i = 0; i < 5; ++i) {
+            if (!ok || !batched_mask[i]) lin(*devs[i], xn_, outs[i], 1, xq_);
+        }
+    } else {
+        lin(B.wq, xn_, proj_, n, xq_);
+        lin(B.wk, xn_, proj_ + d, n, xq_);
+        lin(B.wv, xn_, proj_ + 2 * d, n, xq_);
+        lin(B.f_a, xn_, g1_, n, xq_);
+        lin(B.g_a, xn_, g2_, n, xq_);
+    }
     add_bias(fp(B.dt_b), g1_, d_inner_, n, st_);
     lin(B.beta, xn_, beta_, n, xq_);
-    lin(B.g_a, xn_, g2_, n, xq_);
 
     if (rows_of_) {
         float* one = proj_ + 3 * d;
@@ -316,10 +339,14 @@ void BailingMoe3::mla(Block& B, int64_t pos, int n) {
     // 2. Latent KV: kv_a -> [rms_norm(kv_c (512)), rope(k_pe (64))] -> fp16 cache
     lin(B.kv_a, xn_, kv_all_, n, xq_);
     dsv4_rope(kv_all_, kv_all_, kv_dim_, 1, kv_rank_, n_rot_, rope_, pos, 1, n, false, rms_eps_, false, st_);
-    ck(cudaMemcpy2DAsync(kv_tmp_, (size_t) kv_rank_ * sizeof(float), kv_all_, (size_t) kv_dim_ * sizeof(float),
-                         (size_t) kv_rank_ * sizeof(float), (size_t) n, cudaMemcpyDeviceToDevice, cs(st_)),
-       "mla kv_c extract");
-    rms_norm(kv_tmp_, fp(B.kv_a_norm), kv_all_, kv_rank_, n, rms_eps_, st_, kv_dim_);
+    if (n == 1) {
+        rms_norm(kv_all_, fp(B.kv_a_norm), kv_all_, kv_rank_, 1, rms_eps_, st_);
+    } else {
+        ck(cudaMemcpy2DAsync(kv_tmp_, (size_t) kv_rank_ * sizeof(float), kv_all_, (size_t) kv_dim_ * sizeof(float),
+                             (size_t) kv_rank_ * sizeof(float), (size_t) n, cudaMemcpyDeviceToDevice, cs(st_)),
+           "mla kv_c extract");
+        rms_norm(kv_tmp_, fp(B.kv_a_norm), kv_all_, kv_rank_, n, rms_eps_, st_, kv_dim_);
+    }
     store_f16(kv_all_, B.lat, kv_dim_, pos, n, st_);
 
     // 3. Causal MQA attention over cached latents (dim = 576; first 512 dims of output are the weighted V latents)
@@ -404,8 +431,21 @@ bool BailingMoe3::route_card(int il, int n, int32_t* ids, float* w) {
 }
 
 void BailingMoe3::moe_shared(const Layer& L, int il, int n) {
-    lin(L.sh_gate, xn_, g_, n, xq_);
-    lin(L.sh_up, xn_, u_, n, xq_);
+    bool fused = false;
+    if (n == 1 && L.sh_gate.type == L.sh_up.type && L.sh_gate.n_out == L.sh_up.n_out &&
+        kernels::native_mmvq_supported((int) L.sh_gate.type)) {
+        kernels::MmvqSlots slots{};
+        slots.w[0] = L.sh_gate.p;
+        slots.w[1] = L.sh_up.p;
+        slots.x[0] = slots.x[1] = xq_;
+        slots.y[0] = g_;
+        slots.y[1] = u_;
+        fused = kernels::native_mmvq_slots((int) L.sh_gate.type, slots, 2, n_embd_, (int) L.sh_gate.n_out, st_);
+    }
+    if (!fused) {
+        lin(L.sh_gate, xn_, g_, n, xq_);
+        lin(L.sh_up, xn_, u_, n, xq_);
+    }
     swiglu_clamp(g_, u_, h_, n * L.sh_gate.n_out, clamp_shexp_[(size_t) il], st_);
     lin(L.sh_down, h_, fo_, n);
 }
