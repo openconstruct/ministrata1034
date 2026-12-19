@@ -337,6 +337,8 @@ public:
     /// when the layer-major walk does not apply (then nothing was read; the caller reads the prompts one by one).
     bool run_multi(const std::vector<Seg>& segs, std::string& err);
 
+    void set_lm_borrow(void* ptr, uint64_t bytes) { lm_borrow_ = ptr; lm_borrow_bytes_ = bytes; }
+
     bool layer_major_mid() const {
         const Prefill* p = this;
         while (p->next_ != nullptr) p = p->next_;
@@ -359,7 +361,9 @@ private:
     void lm_release();
     bool lm_mid_ = false;
     bool lm_force_ = false;        ///< run_multi: the walk even for a short total
-    bool lm_by_default_ = false;   ///< the walk is on because nothing was set (a wider VRAM margin, the measured super-chunk size)
+    bool lm_by_default_ = false;
+    void* lm_borrow_ = nullptr;
+    uint64_t lm_borrow_bytes_ = 0;   ///< the walk is on because nothing was set (a wider VRAM margin, the measured super-chunk size)
     int ring_room_ = 0;                              ///< set_ring_room (this instance's, and it survives `reset`)
     void* ring_room_base_ = nullptr;                 ///< set_ring_room_base: the bytes the room's slots are
     uint64_t ring_room_bytes_ = 0;

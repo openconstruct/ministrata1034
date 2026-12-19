@@ -19868,10 +19868,24 @@ int main(int argc, char** argv) {
                                              std::chrono::duration<double, std::milli>(Clock::now() - t_rl).count());
                         }
                     }
+                    p.sp->set_lm_borrow(nullptr, 0);
+                    int32_t evict_from = first;
+                    static const bool lm_borrow_on = [] {
+                        const char* v = std::getenv("STRATA_LM_BORROW");
+                        return v != nullptr && v[0] == '1';
+                    }();
+                    if (lm_borrow_on && tokens > want_p && first > 32 && p.cache != nullptr) {
+                        const int32_t lm_first = 32;
+                        const uint64_t lm_bytes = (uint64_t) ((uint8_t*) p.cache->device_slot(first) - (uint8_t*) p.cache->device_slot(lm_first));
+                        if (lm_bytes >= (64ull << 20)) {
+                            p.sp->set_lm_borrow(p.cache->device_slot(lm_first), lm_bytes);
+                            evict_from = lm_first;
+                        }
+                    }
                     for (int64_t l = p.lb; l < p.le; ++l)              // THIS participant's layers only
                         for (int64_t ex = 0; ex < g.n_expert; ++ex) {
                             const size_t i = (size_t) (l * g.n_expert + ex);
-                            if (host_res[i] >= first) {
+                            if (host_res[i] >= evict_from) {
                                 p.lent.emplace_back((int32_t) i, host_res[i]);
                                 host_res[i] = strata::core::kNotResident;
                                 any = true;
