@@ -19874,7 +19874,7 @@ int main(int argc, char** argv) {
                         const char* v = std::getenv("STRATA_LM_BORROW");
                         return v != nullptr && v[0] == '1';
                     }();
-                    if (lm_borrow_on && tokens > want_p && first > 32 && p.cache != nullptr) {
+                    if (lm_borrow_on && tokens >= 3072 && tokens > want_p && first > 32 && p.cache != nullptr) {
                         const int32_t lm_first = 32;
                         const uint64_t lm_bytes = (uint64_t) ((uint8_t*) p.cache->device_slot(first) - (uint8_t*) p.cache->device_slot(lm_first));
                         if (lm_bytes >= (64ull << 20)) {
