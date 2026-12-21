@@ -146,28 +146,6 @@ QWEN2_PATTERN = (
 # and its runs of newlines first, and each of those by Qwen 2's pattern.
 LAGUNA_SEQUENCE = (r"[^\n]+|[\n]+", QWEN2_PATTERN)
 
-# The `mellum2` pre-tokenizer (JetBrains' Mellum 2 / 2.1), llama.cpp's LLAMA_VOCAB_PRE_TYPE_MELLUM2: the two
-# StarCoder-family patterns one after the other, each splitting every piece the one before left - so runs of
-# digits are cut one digit at a time, and the general word / contraction / punctuation pattern sees the rest.
-MELLUM2_SEQUENCE = (
-    r"\p{N}",
-    r"'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)",
-)
-
-# The `minicpm5` pre-tokenizer (OpenBMB's MiniCPM5), llama.cpp's LLAMA_VOCAB_PRE_TYPE_MINICPM5: digits cut three at a
-# time first, then Qwen 2's pattern with whole runs of digits (`\p{N}+`); a whole word that is a token is that token
-# (ignore_merges).
-MINICPM5_SEQUENCE = (
-    r"\p{N}{1,3}",
-    r"(?:'[sS]|'[tT]|'[rR][eE]|'[vV][eE]|'[mM]|'[lL][lL]|'[dD])"
-    r"|[^\r\n\p{L}\p{N}]?\p{L}+"
-    r"|\p{N}+"
-    r"| ?[^\s\p{L}\p{N}]+[\r\n]*"
-    r"|\s*[\r\n]+"
-    r"|\s+(?!\S)"
-    r"|\s+",
-)
-
 # The `inkling2` pre-tokenizer (Thinking Machines' Inkling 2), llama.cpp's LLAMA_VOCAB_PRE_TYPE_GPT4O: a word with
 # its capitals first or its small letters first, an English contraction kept on it, digits three at a time.
 GPT4O_PATTERN = (
@@ -184,8 +162,8 @@ PRE_PATTERNS = {"glm4": GLM4_PATTERN, "glm5": GLM4_PATTERN,   # every other name
                 "gemma4": GEMMA4_PATTERN, "lfm2": GLM4_PATTERN, "kolibri1": QWEN2_PATTERN,
                 "qwen2": QWEN2_PATTERN, "inkling2": GPT4O_PATTERN}
 PRE_SEQUENCES = {"joyai-llm": DEEPSEEK3_SEQUENCE, "deepseek-v3": DEEPSEEK3_SEQUENCE, "flint": FLINT_SEQUENCE,
-                 "laguna": LAGUNA_SEQUENCE, "mellum2": MELLUM2_SEQUENCE, "minicpm5": MINICPM5_SEQUENCE}
-IGNORE_MERGES = ("glm4", "glm5", "lfm2", "minicpm5")
+                 "laguna": LAGUNA_SEQUENCE}
+IGNORE_MERGES = ("glm4", "glm5", "lfm2")
 RAW = ("gemma4",)                      # vocabularies of UTF-8 pieces
 MODELS = {"gpt2": None, "gemma4": "gemma4"}   # tokenizer.ggml.model -> the pre-tokenizer it implies, if any
 
@@ -713,7 +691,6 @@ def extract(gguf_path, out_dir) -> dict:
         "pre_pattern": tk.pre_pattern,
         "pre_sequence": list(tk.pre_sequence) if tk.pre_sequence else None,
         "pre_pattern_source": "llama.cpp src/llama-vocab.cpp (LLAMA_VOCAB_PRE_TYPE_GEMMA4)" if tk.raw
-                              else "llama.cpp src/llama-vocab.cpp (LLAMA_VOCAB_PRE_TYPE_MELLUM2)" if tk.pre == "mellum2"
                               else "llama.cpp src/llama-vocab.cpp (LLAMA_VOCAB_PRE_TYPE_DEEPSEEK3_LLM)"
                               if tk.pre_sequence
                               else "llama.cpp src/llama-vocab.cpp (LLAMA_VOCAB_PRE_TYPE_CHATGLM4)" if tk.ignore_merges

@@ -1,7 +1,8 @@
 #!/bin/bash
 # run_final_evals.sh - quality evals of the final candidate configs (rocBLAS table all; Qwen4 + few-row experts + MTP drafter)
-cd /home/jerr/mellum1034/terminal
-for c in strata-qwen4-nothink strata-qwen4 strata-mellum-instruct strata-mellum-think strata-minicpm5 strata-minicpm5-nothink; do
+ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"   # the ministrata checkout
+cd "$ROOT/terminal"
+for c in strata-swift-64k; do
   echo "=== $c $(date +%T)"
   .venv/bin/python serve/server.py --engine strata --config $c.json --port 8080 --host 127.0.0.1 > ../tune/logs/$c-final.server.log 2>&1 &
   SP=$!

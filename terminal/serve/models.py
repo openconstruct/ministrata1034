@@ -34,8 +34,6 @@ BACKENDS = {
     "flint": "flint",
     "kolibri1": "kolibri1",
     "laguna": "laguna",
-    "mellum": "mellum",
-    "minicpm5_moe": "minicpm5_moe",   # run by the laguna engine (no q/k norms, sigmoid gate)
     "inkling2_loop": "inkling2_loop",
 }
 # a routed expert's tensors: they stay in the file and are held in VRAM as far as it has room

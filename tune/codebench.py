@@ -4,7 +4,7 @@
     tune/codebench.py "Write a Python function that ..."          prompt as an argument
     tune/codebench.py -f task.md                                   prompt from a file
     tune/codebench.py                                              prompt typed in (end with Ctrl-D)
-    tune/codebench.py -m qwen4,mellum-think -f task.md             only some models
+    tune/codebench.py -m swift-64k,swift-64k-ft -f task.md             only some models
     tune/codebench.py --list                                       the model names
 
 Output: tune/codebench/<date>-<time>-<slug>/
@@ -12,7 +12,7 @@ Output: tune/codebench/<date>-<time>-<slug>/
     <model>.md                the answer (its thinking, if any, in a collapsed block above it)
     <model>.code.<ext>        the code blocks of the answer, concatenated (for diff / running)
     summary.md                one row per model: tokens, prefill and decode tok/s, wall time, finish reason
-Compare two answers with:  diff -u tune/codebench/<run>/qwen4.code.py tune/codebench/<run>/minicpm5.code.py
+Compare two answers with:  diff -u tune/codebench/<run>/swift-64k.code.py tune/codebench/<run>/swift-64k-ft.code.py
 
 Each model's server is started from its run config (terminal/strata-*.json) on port 8080, asked once, and stopped before
 the next one starts, since there is one GPU. A server already on the port is refused (stop it first) unless --use-running.
@@ -37,17 +37,8 @@ TERM = ROOT / "terminal"
 PY = TERM / ".venv" / "bin" / "python"
 PORT = 8080
 
-# name -> run config.  Default set: one config per model plus the Mellum instruct/thinking split.
-MODELS = {
-    "mellum-instruct": "strata-mellum-instruct.json",
-    "mellum-think": "strata-mellum-think.json",
-    "minicpm5": "strata-minicpm5.json",
-    "minicpm5-nothink": "strata-minicpm5-nothink.json",
-    "qwen4": "strata-qwen4.json",
-    "qwen4-nothink": "strata-qwen4-nothink.json",
-    "qwen4-64k": "strata-qwen4-64k.json",
-}
-DEFAULT = ["mellum-instruct", "mellum-think", "minicpm5", "qwen4"]
+MODELS = {"swift-64k": "strata-swift-64k.json", "swift-64k-ft": "strata-swift-64k-ft.json"}
+DEFAULT = ["swift-64k"]
 
 
 def up(timeout: float = 2.0) -> bool:

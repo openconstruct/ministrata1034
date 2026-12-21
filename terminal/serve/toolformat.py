@@ -6,7 +6,6 @@ that says "this model writes XML calls" and the parser the server picks cannot d
     xml   `<tool_call>` around `<function=NAME>` and `<parameter=NAME>` blocks (Qwen3.6, Qwen3.8-Flash-Next: every template PolyStrata ships)
     json  `<tool_call>` around a JSON object `{"name": ..., "arguments": {...}}` (Qwen3, Hermes)
     dsml  DeepSeek-V4's `<｜DSML｜...>` blocks
-    minicpm5  OpenBMB MiniCPM5's `<function name="NAME"><param name="K">V</param></function>` (serve/minicpm5_dialect.py translates it to the xml form)
     hy4   Tencent Hy4-Flash's `<tool_calls:opensource>` / `<arg_key:opensource>` tagged tokens (serve/hy4_dialect.py translates them to the xml form)
     none  the template has no tool section
     other the template documents tools in a form this module does not know
@@ -28,8 +27,6 @@ def tool_format(source: str) -> str:
         return "dsml"
     if _HY4 in source:
         return "hy4"
-    if '<function name="' in source and '<param name="' in source:
-        return "minicpm5"
     has_call = "<tool_call>" in source
     if has_call and _XML_OPEN.search(source) and "<parameter=" in source:
         return "xml"

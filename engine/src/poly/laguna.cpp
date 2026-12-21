@@ -2,8 +2,6 @@
 // (src/models/laguna.cpp) and its rope: llama_model_laguna::get_rope_params(), llama-context.cpp's YaRN factor
 // and ggml's rope_yarn().  The caches, the window rings and the MoE are Flint's (flint.cpp), which this
 // architecture shares but for the sinks.
-// MiniCPM5 MoE (minicpm5_moe) is this layer without the query and key norms and with a sigmoid gate: its reference
-// is llama.cpp's src/models/minicpm5-moe.cpp.
 #include "laguna.hpp"
 
 #include "runtime.hpp"
@@ -43,11 +41,6 @@ void Laguna::begin_pass() { blocks_.assign(layers_.size(), Block{}); }
 
 void Laguna::load_geometry() {
     load_shape();
-    // minicpm5_moe: no query or key norms, a sigmoid on the attention's gate; the rest as Laguna M.1 (no window)
-    const MetaValue* arch = gg_->get("general.architecture");
-    const bool minicpm5 = arch && arch->type == MetaType::STRING && arch->s == "minicpm5_moe";
-    sigmoid_gate_ = minicpm5;
-    qk_norm_ = !minicpm5;
     auto find = [&](const char* key) { return meta_in(*gg_, key); };
     auto need = [](bool ok, const char* what) {
         if (!ok) throw std::runtime_error(std::string("unsupported model: ") + what);
@@ -187,10 +180,8 @@ void Laguna::load_layer(int il) {
     B.wk = mat("attn_k.weight", n_embd_, (int64_t) n_kv_ * head_dim_);
     B.wv = mat("attn_v.weight", n_embd_, (int64_t) n_kv_ * head_dim_);
     B.wg = mat("attn_gate.weight", n_embd_, B.n_gate);
-    if (qk_norm_) {
-        B.q_norm = f32("attn_q_norm.weight", head_dim_);
-        B.k_norm = f32("attn_k_norm.weight", head_dim_);
-    }
+    B.q_norm = f32("attn_q_norm.weight", head_dim_);
+    B.k_norm = f32("attn_k_norm.weight", head_dim_);
     B.wo = mat("attn_output.weight", (int64_t) B.n_head * head_dim_, n_embd_);
     if (il < n_dense_) {
         B.ffn_gate = mat("ffn_gate.weight", n_embd_, n_ff_);
@@ -458,15 +449,9 @@ void Laguna::store(const float* x, const Block& B, int64_t pos, int n, bool valu
     if (head < n) store_f16(x + (size_t) head * width, cache, width, 0, n - head, st_);
 }
 
-// A head's norm and its turn, the layer's kind: a full layer of a scaled file by YaRN, else plain RoPE.  Without
-// the norms (minicpm5_moe) only the turn: eps < 0 tells the kernel so.
+// A head's norm and its turn, the layer's kind: a full layer of a scaled file by YaRN, else plain RoPE.
 void Laguna::rope_heads(const Block& B, const float* x, const Dev& norm, float* y, int heads, int64_t pos, int rows,
                   const long long* at) {
-    if (!qk_norm_) {
-        if (B.yarn) throw std::runtime_error("strata-poly: a YaRN turn without the head norms has no kernel");
-        return head_norm_rope(x, head_dim_, nullptr, y, head_dim_, heads, B.n_rot, B.theta, pos, rows, -1.f, st_,
-                              nullptr, nullptr, 1, at);
-    }
     if (B.yarn)
         return head_norm_rope_yarn(x, head_dim_, fp(norm), y, head_dim_, heads, B.n_rot, B.theta, pos, rows, rms_eps_,
                                    st_, yarn_, at);
@@ -477,13 +462,6 @@ void Laguna::rope_heads(const Block& B, const float* x, const Dev& norm, float* 
 // The attention's output times the softplus of the gate (gate_, computed from the layer's normed input next to the
 // queries): a gate a head broadcast over its values, or one a value.
 void Laguna::gate(const Block& B, int n) {
-    if (sigmoid_gate_) {   // minicpm5_moe: attn_out * sigmoid(gate), the same broadcast
-        if (B.n_gate == B.n_head)
-            mul_sigmoid(att_, gate_, head_dim_, n * B.n_head, 1, true, st_);
-        else
-            mul_sigmoid(att_, gate_, B.n_head * head_dim_, n, B.n_gate, false, st_);
-        return;
-    }
     if (B.n_gate == B.n_head)
         mul_softplus(att_, gate_, head_dim_, n * B.n_head, 1, true, st_);
     else

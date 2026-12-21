@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # install.sh - set up ministrata-1034 on a fresh machine (Linux, ROCm, RX 6500M / gfx1034 class GPU).
 #
-#   ./install.sh                         everything: venv, both engines, all models (~54 GB download)
-#   ./install.sh --models mellum         only some models: mellum-instruct, mellum-think, minicpm5, qwen4
-#                                        (comma list; "mellum" = both Mellums; "none" = skip downloads)
+#   ./install.sh                         build Swift and fetch IQ2_S + Q8 n-grams
+#   ./install.sh --models none           use the existing local files
 #   ./install.sh --no-build              skip the engine builds (e.g. already built)
 #   ./install.sh --no-link               do not symlink `ministrata` into ~/.local/bin
 #
@@ -28,10 +27,15 @@ warn() { printf '\033[33m!! %s\033[0m\n' "$*" >&2; }
 die()  { printf '\033[31mxx %s\033[0m\n' "$*" >&2; exit 1; }
 
 # ---------------------------------------------------------------- 1. checks
+case "$MODELS" in all|swift|swift-64k|none) ;; *) die "Choose swift or none for --models" ;; esac
 step "checks"
 command -v python3 >/dev/null || die "python3 missing (apt install python3 python3-venv)"
 command -v curl >/dev/null || die "curl missing"
 ROCM="${ROCM_PATH:-}"
+SDK_PY="$HOME/.local/opt/therock-10.2/bin/python"
+if [ -z "$ROCM" ] && [ -x "$SDK_PY" ]; then
+  ROCM="$("$SDK_PY" -m rocm_sdk path --root)"
+fi
 if [ -z "$ROCM" ]; then
   for d in /opt/rocm $(ls -d /opt/rocm-* /usr/lib/rocm 2>/dev/null | sort -r); do
     [ -d "$d/lib/cmake/hip" ] && { ROCM="$d"; break; }
@@ -40,7 +44,7 @@ fi
 [ -n "$ROCM" ] || die "ROCm not found (set ROCM_PATH). Needs HIP + rocBLAS."
 export ROCM_PATH="$ROCM"
 echo "ROCm: $ROCM"
-GPU="$("$ROCM/bin/rocminfo" 2>/dev/null | grep -m1 -o 'gfx10[0-9][0-9]' || true)"
+GPU="${GPU_ARCH:-$("$ROCM/bin/rocminfo" 2>/dev/null | grep -m1 -o 'gfx10[0-9][0-9]' || true)}"
 echo "GPU:  ${GPU:-not seen by rocminfo}"
 case "$GPU" in
   gfx1034) ;;
@@ -60,99 +64,61 @@ echo "ok: $("$PY" --version)"
 
 # ---------------------------------------------------------------- 3. engines
 if [ "$BUILD" = 1 ]; then
-  step "build engines (10-30 min the first time)"
-  "$ROOT/build.sh" all
+  step "build Swift engine"
+  "$ROOT/build.sh" swift
+fi
+
+# ---------------------------------------------------------------- 3b. rocBLAS kernels for this GPU
+# ROCm 7.x's rocBLAS ships no gfx1034 kernels (the engine aborts at load: "Cannot read TensileLibrary.dat ... gfx1034").
+# Then build-rocblas.sh builds the same rocBLAS with them into ~/.local/opt, and the run configs load it first.
+ARCH="${GPU_ARCH:-gfx1034}"; EXTRA_LIB=""
+if ! ls "$ROCM"/lib/rocblas/library/TensileLibrary*_"$ARCH".dat >/dev/null 2>&1; then
+  EXTRA_LIB="$HOME/.local/opt/rocblas-$ARCH/install/lib"
+  if [ ! -f "$EXTRA_LIB/rocblas/library/TensileLibrary_lazy_$ARCH.dat" ]; then
+    if [ "$BUILD" = 1 ]; then
+      step "rocBLAS for $ARCH (ROCm's has no $ARCH kernels; 10-60 min the first time)"
+      GPU_ARCH="$ARCH" "$ROOT/build-rocblas.sh"
+    else
+      warn "ROCm's rocBLAS has no $ARCH kernels and none is built: run ./build-rocblas.sh (models will not start)"
+      EXTRA_LIB=""
+    fi
+  fi
+  [ -n "$EXTRA_LIB" ] && RB="$(ls "$EXTRA_LIB"/librocblas.so.*.* 2>/dev/null | head -1 || true)"
 fi
 
 # ---------------------------------------------------------------- 4. models
-want() {  # want <manifest key>
-  [ "$MODELS" = all ] && return 0
-  local m; IFS=',' read -ra L <<<"$MODELS"
-  for m in "${L[@]}"; do
-    case "$m" in "$1") return 0 ;; mellum) case "$1" in mellum-*) return 0 ;; esac ;; esac
-  done; return 1
-}
-fetch() {  # fetch <repo> <file in repo> <local path under models/> <sha256 or -> <size or ->
-  local repo="$1" file="$2" dst="$M/$3" sha="$4" size="$5"
-  mkdir -p "$(dirname "$dst")"
-  if [ -f "$dst" ]; then
-    if [ "$sha" != - ] && [ -f "$dst.ok" ]; then echo "have $3"; return; fi
-    if [ "$sha" != - ]; then
-      echo "     checking sha256 of existing $3..."
-      if echo "$sha  $dst" | sha256sum -c --quiet - 2>/dev/null; then touch "$dst.ok"; echo "have $3"; return; fi
-    fi
-    if [ "$sha" = - ] && [ "$(stat -c %s "$dst")" = "$size" ]; then echo "have $3"; return; fi
-  fi
-  echo "get  $repo/$file -> models/$3"
-  local auth=(); [ -n "${HF_TOKEN:-}" ] && auth=(-H "Authorization: Bearer $HF_TOKEN")
-  [ -f "$dst" ] && mv "$dst" "$dst.part"
-  curl -fL --retry 5 -C - "${auth[@]}" -o "$dst.part" "https://huggingface.co/$repo/resolve/main/$file"
-  if [ "$size" != - ] && [ "$(stat -c %s "$dst.part")" != "$size" ]; then die "$3: size mismatch (expected $size)"; fi
-  if [ "$sha" != - ]; then
-    echo "     checking sha256..."
-    echo "$sha  $dst.part" | sha256sum -c --quiet - || die "$3: sha256 mismatch - delete $dst.part and retry"
-    touch "$dst.ok"
-  fi
-  mv "$dst.part" "$dst"
-}
 if [ "$MODELS" != none ]; then
-  step "models (see models.manifest.json)"
-  FREE_GB=$(( $(df --output=avail -k "$ROOT" | tail -1) / 1024 / 1024 ))
-  echo "free disk: ${FREE_GB} GB (all models need ~54 GB + ~2 GB for the Qwen4 pack)"
-  while IFS=$'\t' read -r key repo file local sha size; do
-    want "$key" && fetch "$repo" "$file" "$local" "$sha" "$size"
-  done < <("$PY" - "$ROOT/models.manifest.json" <<'EOF'
-import json, sys
-for key, files in json.load(open(sys.argv[1])).items():
-    if key.startswith("_"): continue
-    for f in files:
-        print("\t".join([key, f["repo"], f["file"], f["local"], f.get("sha256", "-"), str(f.get("size", "-"))]))
-EOF
-)
+  step "download and verify Swift"
+  "$ROOT/scripts/download-models.sh"
 fi
 
-# ---------------------------------------------------------------- 5. qwen4 pack (dense tensors + MTP drafter)
-Q1="$M/qwen4/Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf"
+# ---------------------------------------------------------------- 5. Swift pack (dense tensors + MTP drafter)
+Q1="$M/swift/Swift-Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf"
 if [ -f "$Q1" ]; then
-  step "qwen4 pack"
+  step "Swift pack"
   cd "$T"
-  if [ ! -f "$M/packs/qwen4/dense.bin" ]; then
+  if [ ! -f "$M/packs/swift/dense.bin" ]; then
     echo "iq_pack (a few minutes)..."
-    "$PY" tools/iq_pack.py --gguf "$Q1" --out "$M/packs/qwen4" --compat-bf16
+    "$PY" tools/iq_pack.py --gguf "$Q1" --out "$M/packs/swift" --compat-bf16 --experts-bin
   else echo "have dense.bin"; fi
-  if [ ! -d "$M/packs/qwen4/mtp" ] || [ -z "$(ls -A "$M/packs/qwen4/mtp")" ]; then
+  if [ ! -d "$M/packs/swift/mtp" ] || [ -z "$(ls -A "$M/packs/swift/mtp")" ]; then
     echo "MTP drafter (~30 s)..."
-    "$PY" tools/mtp_rt_gguf.py --gguf "$Q1" --out "$M/packs/qwen4/mtp"
+    "$PY" tools/mtp_rt_gguf.py --gguf "$Q1" --out "$M/packs/swift/mtp"
   else echo "have mtp drafter"; fi
   cd "$ROOT"
 fi
 
 # ---------------------------------------------------------------- 6. point the run configs at this checkout
 step "run configs"
-"$PY" - "$ROOT" "$ROCM" <<'EOF'
-import json, os, sys
-root, rocm = sys.argv[1], sys.argv[2]
-names = ["mellum-instruct", "mellum-think", "minicpm5", "minicpm5-nothink", "qwen4", "qwen4-nothink", "qwen4-64k"]
-def fix(v, old):
-    if isinstance(v, str): return root + v[len(old):] if v == old or v.startswith(old + "/") else v
-    if isinstance(v, list): return [fix(x, old) for x in v]
-    if isinstance(v, dict): return {k: fix(x, old) for k, x in v.items()}
-    return v
-for n in names:
-    p = os.path.join(root, "terminal", f"strata-{n}.json")
-    d = json.load(open(p))
-    old = os.path.dirname(d["cwd"].rstrip("/"))          # the checkout the config was written in
-    d = fix(d, old)
-    d["lib_dirs"] = [os.path.join(rocm, "lib")]
-    json.dump(d, open(p, "w"), indent=1)
-    print(f"ok {os.path.basename(p)}" + (f"  (was {old})" if old != root else ""))
-EOF
+# terminal/configs/strata-*.json -> terminal/strata-*.json (a local rocBLAS build first on the library path)
+if [ -n "$EXTRA_LIB" ]; then "$PY" "$T/configs/render.py" --rocm "$ROCM" --lib "$EXTRA_LIB"
+else "$PY" "$T/configs/render.py" --rocm "$ROCM" --no-lib; fi
 # rocBLAS tuning table: only valid for the exact rocBLAS build it was made with
 if [ -n "$RB" ]; then
-  RBVER="$(strings "$RB" 2>/dev/null | grep -m1 -oE '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9a-f]{8,}' || true)"
-  TBL="$(ls "$T"/tools/hip/"${GPU_ARCH:-gfx1034}"-rocblas-*.txt 2>/dev/null | head -1 || true)"
-  if [ -n "$TBL" ] && [ -n "$RBVER" ] && ! grep -q "$RBVER" <<<"$TBL"; then
-    warn "rocBLAS here is $RBVER but the tuning table is $(basename "$TBL"): the engine will skip it"
+  RBVER="$(strings "$RB" 2>/dev/null | grep -m1 -oE '^[0-9]+\.[0-9]+\.[0-9]+\.[0-9a-f]{7,}' || true)"
+  TBL="$(ls "$T"/tools/hip/"$ARCH"-rocblas-*.txt 2>/dev/null || true)"      # one per rocBLAS build
+  if [ -n "$TBL" ] && [ -n "$RBVER" ] && ! grep -qF -- "-rocblas-$RBVER" <<<"$TBL"; then
+    warn "rocBLAS here is $RBVER and no $ARCH tuning table matches it: the engine will run without one"
     warn "(everything works, prefill ~12-37% slower). See README: 'rocBLAS tuning table'."
   fi
 fi
@@ -169,4 +135,4 @@ fi
 step "done"
 "$ROOT/ministrata" --list
 echo
-echo "start one:  ministrata mellum-instruct      (OpenAI API on http://0.0.0.0:8080/v1)"
+echo "start one:  ./ministrata swift      (OpenAI API on http://0.0.0.0:8080/v1)"

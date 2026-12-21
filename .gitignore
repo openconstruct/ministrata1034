@@ -1,10 +1,6 @@
+/models/
 # --- big / regenerable: never in git ---
 # model weights: install pulls them (models.manifest.json); our own quants go to Hugging Face
-models/*.gguf
-models/qwen4/
-models/minicpm5-src/
-models/packs/qwen4/dense.bin
-models/packs/qwen4/mtp/
 # build output (rebuild with build-sysrocm.sh / build-q4lite.sh)
 terminal/build*/
 terminal/engine-poly/strata-poly*
@@ -24,5 +20,15 @@ terminal/*.out
 tune/prof/
 tune/tb_runs/
 # install.sh download state
-models/**/*.ok
-models/**/*.part
+# run configs: rendered from terminal/configs/ by install.sh / ministrata (absolute paths for this machine)
+terminal/strata-*.json
+# written by iq_pack along with dense.bin
+
+# Local weights, experiments, logs and credentials
+.venv/
+tune/mtp/data/
+*.log
+*.log.*
+.env
+.env.*
+*.part

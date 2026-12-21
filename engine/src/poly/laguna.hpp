@@ -9,11 +9,6 @@
 // matrix.  The first layer's FFN is dense; the others' are routed experts with sigmoid gates, a selection bias and
 // weights made to sum to one and then scaled, beside an ungated shared expert.  The output matrix is a tensor of
 // its own.
-//
-// OpenBMB's MiniCPM5 MoE (llama.cpp architecture "minicpm5_moe", 15B-A2.5B) runs here too: the same layer without
-// the query and key norms and the window (every layer full, plain RoPE over the whole head), and a sigmoid in
-// place of the softplus on its gate (one a value).  The dense first layer, the router and the shared expert are
-// Laguna's (src/models/minicpm5-moe.cpp).
 #pragma once
 
 #include "engine.hpp"
@@ -87,8 +82,6 @@ private:
     float theta_full_ = 0, theta_swa_ = 0;    ///< and its rotary base, as theta_scale
     bool yarn_on_ = false;                    ///< the full layers turn by YaRN
     RopeYarn yarn_;
-    bool sigmoid_gate_ = false;   ///< minicpm5_moe: the attention's gate is a sigmoid, not a softplus
-    bool qk_norm_ = true;         ///< the queries and keys are normed a head (minicpm5_moe: they are not)
     bool w_norm_ = false;     ///< the picked experts' weights are made to sum to one
     float w_scale_ = 0;       ///< and then scaled by this, when it is not 0
     int window_ = 0;          ///< the tokens a window layer attends, the token itself among them; 0: no window layers

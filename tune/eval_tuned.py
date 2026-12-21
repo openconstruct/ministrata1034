@@ -1,35 +1,5 @@
-import gzip, json, re, subprocess, sys, time, urllib.request, urllib.error
-from pathlib import Path
-
-HOME = Path.home()
-T = HOME/"mellum1034"/"terminal"
-EVAL = HOME/"mellum-eval"
-sys.path.insert(0, str(T))
-import polystrata as ps
-
-MODELS = {
-    "jetbrains-IQ3_M": HOME/"ps/Mellum2.1-12B-A2.5B-Thinking-IQ3_M.gguf",
-    "bartowski-MTP-IQ3_XS": HOME/"ps/Mellum-bartowski-MTP-IQ3_XS.gguf",
-    "mradermacher-MTP-static-Q3_K_M": HOME/"mellum1034/models/Mellum2.1-Thinking-MTP-static-Q3_K_M.gguf",
-    "instruct-IQ3_M-imat": HOME/"mellum1034/models/Mellum2.1-Instruct-MTP-IQ3_M-imat.gguf",
-    "instruct-Q3_K_M-imat": HOME/"mellum1034/models/Mellum2.1-Instruct-MTP-Q3_K_M-imat.gguf",
-}
+import json, re, subprocess, sys, time, urllib.request, urllib.error
 HE_N, GSM_N = 40, 60
-
-# ---------------- data ----------------
-def load_humaneval(n):
-    p = EVAL/"harness/data/HumanEval.jsonl.gz"
-    rows = [json.loads(l) for l in gzip.open(p, "rt")]
-    return rows[:n]
-
-def load_gsm8k(n):
-    p = EVAL/"harness/data/gsm8k-test.jsonl"
-    rows = [json.loads(l) for l in open(p)]
-    out = []
-    for r in rows[:n]:
-        gold = r["answer"].split("####")[-1].strip().replace(",", "")
-        out.append({"q": r["question"], "gold": float(gold)})
-    return out
 
 FC = [
     ({"name": "get_weather", "description": "Get current weather for a city", "parameters": {"type": "object", "properties": {"city": {"type": "string"}, "units": {"type": "string", "enum": ["celsius", "fahrenheit"]}}, "required": ["city"]}},
@@ -41,7 +11,7 @@ FC = [
     ({"name": "set_timer", "description": "Set a countdown timer", "parameters": {"type": "object", "properties": {"minutes": {"type": "integer"}, "label": {"type": "string"}}, "required": ["minutes"]}},
      "Set a 25 minute timer for pasta", "set_timer", {"minutes": 25, "label": "pasta"}),
     ({"name": "search_web", "description": "Search the web", "parameters": {"type": "object", "properties": {"query": {"type": "string"}}, "required": ["query"]}},
-     "Search the web for 'llama.cpp mellum support'", "search_web", {"query": "llama.cpp mellum support"}),
+     "Search the web for 'llama.cpp Swift support'", "search_web", {"query": "llama.cpp Swift support"}),
     ({"name": "read_file", "description": "Read a file from disk", "parameters": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]}},
      "Read the file /home/jerr/notes.txt", "read_file", {"path": "/home/jerr/notes.txt"}),
     ({"name": "convert_currency", "description": "Convert an amount between currencies", "parameters": {"type": "object", "properties": {"amount": {"type": "number"}, "from": {"type": "string"}, "to": {"type": "string"}}, "required": ["amount", "from", "to"]}},
@@ -170,74 +140,3 @@ def run_fc(port, model):
     return {"passed": passed, "total": len(FC), "details": details}
 
 # ---------------- main ----------------
-def main():
-    names = sys.argv[1:] or list(MODELS)
-    he = load_humaneval(HE_N)
-    gsm = load_gsm8k(GSM_N)
-    base = json.load(open(T/"strata-mellum-think.json"))   # the tuned config (exe, env, tokenizer pack); context set back to 32K below
-    base["args"][base["args"].index("--max-context") + 1] = "32768"   # as the earlier evals ran
-    for name in names:
-        path = MODELS[name]
-        if not path.exists():
-            print(f"== {name}: file not present yet, skipped", flush=True)
-            continue
-        print(f"== {name}: {path}", flush=True)
-        import copy
-        cfg = copy.deepcopy(base)
-        cfg["args"][cfg["args"].index("--model") + 1] = str(path)
-        if "instruct" in name.lower():   # the Instruct GGUFs carry their own chat template: their own tokenizer pack
-            cfg["tokenizer"] = "/home/jerr/mellum1034/models/packs/instruct/tokenizer"
-            cfg.pop("reasoning_budget_tokens", None)
-            cfg["thinking"] = False   # its template has no thinking block: replies are text (server "thinking": false)
-        cfg["exe"] = "/home/jerr/mellum1034/terminal/build-tune/strata-poly"   # tuned: the new kernels
-        cfg["env"] = {**cfg.get("env", {}), "STRATA_HIP_SPLIT_ATTEND": "2", "STRATA_HIP_FA_PREFILL": "1", "STRATA_HIP_FA_DECODE": "2"}
-        cfg["model_name"] = "eval-" + name
-        cfg["display_name"] = "eval " + name
-        cfg["port"] = 8096
-        cfg["log"] = str(T/("strata-eval-%s-tuned.log" % name))
-        cfgp = T/("strata-eval-%s.json" % name)
-        json.dump(cfg, open(cfgp, "w"), indent=1)
-        result = {"model": name, "file": str(path), "size_gb": round(path.stat().st_size / 1e9, 2)}
-        t0 = time.time()
-        try:
-            entry = {"id": "eval-" + name, "config": str(cfgp), "context": 32768,
-                     "backend": "mellum", "quantization": name}
-            srv = ps.Server(entry, 8096, "", quiet=True)
-            try:
-                runs = [ps.run_once(srv, "short", ps.SHORT, 256)]
-                for n in (4000, 20000):
-                    for part in (1.0, 0.95, 0.9, 0.85):
-                        try:
-                            runs.append(ps.run_once(srv, f"long-{n}", ps.long_prompt(n, part), 256))
-                            break
-                        except urllib.error.HTTPError as e:
-                            if e.code != 400 or part == 0.85:
-                                raise
-                result["speed"] = runs
-                for r in runs:
-                    print("  speed %s: tokens=%s prefill=%s decode=%s mtp=%s" % (
-                        r["prompt"], r["prompt_tokens"], r["prefill_tok_s"], r["decode_tok_s"], r["mtp_acceptance"]), flush=True)
-                print("  -- humaneval", flush=True)
-                result["humaneval"] = run_humaneval(8096, entry["id"], he)
-                print("  -- gsm8k", flush=True)
-                result["gsm8k"] = run_gsm8k(8096, entry["id"], gsm)
-                print("  -- function calling", flush=True)
-                result["fc"] = run_fc(8096, entry["id"])
-            finally:
-                srv.close()
-        except SystemExit as e:
-            result["error"] = f"server failed: {e}"
-            print("  SERVER FAILED", e, flush=True)
-        except Exception as e:
-            result["error"] = f"{type(e).__name__}: {e}"
-            print("  ERROR", result["error"], flush=True)
-        finally:
-            cfgp.unlink(missing_ok=True)
-        result["wall_s"] = round(time.time() - t0)
-        out = EVAL/"results"/(name + "-mellum1034-tuned.json")
-        out.write_text(json.dumps(result, indent=1))
-        print(f"== {name} done in {result['wall_s']}s -> {out}", flush=True)
-    print("ALL DONE", flush=True)
-
-if __name__ == "__main__":
-    main()

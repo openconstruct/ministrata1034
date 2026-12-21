@@ -401,18 +401,12 @@ class PreTokenizerType(unittest.TestCase):
 
     def test_known_types(self):
         self.assertEqual(ST.pre_tokenizer_kind("qwen35"), "qwen35")
+        self.assertEqual(ST.pre_tokenizer_kind("qwen4"), "qwen35")
         self.assertEqual(ST.pre_tokenizer_kind("qwen2"), "qwen2")
         self.assertEqual(ST.pre_tokenizer_kind(None), "qwen35")
         self.assertEqual(ST.pre_tokenizer_kind(""), "qwen35")
         for p in ("deepseek3", "deepseek-v3", "deepseek-llm", "deepseek41"):
             self.assertEqual(ST.pre_tokenizer_kind(p), "deepseek3", p)
-
-    def test_mellum2_is_known_and_splits_digits_one_at_a_time(self):
-        # The Mellum 2 sequence (llama.cpp's LLAMA_VOCAB_PRE_TYPE_MELLUM2): the first pattern cuts a run of
-        # digits into single digits, the second (the general StarCoder-family pattern) sees what it left.
-        self.assertEqual(ST.pre_tokenizer_kind("mellum2"), "poly")
-        tk = ST.Tokenizer(["a", "b", "1", "2"], [], None, "mellum2")
-        self.assertEqual(tk._split("ab12"), ["ab", "1", "2"])
 
     def test_qwen2_and_qwen35_differ_on_combining_marks(self):
         # The two rules are identical except `p{M}`: a combining mark groups with the letters under qwen35
@@ -427,7 +421,7 @@ class PreTokenizerType(unittest.TestCase):
 
     def test_unknown_types_are_refused_with_the_name(self):
         self.assertEqual(ST.pre_tokenizer_kind("joyai-llm"), "poly")     # PolyStrata: DeepSeek V4 Flash's, split by its own rule
-        for p in ("qwen3", "qwen4", "default", "gpt2", "llama-bpe", "Qwen35", " qwen35"):
+        for p in ("qwen3", "unsupported-test-format", "default", "gpt2", "llama-bpe", "Qwen35", " qwen35"):
             with self.subTest(p):
                 self.assertIsNone(ST.pre_tokenizer_kind(p))
                 with self.assertRaises(ST.UnknownPreTokenizer) as cm:
@@ -442,7 +436,7 @@ class PreTokenizerType(unittest.TestCase):
         from gguf_writer import GGUFWriter
         w = GGUFWriter()
         w.add("tokenizer.ggml.model", "gpt2")
-        w.add("tokenizer.ggml.pre", "qwen4")
+        w.add("tokenizer.ggml.pre", "unsupported-test-format")
         w.add("tokenizer.ggml.tokens", ["a", "b"], "array:string")
         w.add("tokenizer.ggml.merges", ["a b"], "array:string")
         with tempfile.TemporaryDirectory() as d:

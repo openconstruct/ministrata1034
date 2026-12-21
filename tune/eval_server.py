@@ -6,7 +6,6 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import eval_tuned as E
-E.EVAL = HERE / "evaldata_root"            # load_* read EVAL/harness/data/...
 def _he(n):
     import gzip; return [json.loads(l) for l in gzip.open(HERE/"evaldata/HumanEval.jsonl.gz", "rt")][:n]
 def _gsm(n):

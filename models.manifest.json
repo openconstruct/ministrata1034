@@ -1,10 +1,21 @@
 {
- "_note": "Where install pulls each model file from. local = path under models/.",
- "mellum-instruct": [{"repo": "jerrimu/Mellum2.1-Instruct-IQ3", "file": "Mellum2.1-Instruct-MTP-IQ3_M-imat.gguf", "local": "Mellum2.1-Instruct-MTP-IQ3_M-imat.gguf", "sha256": "ac0bc80b5826f3da57065d11759cf2e64a329a90ce98605381d18683618bbfab"}],
- "mellum-think": [{"repo": "mradermacher/Mellum2.1-12B-A2.5B-Thinking-MTP-GGUF", "file": "Mellum2.1-12B-A2.5B-Thinking-MTP.Q3_K_M.gguf", "local": "Mellum2.1-Thinking-MTP-static-Q3_K_M.gguf", "size": 6549856256}],
- "minicpm5": [{"repo": "jerrimu/MiniCPM5-15B-A2.5B-IQ3", "file": "MiniCPM5-15B-A2.5B-IQ3_M-imat.gguf", "local": "MiniCPM5-15B-A2.5B-IQ3_M-imat.gguf", "sha256": "d281f1a2b22a1172e313faa01827c403b650d6c8ac22c8ee6d74ec2a768d5e08"}],
- "qwen4": [
-  {"repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF", "file": "Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf", "local": "qwen4/Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf", "size": 13386391840},
-  {"repo": "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF", "file": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf", "local": "qwen4/Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00002-of-00002.gguf", "size": 21760487616}],
- "_qwen4_after_download": ["terminal/tools/iq_pack.py (pack: dense.bin, tokenizer)", "terminal/tools/mtp_rt_gguf.py --gguf models/qwen4/...00001-of-00002.gguf --out models/packs/qwen4/mtp (34 s)"]
+  "swift": [
+    {
+      "repo": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "revision": "a8525bde2c99870b6a82ea348268cd88faad8403",
+      "file": "Swift-Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+      "local": "swift/Swift-Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf",
+      "size": 13386391776,
+      "sha256": "ede972df797c4b04be5bda5da2061659e2cd2254f02fdad20a13bde3e605c351",
+      "existing_sha256": "9c7e754f32a9b53441cf6daf02163a66f30d04cbab5c5c9ffee4b224e3308ef1"
+    },
+    {
+      "repo": "ukisai/Swift-Qwen4-35B-A3B-GSQ-RCO-GGUF",
+      "revision": "a8525bde2c99870b6a82ea348268cd88faad8403",
+      "file": "ngram/Qwen4-35B-A3B-ngram-Q8_0.gguf_file",
+      "local": "swift/Swift-Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00002-of-00002.gguf",
+      "size": 21760487616,
+      "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+    }
+  ]
 }

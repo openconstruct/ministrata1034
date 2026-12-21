@@ -2,7 +2,7 @@
 """tools/mtp_rt_gguf.py - the MTP draft layer's runtime files (what tools/mtp_rt.py writes) straight from a Qwen4 GGUF's
 in-file MTP layer (blk.N.nextn.*, llama.cpp's newer qwen4exp converter, e.g. the GSQ-RCO files), for `strata --mtp DIR`.
 
-    python tools/mtp_rt_gguf.py --gguf models/qwen4/Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf --out models/packs/qwen4/mtp
+    python tools/mtp_rt_gguf.py --gguf models/swift/Swift-Qwen4-35B-A3B-GSQ-RCO-IQ2_S-00001-of-00002.gguf --out models/packs/swift/mtp
 
 The engine must be built for the file's geometry (STRATA_GEOMETRY, e.g. q4_lite for the 35B-A3B: 2048 wide, 256 experts of
 512).  GGUF names -> the HF names the drafter reads (core/mtp.cpp):

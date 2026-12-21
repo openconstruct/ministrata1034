@@ -11,7 +11,6 @@
 #include "flint.hpp"
 #include "inkling2.hpp" // its kernels: inkling2.cu, and metal/src/poly/inkling.cpp on Metal
 #if !defined(STRATA_GPU_METAL)
-#include "mellum.hpp"   // CUDA and HIP: it shares Laguna's YaRN turn
 #include "laguna.hpp"   // CUDA and HIP: its YaRN turn and softplus gate have no Metal kernels yet
 #include "expert_card.hpp"
 #endif
@@ -1855,8 +1854,8 @@ std::unique_ptr<Engine> Engine::open(const Options& o) {
     // Clover is a qwen35moe model trained to also guess a block of tokens at once (Qwen35)
     const bool qwen35 = name == "qwen35moe" || name == "clover_moe";
     if (o.kv_format == KvFmt::kQ8_0 && !qwen35 && name != "kolibri1" && name != "flint" && name != "lfm2moe" &&
-        name != "laguna" && name != "mellum" && name != "minicpm5_moe")
-        throw std::runtime_error("--kv q8_0 is supported for qwen35moe, kolibri1, flint, lfm2moe, laguna, mellum and minicpm5_moe models in "
+        name != "laguna")
+        throw std::runtime_error("--kv q8_0 is supported for qwen35moe, kolibri1, flint, lfm2moe and laguna models in "
                                  "v1; this is a '" + name + "' model");
     // q4_0 is Qwen35's (the other architectures read a q8_0 cache, not this one, and would run fp16 without a word)
     if (o.kv_format == KvFmt::kQ4_0 && !qwen35)
@@ -1897,8 +1896,6 @@ std::unique_ptr<Engine> Engine::open(const Options& o) {
         if (name == "inkling2_loop") return std::make_unique<Inkling2>();
 #if !defined(STRATA_GPU_METAL)
         if (name == "laguna") return std::make_unique<Laguna>();
-        if (name == "minicpm5_moe") return std::make_unique<Laguna>();   // Laguna's layer, no q/k norms, sigmoid gate
-        if (name == "mellum") return std::make_unique<Mellum>();
 #endif
         // Unsloth's own layout of the model (loop_kv_res_query and the like): no public description of it to follow
         if (name == "inkling2")

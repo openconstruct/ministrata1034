@@ -127,19 +127,6 @@ class ChatTemplate:
                     "supports_system_role": "strata_caps_system" in render([{"role": "system", "content": "strata_caps_system"}, user]),
                     "supports_parallel_tool_calls": hy4_calls(2),
                     "supports_preserve_reasoning": "strata_caps_reasoning" in render(history, tools)}
-        if '<function name="' in self.source and '<param name="' in self.source:      # MiniCPM5 (serve/minicpm5_dialect.py)
-            def mc_calls(count):
-                calls = [{"name": f"strata_caps_call_{i}", "arguments": {"arg": f"strata_caps_arg_{i}"}} for i in range(count)]
-                messages = [user, {"role": "assistant", "content": "", "tool_calls": [{"function": call} for call in calls]}]
-                messages += [{"role": "tool", "content": f"strata_caps_result_{i}"} for i in range(count)] + [user]
-                prompt = render(messages, tools)
-                return all(f'<function name="strata_caps_call_{i}"><param name="arg">strata_caps_arg_{i}</param></function>' in prompt
-                           and f"strata_caps_result_{i}" in prompt for i in range(count))
-            return {"supports_tools": all(s in tool_prompt for s in ("strata_caps_call_0", "strata_caps_description", '<function name="')),
-                    "supports_tool_calls": mc_calls(1),
-                    "supports_system_role": "strata_caps_system" in render([{"role": "system", "content": "strata_caps_system"}, user]),
-                    "supports_parallel_tool_calls": mc_calls(2),
-                    "supports_preserve_reasoning": "strata_caps_reasoning" in render(history, tools)}
         return {"supports_tools": all(s in tool_prompt for s in
                                       ("strata_caps_call_0", "strata_caps_description", "<tool_call>", "<function=")),
                 "supports_tool_calls": calls_supported(1),
@@ -3533,33 +3520,10 @@ class Hy4OutputParser(OutputParser):
         return out + super().finish(reason)
 
 
-class MiniCPM5OutputParser(OutputParser):
-    """The parser for MiniCPM5: the model writes `<function name="NAME"><param name="K">V</param></function>` (CDATA for multi-line values) with no
-    `<tool_call>` wrapper; serve/minicpm5_dialect.py turns it into the form OutputParser reads as the text arrives, and everything else is OutputParser's."""
-
-    def __init__(self, thinking: bool = True, tools: list[dict] | None = None, stream_tools: bool = False,
-                 recover: bool = False, declared_only: bool = False, deferred: bool = False,
-                 call_format: str = "function", opened: bool = False):
-        super().__init__(thinking=thinking, tools=tools, stream_tools=stream_tools, recover=recover,
-                         declared_only=declared_only, deferred=deferred)
-        from serve import minicpm5_dialect
-        self._dialect = minicpm5_dialect.MiniCPM5Dialect()
-
-    def feed(self, delta: str) -> list[Event]:
-        return super().feed(self._dialect.feed(delta))
-
-    def finish(self, reason: str | None = None) -> list[Event]:
-        tail = self._dialect.feed("", final=True)
-        out = super().feed(tail) if tail else []
-        return out + super().finish(reason)
-
-
 def parser_for_template(source: str | None):
     """The OutputParser class for a chat template's text, by the tool-call form the template documents (serve/toolformat.py):
     the JSON form gets JsonOutputParser; the XML form every PolyStrata model ships with, templates without tools, and forms nothing
     here reads keep OutputParser (the same class as before this existed)."""
     from serve import toolformat
     kind = toolformat.tool_format(source or "")
-    if kind == "minicpm5":
-        return MiniCPM5OutputParser
     return Hy4OutputParser if kind == "hy4" else JsonOutputParser if kind == "json" else OutputParser
