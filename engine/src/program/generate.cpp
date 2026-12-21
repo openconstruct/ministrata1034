@@ -966,6 +966,7 @@ struct Options {
     /// (a smaller one only the experts it routes to), so a bigger chunk streams fewer bytes per token (the "ubatch"
     /// effect).
     bool prefill_auto = false;
+    std::string prefill_mode = "auto";   ///< auto | layer-major | chunked (v0.9: auto enables HIP layer-major borrow >=3072)
     /// #282, opt-in: the largest chunk `--prefill auto` may take - 8192 by default; `--prefill auto:16384` or
     /// `auto:32768` (or STRATA_PREFILL_AUTO_MAX) lets it go further, never past the context
     int64_t prefill_auto_max = 8192;
@@ -3925,6 +3926,13 @@ int main(int argc, char** argv) {
         else if (a == "--vram-reserve-mib") { o.vram_reserve_mib = std::atoi(next("--vram-reserve-mib")); o.vram_reserve_given = true; }
         else if (a == "--vram-reserve-later-mib")
             o.vram_reserve_later_mib = std::atoi(next("--vram-reserve-later-mib"));
+        else if (a == "--prefill-mode") {
+            o.prefill_mode = next("--prefill-mode");
+            if (o.prefill_mode != "auto" && o.prefill_mode != "layer-major" && o.prefill_mode != "chunked") {
+                std::fprintf(stderr, "strata: --prefill-mode must be auto, layer-major, or chunked (got %s)\n", o.prefill_mode.c_str());
+                return 2;
+            }
+        }
         else if (a == "--prefill") {
             const std::string v = next("--prefill");
             o.prefill_auto = v == "auto" || v.rfind("auto:", 0) == 0;
@@ -4853,6 +4861,29 @@ int main(int argc, char** argv) {
                 std::fprintf(stderr, "strata generate: %s\n", why.c_str());
                 return 1;
             }
+        }
+    }
+#endif
+#if defined(STRATA_USE_HIP)
+    {
+        auto set_if_unset = [](const char* k, const char* v) {
+            if (std::getenv(k) == nullptr) {
+#if defined(_WIN32)
+                _putenv_s(k, v);
+#else
+                setenv(k, v, 0);
+#endif
+            }
+        };
+        if (o.prefill_mode == "chunked") {
+            set_if_unset("STRATA_PREFILL_LAYER_MAJOR", "0");
+            set_if_unset("STRATA_LM_BORROW", "0");
+        } else if (o.prefill_mode == "auto" || o.prefill_mode == "layer-major") {
+            set_if_unset("STRATA_PREFILL_LAYER_MAJOR", "1");
+            set_if_unset("STRATA_LM_HIP", "1");
+            set_if_unset("STRATA_LM_BORROW", "1");
+            set_if_unset("STRATA_PREFILL_LM_R", "host");
+            set_if_unset("STRATA_PREFILL_LM_TOKENS", "8192");
         }
     }
 #endif
@@ -8896,8 +8927,13 @@ int main(int argc, char** argv) {
         // verifier warm up, ~245 MiB on every card measured) came out of the reserve, so a card ended 240 MiB under the reserve it was asked to
         // keep (459 MiB free at --vram-reserve-mib 700: under the 512 MiB line the serve check warns about, #2065).  The cache now leaves it too.
         // Not on a card that could not keep min_slots after it, and not under STRATA_DEFAULTS=026 (the v0.2.6 sizing).
+#if defined(STRATA_USE_HIP) && !defined(_WIN32)
+        const int64_t late_alloc_mib = (strata::qwen_defaults_026() || o.vram_reserve_given) ? 0 : strata::core::kLateAllocMib;
+#else
+        const int64_t late_alloc_mib = late_alloc_mib;
+#endif
         strata::core::AutoCacheSlots auto_slots = strata::core::auto_cache_slots(
-            (int64_t) free_b, reserve, blob, min_slots, strata::qwen_defaults_026() ? 0 : strata::core::kLateAllocMib);
+            (int64_t) free_b, reserve, blob, min_slots, late_alloc_mib);
         int64_t slots = auto_slots.slots;
         if (!profile.empty()) slots = std::min<int64_t>(slots, (int64_t) profile.size());
 #if defined(STRATA_GPU_METAL)
@@ -8952,7 +8988,7 @@ int main(int argc, char** argv) {
                              o.expert_cache, (long long) min_slots, (long long) kTightKeep);
                 min_slots = tight_min;
                 g_lend_keep = kTightKeep;
-                auto_slots = strata::core::auto_cache_slots((int64_t) free_b, reserve, blob, min_slots, strata::qwen_defaults_026() ? 0 : strata::core::kLateAllocMib);
+                auto_slots = strata::core::auto_cache_slots((int64_t) free_b, reserve, blob, min_slots, late_alloc_mib);
                 int64_t s3 = auto_slots.slots;
                 if (!profile.empty()) s3 = std::min<int64_t>(s3, (int64_t) profile.size());
                 o.expert_cache = (int) std::max<int64_t>(s3, 0);
@@ -9023,7 +9059,7 @@ int main(int argc, char** argv) {
             std::string herr;
             if (native_head.to_host(herr)) {
                 free_b = strata::core::device_free_bytes();
-                strata::core::AutoCacheSlots a2 = strata::core::auto_cache_slots((int64_t) free_b, reserve, blob, min_slots, strata::qwen_defaults_026() ? 0 : strata::core::kLateAllocMib);
+                strata::core::AutoCacheSlots a2 = strata::core::auto_cache_slots((int64_t) free_b, reserve, blob, min_slots, late_alloc_mib);
                 int64_t s4 = a2.slots;
                 if (!profile.empty()) s4 = std::min<int64_t>(s4, (int64_t) profile.size());
                 if (s4 < min_slots && o.vram_reserve_mib > kSmallReserveMib) {   // the reserve lowered for the smaller cache, as above
@@ -19863,10 +19899,24 @@ int main(int argc, char** argv) {
                                              std::chrono::duration<double, std::milli>(Clock::now() - t_rl).count());
                         }
                     }
+                    p.sp->set_lm_borrow(nullptr, 0);
+                    int32_t evict_from = first;
+                    static const bool lm_borrow_on = [] {
+                        const char* v = std::getenv("STRATA_LM_BORROW");
+                        return v != nullptr && v[0] == '1';
+                    }();
+                    if (lm_borrow_on && tokens >= 3072 && tokens > want_p && first > 32 && p.cache != nullptr) {
+                        const int32_t lm_first = 32;
+                        const uint64_t lm_bytes = (uint64_t) ((uint8_t*) p.cache->device_slot(first) - (uint8_t*) p.cache->device_slot(lm_first));
+                        if (lm_bytes >= (64ull << 20)) {
+                            p.sp->set_lm_borrow(p.cache->device_slot(lm_first), lm_bytes);
+                            evict_from = lm_first;
+                        }
+                    }
                     for (int64_t l = p.lb; l < p.le; ++l)              // THIS participant's layers only
                         for (int64_t ex = 0; ex < g.n_expert; ++ex) {
                             const size_t i = (size_t) (l * g.n_expert + ex);
-                            if (host_res[i] >= first) {
+                            if (host_res[i] >= evict_from) {
                                 p.lent.emplace_back((int32_t) i, host_res[i]);
                                 host_res[i] = strata::core::kNotResident;
                                 any = true;
